@@ -211,7 +211,12 @@ Source skill: `seed-audio-prompt`
 
 ### Brand-name pronunciation
 
-53. **Respelling inside the dialogue line.** Any brand or domain name the
-    voiceover must say correctly has its phonetic respelling written *inside*
-    the dialogue line itself (not only in a note), using a real-word anchor
-    rather than spaced or capitalized letters (e.g. `Echo-nos`, not `EH ko nos`).
+53. **Approved spelling and targeted pronunciation.** Preserve the speaker,
+    exact spoken line, and requested language or regional variety. For Seed Audio
+    1.5 text-prompt operations, place word-specific pronunciation cues, including
+    phonetic spelling, outside the spoken quote. Use a supplied pronunciation or
+    approved reference; flag unclear pronunciation for confirmation. Do not
+    require respelling inside dialogue. Changing spoken spelling requires explicit
+    authorization and support from the selected skill and operation; a
+    pronunciation complaint alone is not that authorization. Confirm sound and
+    stress by listening, not by transcript alone.
