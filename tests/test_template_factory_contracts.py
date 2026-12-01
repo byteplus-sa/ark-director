@@ -29,6 +29,49 @@ class TemplateFactoryContractsTests(unittest.TestCase):
             "storyboard-only", "stop", "orchestrator",
         )
 
+    def test_people_references_use_direct_upload_without_acr_onboarding(self):
+        self.require(
+            "direct image/video upload", "real people", "no acr",
+            "no liveness", "consent", "provider",
+        )
+
+    def test_shared_contract_and_review_preserve_the_direct_upload_route(self):
+        contract = (ROOT / ".agents/contracts/video-to-video-inputs.md").read_text()
+        section = contract.split("## Template Factory Direct Uploads", 1)[1]
+        section = " ".join(section.split("\n## ", 1)[0].lower().split())
+        for phrase in ("real people", "no acr", "entitlement", "consent"):
+            self.assertIn(phrase, section)
+        references = ROOT / ".agents/skills/prompt-review/references"
+        checklist = references / "checklist-seedance-edits.md"
+        if not checklist.exists():
+            checklist = references / "review-checklists.md"
+        review = " ".join(checklist.read_text().split("V2.", 1)[1]
+                          .split("V3.", 1)[0].lower().split())
+        self.assertIn("template factory", review)
+        self.assertIn("direct uploads", review)
+        self.assertIn("not a defect", review)
+        rules = json.loads((ROOT / ".agents/contracts/rules.json").read_text())
+        rule = next(item for item in rules["rules"]
+                    if item["id"] == "v2v.virtual_portrait_identity")
+        self.assertIn("template factory direct uploads", " ".join(rule["exceptions"]).lower())
+
+    def test_upload_policy_does_not_promise_future_support_or_evade_rejections(self):
+        self.require(
+            "future rollout is not current support",
+            "entitlement", "do not bypass", "do not automatically",
+        )
+
+    def test_direct_upload_evals_cover_people_restrictions_and_missing_consent(self):
+        cases = json.loads((BUNDLE / "evals/evals.json").read_text())["evals"]
+        by_id = {case["id"]: case for case in cases}
+        for identifier in (
+            "real-person-image", "real-person-video", "direct-upload-blocked",
+            "direct-upload-unknown", "missing-person-consent",
+        ):
+            with self.subTest(case=identifier):
+                self.assertIn(identifier, by_id)
+                self.assertGreaterEqual(len(by_id[identifier]["assertions"]), 3)
+
     def test_full_input_combination_and_rights_precede_supporting_assets(self):
         self.require(
             "before creating", "full input combination", "roles, counts, and durations",

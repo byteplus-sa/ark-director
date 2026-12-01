@@ -339,8 +339,10 @@
         "recast"
       ],
       "owner_path": ".agents/contracts/video-to-video-inputs.md",
-      "summary": "Every person or character identity reference is a Virtual Portrait asset registered from an approved invented design.",
-      "exceptions": []
+      "summary": "In explicitly selected Virtual Portrait workflows, each identity reference is an asset registered from an approved invented design.",
+      "exceptions": [
+        "Template Factory direct uploads use direct image/video references, including real people, without automatic ACR registration or liveness onboarding. Do not add this asset-only rule to that route's required-rule list; resolve any existing applicability conflict before submission and record not_applicable with scoped evidence, never a fabricated pass. Consent, rights, current account entitlement, full input support and provider safety still apply. Unknown or unsupported permissions stay pending, and rejection never authorizes bypass or automatic ACR."
+      ]
     },
     {
       "id": "restyle.content_preserved",

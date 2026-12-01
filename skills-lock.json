@@ -320,7 +320,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "3f1199ca390b38acb8baa10f73824ed0304348ea0fb83c5dac4434c876d1afce"
+      "computedHash": "5f114dd2e8b03d5a70aa5bd17e4465fa7d2f6c66f2107a38c2423bf9e1c74791"
     },
     "blocking-map": {
       "source": "./local",
