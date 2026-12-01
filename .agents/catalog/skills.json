@@ -129,7 +129,7 @@
     },
     "brief-intake": {
       "kind": "leaf",
-      "description": "Shape a creative brief around the intended audience reaction, central visual idea, and practical constraints. Derive applicable directing choices with reasons; offer two distinct treatments during exploration or a compact proposal when direction is settled. Confirm only decisions that need a lock. When the brief cites real brand video ads or other footage for visual or motion inspiration, record that reference and hand off local media acquisition plus native host-agent inspection or template-factory \u2014 do not treat scripts or article text as the reference. Use for a new project or a scoped brief revision. Never generates media.",
+      "description": "Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.",
       "readme_summary": "Shape intent-led briefs and treatments; hand off brand-ad / footage inspiration for watchable-media analysis; preserve confirmed decisions.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -471,16 +471,16 @@
     },
     "template-factory": {
       "kind": "orchestrator",
-      "description": "Reverse-engineer reference videos with native-agent analysis and available tool fallbacks. Use to build reusable style and motion recipes, then orchestrate reviewed assets and video generation.",
-      "readme_summary": "Build timed reference-video recipes with native/local analysis first and available MCP understanding, ASR or separation tools when needed, then orchestrate requested generation and Studio review.",
+      "description": "Orchestrate authorized video adaptations with direct source reference by default and storyboards on explicit request. Use for remakes, not inspiration-only inspection.",
+      "readme_summary": "Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
-      "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
+      "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in. Reference-mode adaptation from seed-cinema-studio PR #23, dba0a699dde263c908c402ce489de27893936855; retire the template-only schema pipeline while preserving destination authorization and evidence policy."
     },
     "byteplus-katana": {
       "kind": "leaf",
-      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, cut driver: beat, speech, action or none, motion inventory, text), maps up to five assets to slots, and routes each segment by what it shows: live-action footage becomes kept, recast or generated shots; posed cutouts, cards and graphics become HyperFrames layers; exact type stays deterministic. Scales shots to the reference and tracks per-segment refinements. Use for \"make this edit with my product\" in any format: fashion lookbooks, product launches, food, travel montages, talking-head explainers, music-led hero and aura-farming edits. Planning only. Not for style recipes (template-factory), recasting one clip (seedance-motion-recast), one-element swaps (seedance-object-swap) or single shot prompts (seedance-prompt).",
+      "description": "Plan a reference video edit rebuilt with the user's own characters, products or clothing. Measures the reference into an edit decision list (shot order, cut times, cut driver: beat, speech, action or none, motion inventory, text), maps up to five assets to slots, and routes each segment by what it shows: live-action footage becomes kept, recast or generated shots; posed cutouts, cards and graphics become HyperFrames layers; exact type stays deterministic. Scales shots to the reference and tracks per-segment refinements. Use for \"make this edit with my product\" in any format: fashion lookbooks, product launches, food, travel montages, talking-head explainers, music-led hero and aura-farming edits. Planning only. Not for direct-reference adaptations (template-factory), recasting one clip (seedance-motion-recast), one-element swaps (seedance-object-swap) or single shot prompts (seedance-prompt).",
       "readme_summary": "Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list with a cut driver per segment (beat, speech, action or none), routing by what each segment shows (layers, kept, recast, generated or dialogue footage), setups scaled to the reference, a code-built type layer and per-segment refinement.",
       "dependencies": [],
       "source_revision": "workspace",

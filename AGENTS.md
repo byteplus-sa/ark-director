@@ -257,15 +257,17 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   FFmpeg timing measurements and timestamped frames; when native perception
   is insufficient, available MCP understanding tools may inspect the media,
   subject to privacy, cost and explicit offline constraints. Transcripts, scripts and article write-ups
-  are not a substitute for visual evidence. Route full reverse-engineering
-  through `template-factory`; lighter analysis uses native inspection with
+  are not a substitute for visual evidence. Route authorized adaptations through
+  `template-factory`; inspiration-only use stays on native inspection with
   recorded evidence and uncertainty. Audio requires actual native/local-model
   perception, a capable audio-understanding tool, or documented human listening.
   MCP or local ASR/separation may assist; local-only tooling is not required.
   Record tool provenance; claims remain unresolved when no permitted route
   can verify them. See
   [Routing](.agents/contracts/routing.md).
-- Elements define identity and are the only bound video references; storyboards
+- Elements define identity; selected, rights-cleared source footage may supply
+  timing, motion or staging in an authorized direct-reference adaptation after
+  exact-role and complete input-combination checks. Storyboards
   are planning and review artifacts whose staging is written into prompt text.
   Control-only diagrams stay analysis-only by default. New projects set
   `review_mode: default` independently of `approval_mode: approve_for_me` in

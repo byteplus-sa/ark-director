@@ -5,6 +5,8 @@ for Seedance video-to-video work: Motion Transfer
 (`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
 (`seedance-restyle`) and the shot runner (`seedance-vfx-pipeline`).
 
+Template Factory direct-reference adaptations also use this contract. Source rights, selection, approved derivatives and the full simultaneous input combination must be verified before dependent assets or submission.
+
 - [Identity references: Virtual Portrait assets](#identity-references-virtual-portrait-assets)
 - [Source footage](#source-footage)
 - [Audio preservation](#audio-preservation)

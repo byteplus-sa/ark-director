@@ -336,7 +336,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-animation-styles/SKILL.md",
             "seedance-vfx-prompt/SKILL.md",
             "seedance-graybox-world/SKILL.md",
-            "template-factory/references/long-pins-and-multi-clip.md",
+            "template-factory/SKILL.md",
             "ugc-ad-modes/SKILL.md",
         )
         for relative in paths:
@@ -368,7 +368,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-music-video/references/music-video-recipes.md",
             "seedance-graybox-world/SKILL.md",
             "seedance-vfx-prompt/references/seedance-25-edit.md",
-            "template-factory/references/slot-mapping.md",
+            "template-factory/SKILL.md",
         )
         for relative in paths:
             with self.subTest(path=relative):

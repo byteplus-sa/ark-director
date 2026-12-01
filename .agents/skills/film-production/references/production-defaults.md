@@ -83,8 +83,10 @@ Coverage and duration serve what the audience must perceive, not a recipe:
 Never bind a storyboard grid, contact sheet or board panel as a Seedance
 reference: panel numbers, corner labels and the sketch or watercolour look can
 leak into the video. Translate the board's staging into prompt
-text and bind only element references (characters, locations, props, locked
-screens). Audit every take with frame samples plus top-left corner crops before
+text and bind approved element references (characters, locations, props, locked
+screens). An authorized direct-reference adaptation may also bind selected,
+rights-cleared source footage under the source-footage contract, never boards.
+Audit every take with frame samples plus top-left corner crops before
 selection.
 
 ## 5. People in video inputs

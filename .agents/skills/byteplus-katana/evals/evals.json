@@ -17,7 +17,7 @@
     {
       "id": 2,
       "prompt": "Make this viral TikTok edit with my character. Link: https://www.tiktok.com/@somecreator",
-      "expected_output": "A request for the media file itself because a profile link is not a reference, plus a rights question; with unknown rights the plan falls back to grammar-only extraction and hands off to template-factory.",
+      "expected_output": "A request for the media file itself because a profile link is not a reference, plus a rights question; with unknown rights the plan falls back to grammar-only extraction without binding unknown-rights source footage or frames.",
       "files": [],
       "assertions": [
         "The profile URL is rejected as a reference and the user is asked for the video file or a direct media link.",

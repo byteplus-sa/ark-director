@@ -11,7 +11,7 @@ description: >-
   tracks per-segment refinements. Use for "make this edit with my product"
   in any format: fashion lookbooks, product launches, food, travel montages,
   talking-head explainers, music-led hero and aura-farming edits. Planning
-  only. Not for style recipes (template-factory), recasting
+  only. Not for direct-reference adaptations (template-factory), recasting
   one clip (seedance-motion-recast), one-element swaps (seedance-object-swap)
   or single shot prompts (seedance-prompt).
 ---
@@ -50,7 +50,7 @@ generator. Composition hints below are prose for the caller.
 | Need | Use |
 | --- | --- |
 | Same edit structure and motion design, new subjects, per-segment control and targeted fixes | this skill |
-| Reusable style or motion recipe from a pin, new content | `template-factory` |
+| Authorized source-video adaptation, direct reference or explicit storyboard | `template-factory` |
 | One clip, keep performance and camera, rebuild cast and world | `seedance-motion-recast` |
 | One clip, replace one named element, keep source pixels | `seedance-object-swap` |
 | One clip, same cast in a new medium | `seedance-restyle` |
@@ -165,8 +165,8 @@ A **Rebuild Plan** returned to the caller:
 1. **Rights first, per part.** Rebuild the reference itself only when the user
    owns it or holds permission for the parts being kept: footage, music,
    speech, characters and logos. With unknown footage rights, extract grammar
-   only: de-identify, drop its taglines, typography and trade dress, and hand
-   off to `template-factory`. With owned footage but unknown music, rebuild
+   only: de-identify, drop its taglines, typography and trade dress, and return
+   inspection-only direction without binding source footage or frames. With owned footage but unknown music, rebuild
    the picture and replace the track.
 2. **The cut grid lives in the assembly.** Seedance stretches or shifts dense
    timelines, so cut times are enforced when the takes are trimmed and

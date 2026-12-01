@@ -103,8 +103,8 @@ hold was clone-padded to land the cut.
 ## Long references
 
 For more than about 20 s or 25 segments, window the analysis on hard cuts and
-merge afterwards. The long-pin rules in `template-factory` apply when that
-skill is available; otherwise keep windows to 15–20 s and carry a state ledger
-(subject positions and held props) across window boundaries. Cluster setups
+merge afterwards. Use bounded inspection windows at confirmed cuts; for a continuous shot,
+overlap context without inventing cuts. Carry subject positions, held props,
+source offsets and unresolved sound across window boundaries. Cluster setups
 across the merged EDL, not per window, so a shot that recurs in several
 windows still has one take.
