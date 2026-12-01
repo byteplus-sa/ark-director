@@ -107,13 +107,17 @@ class SourceTimingContractsTests(unittest.TestCase):
                     self.assertNotRegex(text, pattern)
 
     def test_multi_clip_assembly_preserves_independent_spans_and_offsets(self) -> None:
-        path = SKILLS / "template-factory/references/long-pins-and-multi-clip.md"
-        text = " ".join(path.read_text().lower().split())
+        paths = (
+            SKILLS / "template-factory/SKILL.md",
+            ROOT / ".agents/contracts/video-to-video-inputs.md",
+            SKILLS / "film-production/references/production-defaults.md",
+        )
+        text = " ".join(" ".join(path.read_text() for path in paths).lower().split())
         for term in ("generation headroom", "locked final timing", "whole-frame",
-                     "fractional", "independent picture and sound spans", "offsets",
+                     "fractional", "independent sound spans", "offsets",
                      "longer or shorter", "final word", "audio tails",
-                     "explicit derivative adaptation approval", "unresolved",
-                     "source sha-256", "derivative sha-256", "-shortest"):
+                     "approved derivative", "unresolved",
+                     "source and derivative hashes", "-shortest"):
             self.assertIn(term, text)
         self.assertNotIn("pad or trim its audio to the same length", text)
         self.assertNotIn("integer durations from the pin spans, rounded up", text)

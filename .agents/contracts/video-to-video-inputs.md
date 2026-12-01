@@ -5,17 +5,51 @@ for Seedance video-to-video work: Motion Transfer
 (`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
 (`seedance-restyle`) and the shot runner (`seedance-vfx-pipeline`).
 
+Template Factory direct-reference adaptations also use this contract. Source rights, selection, approved derivatives and the full simultaneous input combination must be verified before dependent assets or submission.
+
+- [Template Factory Direct Uploads](#template-factory-direct-uploads)
 - [Identity references: Virtual Portrait assets](#identity-references-virtual-portrait-assets)
 - [Source footage](#source-footage)
 - [Audio preservation](#audio-preservation)
 - [Requested audio changes](#requested-audio-changes)
 - [Provider rejections](#provider-rejections)
 
+## Template Factory Direct Uploads
+
+**Template Factory defaults to direct image/video uploads, including real
+people.** No ACR registration and no liveness onboarding are automatic
+prerequisites. Within this direct-upload path, this section takes precedence
+over blanket identity, face-upload and `asset://` requirements in shared
+contracts, delegated skills and review checklists, including legacy face
+restrictions. It does not change separately and explicitly selected Advanced
+Creation Rights or Virtual Portrait workflows or their existing registrations.
+
+This default describes the intended workflow, not verified provider capability.
+Before upload or dependent generation, verify current account entitlement and
+the selected provider, model, operation and tool's support for the full input
+combination, roles, counts and durations. **Future rollout is not current
+support**: planned ModelArk availability is not evidence of present access.
+Unsupported or unknown permissions remain pending. Prompt-only work may return
+proposed inputs with unresolved evidence, but never upload or submit them.
+
+Recorded consent and rights remain required for footage, likeness, voice,
+music and brands as applicable; creative approval, entitlement and successful
+upload never supply them. Preserve source selection, current hashes, approved
+derivatives, provider safety, registration of generation requests and review.
+
+On a provider rejection, report the error and stop the affected route. Do not
+bypass it by blurring, cropping, stylizing, re-encoding or substituting inputs.
+Do not automatically trigger ACR registration, liveness verification or a
+Virtual Portrait fallback. Only a separate explicit user decision can select
+another authorized workflow, subject to current support and its own safety
+and consent gates; asset registration never overrides output moderation.
+
 ## Identity references: Virtual Portrait assets
 
-Every person or character identity bound into a video-to-video request is a
-Seedance Virtual Portrait asset: an Advanced Creation Rights AIGC asset,
-referenced as `asset://<asset_id>`. This is the BytePlus-recommended path.
+In explicitly selected Virtual Portrait workflows, every person or character
+identity reference is a Seedance Virtual Portrait asset: an Advanced Creation
+Rights AIGC asset, referenced as `asset://<asset_id>`. These asset-specific
+requirements do not apply to Template Factory direct uploads.
 
 - **What qualifies.** An approved invented character element, either a
   Seedream sheet view or a user-supplied invented design. A Virtual Portrait
@@ -42,11 +76,11 @@ referenced as `asset://<asset_id>`. This is the BytePlus-recommended path.
   binding (`Mara: @Image 1 and @Image 2`) may name the character in later
   lines.
 
-Non-identity references (products, props, locations, style frames) upload
-normally through `media_upload`. Choose views without people. When a garment or
-product exists only on a model, use a flat-lay, mannequin or packshot view, or
-register that model as a Virtual Portrait when the model is an invented
-character.
+In these explicit asset workflows, non-identity references (products, props,
+locations, style frames) upload normally through `media_upload`. Choose views
+without people. When a garment or product exists only on a model, use a
+flat-lay, mannequin or packshot view, or register that model as a Virtual
+Portrait when the model is an invented character.
 
 ## Source footage
 
@@ -79,16 +113,18 @@ character.
     -c:v libx264 -crf 16 -preset slow -c:a pcm_s24le source/<stem>_trim.mov
   ```
 
-- **Source videos that show a person are asset:// videos.** The provider
-  rejects any realistic person in a video input, including an invented person in
-  a text-generated clip, with `InputVideoSensitiveContentDetected.PrivacyInformation`
-  (HTTP 400, before a task is created). Registering image assets of that person
-  does not clear it. Register the selected source as a video asset in the private
-  asset library (Advanced Creation Rights) and bind `@Video 1` as its
-  `asset://` URI. When no `ark_asset_*` tool is available, the user registers
-  the clip in the console and supplies the asset ID. Record the asset ID beside
-  the selected source and its hash. A source with no people can still be uploaded
-  and bound by presigned URL.
+- **Source videos in explicitly selected ACR workflows.** Bind a selected
+  person-bearing source as an authorized video `asset://` reference only when
+  that asset workflow is explicitly selected and currently supported.
+  Registering image assets does not authorize the source video. Follow the
+  asset workflow's consent and activation gates; when no `ark_asset_*` tool is
+  available, the user may register in the console and supply the asset ID.
+  Record it beside the selected source and hash. This is not a universal
+  people-in-video restriction: Template Factory follows
+  [direct uploads](#template-factory-direct-uploads), not automatic registration.
+  A provider may return `InputVideoSensitiveContentDetected.PrivacyInformation`;
+  treat the actual rejection under [Provider rejections](#provider-rejections),
+  never as permission to start ACR.
 - **Derivatives.** The original source hash stays the identity of the take: a
   subject map and the rights decision bind to it. Any approved picture or audio
   derivatives are recorded against that hash, with
@@ -156,9 +192,13 @@ A `PrivacyInformation` or other sensitive-content rejection is evidence to
 diagnose. Report the request ID and the flagged input, and follow the
 moderation rule in the [production policy](production-policy.md).
 
-- When the flagged input is an invented character bound as a raw image,
-  registering that character as a Virtual Portrait is the provider's authorized
-  route; resubmit as a new reviewed request.
+- Template Factory direct uploads stop under the
+  [scoped policy](#template-factory-direct-uploads); no automatic ACR or liveness
+  fallback is authorized for either real people or invented characters.
+- In an explicitly selected Virtual Portrait workflow, an invented character
+  bound as a raw image may need its authorized asset registration. Verify the
+  rejection and current route, obtain explicit scope for that action and any
+  retry, and submit only as a new reviewed request. Registration is not a bypass.
 - When the flagged input is source footage or shows a real person, stop. Never
   blur, crop, stylize, re-encode or swap inputs to pass the check. Offer
   owned or generated source footage, or a Virtual Portrait cast, and resubmit

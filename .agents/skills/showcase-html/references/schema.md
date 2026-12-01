@@ -213,7 +213,7 @@ visible when the page is opened directly with `file://`.
 
 **Synchronized playback:** Each takes group has a "Play all" button that starts all videos in the group simultaneously, and a "Pause all" button. This lets you compare motion side-by-side in real time.
 
-**Pin vs take (template-factory / style-reference review):**
+**Reference and take comparison:**
 
 ```json
 {

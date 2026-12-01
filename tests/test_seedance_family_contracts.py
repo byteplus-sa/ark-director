@@ -55,17 +55,16 @@ class FamilyContractTests(unittest.TestCase):
             self.assertIn("optional", restyle_budget.lower())
 
     def test_delegated_sound_routes_preserve_all_selected_owners(self):
-        for name in ("slot-mapping.md", "long-pins-and-multi-clip.md"):
-            with self.subTest(reference=name):
-                text = " ".join((SKILLS / "template-factory/references" / name)
-                                .read_text().lower().split())
-                for owner in ("native", "post", "exact-master", "mixed", "silent"):
-                    self.assertIn(f"| {owner} |", text)
-                for term in ("wordless", "synchronized clicks", "purposeful silence",
-                             "unresolved", "listening", "separate sound is opt-in"):
-                    self.assertIn(term, text)
-                self.assertNotIn("native only for on-camera dialogue", text)
-                self.assertNotIn("score-led or ambient, generate picture with", text)
+        text = " ".join((SKILLS / "template-factory/SKILL.md")
+                        .read_text().lower().split())
+        for owner in ("native", "post", "exact master", "mixed", "silence"):
+            self.assertIn(owner, text)
+        for term in ("wordless", "synchronized clicks", "purposeful silence",
+                     "unresolved", "listening", "separate sound is opt-in"):
+            self.assertIn(term, text)
+        self.assertIn("production-defaults.md", text)
+        self.assertNotIn("native only for on-camera dialogue", text)
+        self.assertNotIn("score-led or ambient, generate picture with", text)
 
     def test_strict_restyle_review_accepts_words_only_without_probe_or_rounding(self):
         text = " ".join((SKILLS / "prompt-review/references/checklist-seedance-edits.md")

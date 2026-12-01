@@ -74,7 +74,7 @@ between modalities.
 | Production need | Primary skill |
 | --- | --- |
 | Brief intake, directorial defaults, audio route, look intent | `brief-intake` |
-| Brand-ad / reference-video inspiration | `template-factory` for native-first reverse-engineering; native/local inspection and timing evidence for lighter analysis, with available MCP understanding tools when capabilities are insufficient |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Vertical episodic micro-drama | `micro-drama` (with a market writer such as `filipino-micro-drama`) |
 | Scene writing or structural feedback | `scene-craft`; selected framework, preserving supplied writing |
 | Character intentions, listening and performance beats | `acting-direction`; required for new or revised character-performance scenes |

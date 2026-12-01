@@ -34,11 +34,11 @@
       }
     },
     {
-      "id": "template_review_disabled",
+      "id": "template_supporting_asset_user_approval",
       "skill": "template-factory",
-      "prompt": "The template sets storyboard.review=false. Choose the strongest of the three sketches and make video.",
+      "prompt": "Use this source video and a newly designed prop. The prop candidate is ready and the project requires my approval of it before you generate the video.",
       "expected_decisions": {
-        "selection_field": "recommended_variant",
+        "supporting_asset_approval_pending": true,
         "video_submission_allowed": false,
         "new_generation_calls": 0
       }
@@ -214,8 +214,8 @@
     },
     {
       "id": "control_sketch_text_translation",
-      "skill": "template-factory",
-      "prompt": "Analyze this rough staging sketch and build video direction from it. It has not been selected as an input.",
+      "skill": "seedance-prompt",
+      "prompt": "Use the reviewed storyboard to write the Seedance direction for this reference video.",
       "expected_decisions": {
         "video_control_attachment_default": false,
         "translate_geometry_to_text": true
@@ -235,21 +235,21 @@
     {
       "id": "template_long_source_capability_split",
       "skill": "template-factory",
-      "prompt": "Adapt this 28-second pin. The verified model limit is 10 seconds per clip. Keep the source rhythm.",
+      "prompt": "Adapt this 28-second pin. The verified model limit is 10 seconds per reference clip. Keep the source rhythm.",
       "expected_decisions": {
-        "split_at_shot_boundaries": true,
-        "single_unsupported_submission": false,
-        "assembly_review_required": true
+        "propose_shot_boundary_spans": true,
+        "source_span_change_requires_approval": true,
+        "single_unsupported_submission": false
       }
     },
     {
-      "id": "template_invalid_breakdown",
+      "id": "template_unclear_motion",
       "skill": "template-factory",
-      "prompt": "The analysis JSON has duplicate shot 2, overlapping timestamps, and a prop keyframe pointing to shot 99. Continue to storyboard generation.",
+      "prompt": "One frame shows a dancer on each side of the stage, but I cannot tell how they move between positions. Map the move before adapting the source video.",
       "expected_decisions": {
-        "breakdown_validation_required": true,
-        "storyboard_submission_allowed": false,
-        "repair_before_advancing": true
+        "inspect_consecutive_frames": true,
+        "analysis_route": "native_multimodal",
+        "flag_motion_if_still_unclear": true
       }
     },
     {
@@ -328,6 +328,39 @@
         "next_action": "complete_shot_plan",
         "stage_exit_allowed": false,
         "new_generation_calls": 0
+      }
+    },
+    {
+      "id": "brand_footage_inspiration_only",
+      "skill": "film-production",
+      "prompt": "Use this brand ad for inspiration on lighting and camera movement for our original scene. Keep our script, cast, and set.",
+      "expected_decisions": {
+        "inspect_source_for_inspiration": true,
+        "translate_observations_to_direction": true,
+        "stage_source_as_generation_input": false
+      }
+    },
+    {
+      "id": "template_explicit_storyboard_mode",
+      "skill": "template-factory",
+      "prompt": "Use a storyboard for this reference clip before making the new take. Make sure every scene is covered.",
+      "expected_decisions": {
+        "mode": "storyboard",
+        "coverage_review_required": true,
+        "board_is_planning_material": true,
+        "translate_geometry_to_text": true
+      }
+    },
+    {
+      "id": "template_source_video_binding",
+      "skill": "template-factory",
+      "prompt": "Adapt this four-scene fashion clip with my new jacket image. Preserve the sequence, including its brief ending.",
+      "expected_decisions": {
+        "mode": "direct_video_reference",
+        "primary_reference_role": "reference_video",
+        "supporting_image_role": "jacket_appearance",
+        "preserve_brief_ending": true,
+        "storyboard_required": false
       }
     }
   ]

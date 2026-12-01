@@ -1,15 +1,6 @@
 ---
 name: brief-intake
-description: >
-  Shape a creative brief around the intended audience reaction, central visual
-  idea, and practical constraints. Derive applicable directing choices with
-  reasons; offer two distinct treatments during exploration or a compact
-  proposal when direction is settled. Confirm only decisions that need a lock.
-  When the brief cites real brand video ads or other footage for visual or motion
-  inspiration, record that reference and hand off local media acquisition plus
-  native host-agent inspection or template-factory — do not treat scripts or article text as
-  the reference. Use for a new project or a scoped brief revision. Never
-  generates media.
+description: Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.
 ---
 
 # Brief Intake
@@ -48,8 +39,9 @@ When a tone or genre reference is a **concrete brand video ad or other footage**
 (URL, campaign name, or user-supplied file) meant for visual or motion
 inspiration, record it under constraints or creative intent and **hand off** —
 this skill does not download or analyze media. Downstream work must obtain
-decodable local media via `template-factory` for full reverse-engineering or
-native host-agent video/image inspection for a lighter pass, with local timing
+decodable local media for native host-agent video/image inspection. Inspiration
+stays inspection-only; route authorized adaptations to `template-factory` for
+direct reference by default or an explicitly requested storyboard, with local timing
 measurements and timestamped evidence. Do not require an analysis upload or
 cloud LLM call when native inspection suffices. Available MCP understanding,
 ASR and separation tools may fill capability gaps under privacy and cost

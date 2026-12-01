@@ -91,7 +91,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "f1e18325f6154e9550f24ce4d6f9216dda552b51347ccbeccc796e6e2fcb8f17"
+      "computedHash": "dd9824ccfb432c864661091c2a7ab5f2f2a2b55cb7550d6532e8e451bbb1622a"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -121,7 +121,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "9a2c1af38206ba98eac8e9fd2615cdf87bcf2de695ebfd08e22df535ff59f7cc"
+      "computedHash": "3c435fbd2fcd938c4d5660e4f5c3f0429559cf02cf9db9898da15e13fabf3a09"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -320,7 +320,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "03f0f2eb2f8ce8b6d660de18209f011dd215391cd16bae53621c0731531cc5f2"
+      "computedHash": "5f114dd2e8b03d5a70aa5bd17e4465fa7d2f6c66f2107a38c2423bf9e1c74791"
     },
     "blocking-map": {
       "source": "./local",
@@ -494,7 +494,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/byteplus-katana/SKILL.md",
-      "computedHash": "b24649fee1a437c0607cbec9d22be7e22a879a7116aa7a59c476a057704866b8"
+      "computedHash": "943aaf00277fb3076d74dfd468dcfb710401a0f275525503f82c37cc03a7df55"
     }
   }
 }
