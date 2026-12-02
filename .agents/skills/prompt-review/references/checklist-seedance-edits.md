@@ -191,6 +191,19 @@ V2. **Reference roles (`v2v.virtual_portrait_identity` for library assets).**
 V3. **Provider response.** Stop and report a rejected request. Preserve its
     input and request ID. Never modify or re-route the input to bypass the block.
 
+V4. **Restyle/motion visual preparation.** Apply
+    [visual-reference.md](../../seed-genjutsu/references/visual-reference.md)
+    when enabled: full source frame Image1, optional supplied Image2+ in the
+    still stage; original video, supplied Image1..N and selected scene ImageN+1
+    in the video stage (Image1 if no supplied refs). Missing user images are
+    not off; approved text defines the look without inventing targets/canon.
+    Check both complete combinations, frame lineage and actual still selection.
+    Prompt-only uses two blocks/pending evidence; default-on is not permission.
+    Explicit off/words-only/no-image-generation removes the still dependency.
+    Scene appearance never becomes first_frame, identity source, mask or motion
+    authority; source/target locks win. Changes invalidate dependent reviews
+    and native Draft promotion. Character binding order stays separate.
+
 ---
 
 ## Seedance 2.5 restyle
@@ -223,8 +236,10 @@ unresolved and blocks execution; prompt-only text can still be reviewed.
    partial or conflicting style block is MAJOR.
 
 3. **Style-only reference (`restyle.style_reference_only`).** Style and
-   same-place environment imagery are optional; a words-only full-frame restyle
-   is valid. Review each selected style image only when present. Each style image
+   same-place environment imagery are optional. An explicitly words-only
+   full-frame restyle is valid on the off branch. Default full-scene preparation
+   is a distinct appearance role, not a style donor or environment-only plate.
+   Review each selected style image only when present. Each style image
    supplies only medium, palette, line, texture and light quality and excludes
    its subjects, layout and characters. A style image without that exclusion
    is MAJOR. Studio, artist or franchise names, or frames from copyrighted

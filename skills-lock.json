@@ -308,7 +308,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "74d73231045538d5c81333e189eacce33515061737b8835e401670c202a6e587"
+      "computedHash": "f41014313f183033ae528664fba9cd199977e5d20098502ddc1d4e992bf34d16"
     },
     "blocking-map": {
       "source": "./local",
@@ -464,7 +464,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seed-genjutsu/SKILL.md",
-      "computedHash": "0a4fa952f3d5473c6ec22704e25ddce274bffbafe2fcd15123d37e7ad63fbbd7",
+      "computedHash": "120e0243f28ffef34e5a1994338e5db34c2fede0e839029d3cc95e9b07988356",
       "sourceNotes": "Destination-owned consolidation at f9114e9ed1388a0d83ccf80cbf325e5f6db5a0cd; prior source metadata retained under consolidatedSources.",
       "consolidatedSources": {
         "seedance-object-swap": {

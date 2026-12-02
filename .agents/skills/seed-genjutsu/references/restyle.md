@@ -14,6 +14,15 @@ Restyle redraws every frame in a new medium. The same people do the same things
 in the same place with the same camera; only the way the world is rendered
 changes.
 
+Load [visual reference preparation](visual-reference.md): default-on actual
+full source frame plus optional supplied style/identity/same-place references
+goes to Seedream 5.5. The video uses the original source, those supplied refs
+in order, then the selected generated still. No supplied image is not opt-out;
+the approved brief defines the medium. Explicit off, words-only or
+no-image-generation omits the still stage. Prompt-only returns two blocks
+with pending scene/lineage, not generation. Source identities, layout and
+place still win; the still guides appearance, never motion.
+
 ## Boundary
 
 | Need | Skill | What survives from the source |
@@ -41,7 +50,7 @@ Input:
 - Audio requirements, including any explicitly requested change.
 
 Output: a restyle package with ordered bindings, roles and hashes, the content
-inventory, the style block, the prompt, the route and parameters, the
+inventory, the style block, both prompts when enabled, the route and parameters, the
 audio route, and the test-ladder rung.
 
 ## Hard rules
@@ -83,7 +92,9 @@ audio route, and the test-ladder rung.
 - **Route A (when supported): edit.** Use `omni_reference_task_type: edit`
   with `@Video 1` as editing master. Preserve source content, ratio and timing;
   describe subjects, props and background surfaces in the requested medium.
-  A words-only style block is valid; an environment image is not required.
+  A text-defined style is valid with frame-only preparation. Explicit off
+  supports the direct words-only video recipe; a separate environment image
+  is not required.
 - **Route B (when supported): reference.** Use the currently accepted task type
   with `@Video 1` authoritative for content, motion, timing and camera.
   Select this alternative from the current brief or reviewed failure, not a
@@ -100,6 +111,8 @@ Bind the selected source as `@Video 1` (see the
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
 Bind only selected environment images, style images and identity anchors in
 supported roles after `@Video 1`; omit absent roles and number actual bindings.
+When enabled, append the selected generated full-scene still after all supplied
+refs (Image1 when none); it is neither a style donor nor an environment-only plate.
 Resolve the live tool schema, reference budget, model ID and supported
 parameters before writing the package.
 
@@ -122,6 +135,9 @@ without inventing an image binding or reducing the task to subject-only. If a
 current draft leaves surfaces photographic, report those surfaces and offer a
 scoped wording or supported-route repair. An image remains optional. Do not use
 one medium's prior test as proof of another medium's limitations or as a gate.
+This optional environment-only image is separate from default full-scene
+[visual preparation](visual-reference.md); missing uploads do not disable that
+stage or independently authorize generation.
 
 ## Procedure
 
@@ -134,8 +150,12 @@ one medium's prior test as proof of another medium's limitations or as a gate.
    Include an environment image only when selected for the current case
    (see Environment image).
 5. **Anchors.** For recurring characters, select medium-matched views.
+   **Visual preparation.** Resolve the effective choice, both complete input
+   combinations and frame lineage. Author the Seedream still prompt; in
+   authorized production reuse a matching selected still or register, generate,
+   inspect and select it before freezing the video request.
 6. **Prompt.** Assemble the route template in
-   [restyle grammar](restyle-grammar.md).
+   [restyle grammar](restyle-grammar.md), appending the selected still when on.
 7. **Package** for prompt-review and submission by the caller.
 8. **QA and audio.** Run [restyle QA](restyle-qa.md), including
    actual audio and sync. Apply audio edits only within explicit user scope.

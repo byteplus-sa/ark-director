@@ -31,7 +31,16 @@ This leaf does not load it, upload references, prepare media or submit.
 Character-class swaps in that capability default to Seedream 5.5 scene-image
 preparation unless explicitly disabled. Its two-stage handoff reserves video
 Image1 for character identity and Image2 for the selected scene still; the
-original video remains the sole editing master. Other edit modes are unchanged.
+original video remains the sole editing master.
+Restyle and motion transfer use separate default-on
+[visual preparation](../../seed-genjutsu/references/visual-reference.md):
+actual full source frame plus optional supplied refs to Seedream; video binds
+original source, supplied refs in order, then selected generated still (Image1
+if none). It supplies appearance only; source motion/camera/timing and declared
+mode-specific locks remain authoritative. Explicit off/words-only/no-image-
+generation wins, not missing refs. This leaf only hands off the mode; the
+caller checks both combinations and owns generation, selection and persistence.
+Other swap classes and VFX remain unchanged.
 
 ### General editing pattern
 

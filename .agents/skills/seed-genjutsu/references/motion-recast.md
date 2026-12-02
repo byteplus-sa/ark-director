@@ -14,7 +14,17 @@ dispositions or an execution-ready package.
 Motion Transfer rebuilds everything a viewer sees and keeps only how it moves.
 The source clip supplies body motion, pose sequence, screen positions, camera
 path, framing changes, hard cuts and timing. Locked reference images supply the
-new cast, wardrobe, products, location and style.
+new cast, wardrobe, products, location and style. An approved text-defined
+incidental target may supply appearance where no user image exists; canon
+requirements and ambiguous targets remain unresolved, never guessed.
+
+Load [visual reference preparation](visual-reference.md): default-on actual
+source frame plus optional supplied target/style/scene refs goes to Seedream 5.5.
+The video binds original source, supplied refs in order and selected generated
+still last (Image1 if none). Explicit off, words-only or no-image-generation
+uses the direct recipe; missing user images are not opt-out. Prompt-only returns
+two prompts with pending evidence. Target anatomy/wardrobe and explicit
+per-subject mappings win appearance; the video still controls moving performance.
 
 ## Boundary
 
@@ -42,8 +52,10 @@ Input:
   [multi-subject mapping](multi-subject-mapping.md)). Use a subject
   map only when its `status` is `ready`; open ambiguities block confirmed
   mappings and an execution-ready prompt.
-- Approved target elements with hashes, one image per view. Use the selected character views; products, props and locations are
-  approved sheets or authorized downloads.
+- Optional approved target elements with hashes, one image per view. Use selected
+  character views or authorized downloads when available. Sufficiently defined,
+  approved text targets can guide frame-only still preparation; required canonical
+  assets remain mandatory under element identification.
 - The requested style (a named preset or free text) and audio requirements.
 
 Output: a recast prompt package containing the ordered `@Video`/`@Image`
@@ -107,9 +119,10 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 1. **Every visible source subject gets a disposition**: mapped to a reference,
    removed, or kept as a background extra. Never write "replace everyone" or
    any wording that leaves the model to guess who becomes whom.
-2. **References come only from approved elements** (Seedream sheets or
-   authorized downloads) with current SHA-256. Use separate images per view;
-   never collages or turnaround strips.
+2. **Supplied references come only from approved elements** or authorized
+   downloads with current SHA-256. Use separate images per view, never collages.
+   Selected scene preparation may visualize approved text-defined incidental
+   targets when no supplied images exist; it does not bypass canon locks.
 3. **Bind character views in request order.** Use the provider's supported image
    reference role for each selected subject. Brands and products follow
    [element identification](../../../contracts/element-identification.md).
@@ -171,7 +184,10 @@ parameters; do not assume a `seed` parameter exists. Check the extension operati
    Build the disposition table and per-cut presence.
    Read [multi-subject mapping](multi-subject-mapping.md).
 4. **Reference budget.** Count distinct subjects, views and total images; warn
-   or split per rule 5.
+   or split per rule 5. Enabled preparation counts N supplied references plus
+   one selected generated still downstream. Check both complete combinations
+   before dependent generation. Register/generate/inspect/select the still
+   within authorized scope, or reuse a matching selected still.
 5. **Prompt.** Assemble the template in
    [recast grammar](recast-grammar.md). Add guards from
    [guards and failures](guards-and-failures.md), a look from

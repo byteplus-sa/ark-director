@@ -16,7 +16,9 @@ class CharacterSceneImageTests(unittest.TestCase):
         self.assertIn("scene-image.md", guidance("references/object-swap.md"))
         text = guidance("references/scene-image.md")
         for term in ("character-class object swaps only", "default-on",
-                     "Explicit user off wins", "Outfit", "motion-recast", "restyle"):
+                     "Explicit user off wins", "Outfit", "motion-recast", "Restyle",
+                     "visual-reference.md", "not this character recipe or order",
+                     "location swaps and VFX remain unchanged"):
             self.assertIn(term, text)
 
     def test_missing_or_unavailable_inputs_do_not_silently_disable_the_stage(self):

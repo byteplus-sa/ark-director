@@ -74,14 +74,14 @@ Decision rules:
 - A preset look (period, claymation, noir, market localization) over the whole
   frame with a new cast is Motion Transfer. A new medium over the original cast
   and place is Restyle. A grade or effect over the original look is a VFX edit.
-- Honor words-only Restyle across the full frame, including backgrounds. Optional images and anchors need a current reason, approved roles and hashes.
-  Absent references authorize no image generation, invented bindings or subject-only restyling.
+- Honor explicit words-only Restyle across the full frame on the off branch.
+  Restyle/motion default to [visual preparation](visual-reference.md) without supplied images; the brief defines look, not permission.
+  Keep supplied roles/hashes, original authority and unresolved targets.
 - When a row changes only the product, prefer Object Swap over Motion Transfer;
   it keeps more of the approved source and needs fewer references.
 - A single-character swap defaults to [scene-image preparation](scene-image.md).
-  Resolve the effective choice and both complete combinations before dependent
-  asset generation. Reuse an identical selected scene where applicable;
-  explicit off and non-character rows do not acquire this image stage.
+  Precheck both complete combinations and reuse selected scenes; explicit off and other swap classes skip the character stage.
+  Restyle/motion use frame-first prep, supplied Image1..N then selected ImageN+1 downstream (Image1 if none).
 
 ### Submission parameter differences
 
@@ -212,6 +212,8 @@ stable; it does not wait for unrelated rows.
    regenerating it.
    Enabled character rows prepare and select their scene still under
    [scene-image preparation](scene-image.md) before video prompt freeze.
+   Enabled restyle/motion rows use [visual preparation](visual-reference.md) with both-stage preflight, registration, actual QA and selected reuse.
+   Append the still after all supplied refs; missing uploads disable neither prep nor canon.
    Each image operation needs scoped authorization, review, registration,
    actual QA and a selection; do not fan out duplicate shared image requests.
 2. **Prompt.** Write it with the route's internal mode guide: [VFX edit](vfx-edit.md) for VFX

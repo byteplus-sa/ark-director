@@ -28,6 +28,13 @@ Source replacements and reference edits also need the caller's authorization.
 
 ## QA baseline
 
+Enabled [visual preparation](visual-reference.md) requires actual still
+inspection and selection first: mappings, target anatomy/wardrobe, original
+camera distance, count, contacts, occlusions and replacement world. Supplied
+refs retain roles/order and the selected scene comes last. It cannot freeze
+motion or leak donor identity/scenery where replaced. Failed/unselected scenes
+block video use; changed dependencies require current review and a new Draft.
+
 For every take:
 
 1. Decode the output and probe duration, fps, resolution and audio streams.

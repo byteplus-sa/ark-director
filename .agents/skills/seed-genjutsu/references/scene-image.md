@@ -12,8 +12,9 @@ The effective handoff choice is `scene_image: on|off`, a workflow choice, not
 a provider parameter or workspace-preference field. An absent choice is
 **default-on**. Explicit user off wins; otherwise preserve the active brief's
 confirmed choice. Invalid or conflicting choices remain unresolved.
-Outfit, product, prop/object and location swaps, motion-recast, restyle and VFX
-remain unchanged. Do not apply this character recipe to those requests.
+Outfit, product, prop/object and location swaps and VFX remain unchanged.
+Restyle and motion-recast use their separate default-on
+[visual preparation](visual-reference.md), not this character recipe or order.
 
 **Default-on is not authorization.** Analysis-only does not write or generate
 image prompts. Prompt-only returns a **two-stage prompt handoff** with a pending

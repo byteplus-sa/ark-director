@@ -11,6 +11,28 @@ routing, rules and caller responsibilities.
 - [Identity anchors](#identity-anchors)
 - [Worked example: terrace clip to claymation](#worked-example-terrace-clip-to-claymation)
 
+## Scene Image On (Default)
+
+Follow [visual preparation](visual-reference.md) for the still block first.
+Downstream supplied references remain @Image1..N; append selected scene
+@ImageN+1, or @Image1 when none exist. Provisional writing leaves the concrete
+scene binding PENDING. Source @Video1 keeps identities, place, layout, motion,
+camera and timing; the generated full-scene still supplies appearance only.
+
+Add `[Generated Visual Reference Role]` from that guide to either route.
+Use the medium on every surface without freezing the still's pose or copying
+style-reference people/layout. This scene is not an environment-only plate or
+style-only donor; do not apply those roles' people exclusions to the generated
+same-cast scene. Approved source/target locks win over incidental still artifacts.
+It is never `first_frame`, an editing master, mask or motion reference.
+
+## Scene Image Off (Explicit)
+
+Use the direct templates below without a still prompt, pending scene slot or
+Generated Visual Reference Role. Supplied selected images keep their actual
+roles and consecutive numbering. A missing supplied reference is not opt-out;
+unknown capability remains unresolved rather than silently taking this branch.
+
 ## Authority split
 
 | Input | Owns | Supplies none of |
@@ -146,6 +168,8 @@ new location is modelled <medium>.
   SHA-256. One image per frame; no collage or mood board.
 - Prefer frames whose content differs from the source, so the model reads them
   as style rather than layout.
+  This applies to optional style-only donors, not the default generated
+  source-matched full-scene appearance reference.
 - For a style image containing people, transfer the requested visual qualities. Bind a separate identity reference only when the brief calls for its subject.
 - Never use frames from copyrighted productions or name a studio, artist or
   franchise.
@@ -167,7 +191,7 @@ A single-take restyle without recurring characters needs no anchors.
 
 ## Worked example: terrace clip to claymation
 
-Hypothetical prompt example, not a production result. Assume current edit
+Hypothetical explicit scene-image-off example, not a production result. Assume current edit
 support, authorized source footage and an explicitly requested, approved
 same-place environment image. The example image is optional in other requests.
 Keep the original source with its audio and without frame adaptation.

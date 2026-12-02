@@ -9,6 +9,28 @@ for mode selection, gates and caller responsibilities.
 - [Plan B: full-frame edit variant](#plan-b-full-frame-edit-variant)
 - [Worked example: two dancers, new cast, new location](#worked-example-two-dancers-new-cast-new-location)
 
+## Scene Image On (Default)
+
+Follow [visual preparation](visual-reference.md): actual frame first and
+optional supplied refs next in the image stage. Downstream keep supplied
+@Image1..N in order, then selected @ImageN+1; with none, @Image1 is the scene.
+Use PENDING selected scene still in provisional packages, not a fabricated asset.
+The source owns motion/camera/timing; supplied targets and approved brief own
+identity/anatomy/world. The selected scene supplies appearance only.
+
+Add `[Generated Visual Reference Role]` to either template below. Repeat each
+explicit subject/prop/world disposition with actual ref numbers, or approved
+text descriptions when refs are absent. The still cannot freeze movement or
+override contacts, target proportions or wardrobe. It is not `first_frame`,
+an editing master, mask or motion authority.
+
+## Scene Image Off (Explicit)
+
+Use the direct templates below with actual selected references or approved
+text targets, without still prompt, generated-role block or pending scene slot.
+Missing refs alone do not select off; missing canon/ambiguous targets and
+unsupported input combinations remain unresolved.
+
 ## Authority split
 
 State authority by attribute. Each input owns only what is listed for it.
@@ -147,7 +169,7 @@ alone; the mapping lines still give every subject its disposition.
 
 ## Worked example: two dancers, new cast, new location
 
-Hypothetical example; no result evidence is attached.
+Hypothetical explicit scene-image-off example; no result evidence is attached.
 
 Source: 8.0 s, 9:16, 30 fps, one continuous shot with a slow push-in and a
 half orbit to the right at about 0:05. Two dancers on a concrete parking-garage

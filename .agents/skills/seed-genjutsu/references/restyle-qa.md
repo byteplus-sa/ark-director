@@ -9,6 +9,13 @@ for routing and caller responsibilities.
 
 ## Picture checks
 
+For enabled [visual preparation](visual-reference.md), inspect and select the
+actual full-scene still before downstream use. Check whole-frame medium,
+same identities/place/layout, scale, contacts, occlusions and reference leakage.
+The generated scene is appearance-only, not a style-only donor or a frozen
+first frame. Failed/unselected images block video use; changed scene/refs or
+mode/source/frame/brief bindings invalidate dependent review and promotion.
+
 Play the output at full speed, then step through it beside the source.
 Record each item as pass, fail or not applicable.
 

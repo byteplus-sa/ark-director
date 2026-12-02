@@ -194,9 +194,9 @@
     {
       "skill": "seed-genjutsu",
       "before_lines": 1282,
-      "after_lines": 146,
+      "after_lines": 154,
       "before_bytes": 72791,
-      "entry_bytes": 9343,
+      "entry_bytes": 9890,
       "references": [
         ".agents/skills/seed-genjutsu/references/audio-and-lipsync.md",
         ".agents/skills/seed-genjutsu/references/compact-legacy.md",
@@ -227,17 +227,19 @@
         ".agents/skills/seed-genjutsu/references/swap-qa.md",
         ".agents/skills/seed-genjutsu/references/swap-templates.md",
         ".agents/skills/seed-genjutsu/references/understand-prompts.md",
-        ".agents/skills/seed-genjutsu/references/vfx-edit.md"
+        ".agents/skills/seed-genjutsu/references/vfx-edit.md",
+        ".agents/skills/seed-genjutsu/references/visual-reference.md"
       ],
       "baseline_note": "Combined entrypoints at f9114e9ed1388a0d83ccf80cbf325e5f6db5a0cd before consolidation; no measured token or behavioral claim.",
       "representative_path": {
-        "scenario": "Words-only full-frame restyle prompt",
+        "scenario": "Default-on scene-matched restyle prompt handoff",
         "files": [
           ".agents/skills/seed-genjutsu/SKILL.md",
           ".agents/skills/seed-genjutsu/references/restyle.md",
-          ".agents/skills/seed-genjutsu/references/restyle-grammar.md"
+          ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
+          ".agents/skills/seed-genjutsu/references/visual-reference.md"
         ],
-        "loaded_bytes": 31109,
+        "loaded_bytes": 47196,
         "measurement": "Exact bytes for the declared local loading path, not measured agent tokens or behavior."
       }
     }

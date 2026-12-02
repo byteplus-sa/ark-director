@@ -39,8 +39,8 @@ Do **not** use this mode when the user only wants to:
 - write a VFX prompt without submitting (see [VFX edit](vfx-edit.md))
 - generate text-to-video or image-to-video (see `seedance-prompt` for any selected exact model; execution follows the routing contract)
 - generate standalone images or audio (use Seedream / Seed Audio skills).
-  Default-on character scene preparation is a dependent stage of an authorized
-  character swap, not standalone image production.
+  Default-on visual preparation is a dependent stage of an authorized
+  character swap, restyle or motion transfer, not standalone image production.
 
 
 ## Input and output contract
@@ -62,7 +62,10 @@ mentioned in prose are relative to this reference directory unless a link says o
 - [Recast And Variants](recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
 - [Character Scene Image](scene-image.md) - Default-on character-swap preparation,
   full combination preflight, image operation, selection and video rebinding.
-  Explicit off and non-character modes follow the direct reference sequence.
+- [Restyle And Motion Visual Reference](visual-reference.md) - Default-on actual
+  frame plus optional supplied refs to Seedream; original video plus supplied
+  refs and selected generated still to Seedance. Explicit off uses direct inputs;
+  other swap classes and VFX do not acquire this preparation.
 
 ## Orchestration boundary
 
@@ -92,7 +95,7 @@ flowchart TD
     IN["Authorized source transformation"] --> GATE
     GATE{"Inputs and applicable stage combinations supported?"} -->|No| HOLD["Report unresolved; no dependent generation"]
     GATE -->|Yes| SCENE
-    SCENE{"Character swap with scene image enabled?"} -->|No| PROMPT
+    SCENE{"Character swap, restyle or motion with visual preparation on?"} -->|No| PROMPT
     SCENE -->|Yes| REUSE
     REUSE{"Matching selected scene exists?"} -->|Yes| PROMPT
     REUSE -->|No| IMAGE["Register Seedream 5.5 scene request; generate and save"]
@@ -117,8 +120,15 @@ Route selection precedes Step 1. A VFX edit takes its prompt from
 submit as an edit. Enabled character swaps first follow
 [scene-image preparation](scene-image.md), retaining the original clip and
 selecting the still before the video request is frozen and registered.
-Prompt-only returns both prompts and a pending scene slot without running
-that branch. A Motion Transfer recast takes its prompt from
+Restyle and motion transfer first follow [visual preparation](visual-reference.md):
+image-stage source frame Image1, supplied refs Image2+; video-stage original
+Video1, supplied refs Image1..N, selected still ImageN+1. With no supplied refs,
+the generated still is downstream Image1. Original video controls motion/camera;
+the still guides appearance, not a first frame. Character order stays unchanged.
+Prompt-only returns both prompts and a pending scene slot without running that
+branch; analysis-only does not prepare an image. Unknown combinations or an
+unselected still block dependent generation, never silently disable the stage.
+A Motion Transfer recast takes its prompt from
 [Motion recast](motion-recast.md) and submits on the motion reference route
 or its full-frame edit fallback. A Restyle takes its prompt from
 [Restyle](restyle.md) and submits on its edit route (reference route as the alternative). Object Swap, Motion
@@ -225,7 +235,7 @@ Before submitting, verify:
    bandwidth; the MCP server handles encoding).
 2. **Element references exist** — for each path in `element_refs`, confirm the
    selected file exists with current hashes and declared roles. Individual
-   character views, location/prop images and an enabled character scene still
+   character views, location/prop images and enabled selected scene stills
    retain their own source and selection lineage. Never bind a
    storyboard, board panel or sketch grid: its panel numbers and drawn look
    leak into the video and output-copyright rejections rise.
@@ -293,6 +303,9 @@ Before declaring a VFX shot complete, verify:
       legacy natural-language headings/checklist only for the supported 2.0 branch.
       The complete review is bound to the exact prepared request hash.
 - [ ] **Supported model/mode/resolution** — face/detail fidelity included in QA
+- [ ] **Visual preparation** — applicable mode's complete image/video combinations,
+      measured frame lineage, ordered supplied refs and actual selected still
+      are current; changed creative bindings need a new video Draft.
 - [ ] **Final audio re-checked** — a promoted final's audio is not byte-identical
       to the draft's
 - [ ] **Chaining inputs** — requested last-frame output and the next shot

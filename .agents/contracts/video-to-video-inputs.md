@@ -4,6 +4,15 @@ This contract covers identity references, source footage and audio preservation
 for the motion-recast, object-swap, restyle, VFX-edit and execution modes of
 `seed-genjutsu`.
 
+Restyle and motion transfer use default-on
+[visual preparation](../skills/seed-genjutsu/references/visual-reference.md):
+actual full source frame plus optional selected refs, then original video plus
+those refs and a selected generated still. No supplied image is not opt-out.
+Explicit off/words-only/no-image-generation wins; default-on is not permission.
+Frame-only image synthesis and complete downstream counts/roles need current
+support before dependent assets. Character swaps keep their identity-first
+recipe. All stages preserve the original source and audio.
+
 Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 
 ## Template Factory Direct Uploads
