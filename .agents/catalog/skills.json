@@ -273,8 +273,8 @@
     },
     "seedance-shot-design": {
       "kind": "leaf",
-      "description": "Design the shot plan for a Seedance scene before any prompt is written: shot count and duration, the job of each shot, size, framing (single, two-shot, group, over-the-shoulder, over-the-hip, point of view, insert), angle, camera move, lens intent, named light sources and key side, the contrast between neighboring shots, and a variety check (V1-V10) at a chosen energy level (restrained, standard, kinetic). Use for narrative, ad, micro-drama, music-video and showcase clips when camera and light are not already locked, when a scene reads flat or static, or when the user asks for a shot list, coverage, shot framing, or more dynamic camera work and lighting. Returns a shot plan record and the per-shot facts a Seedance 2.5 prompt carries. Not for static assets, source-preserving edits (object swap, restyle, recast), or task submission.",
-      "readme_summary": "Plan per-shot coverage for Seedance scenes: shot count and jobs, size, framing, angle, camera move, lens intent and light per shot, with variety rules and an energy level.",
+      "description": "Design requested shot coverage or resolve complex blocking, camera, lens, focus and light relationships for Seedance. Use for a shot list, a named camera path or a diagnosed readability problem. Keep plain-language direction and existing source locks.",
+      "readme_summary": "Plan requested coverage, complex camera or focus relationships, or repairs to an observed readability problem.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -336,7 +336,7 @@
     },
     "seedance-pacing-presets": {
       "kind": "leaf",
-      "description": "Turn a named pacing or rhythm preset \u2014 speed ramp, slow motion, slow-mo, bullet time, ramp up, flash in/out, impact moment, montage, montage pacing, cut rhythm, time-lapse, freeze frame, progressive or partial change (an outfit or material changing part by part), named cuts or transitions, timing, or speed up \u2014 into a canonical, timestamped motion, cut, and pacing block for the Seedance 2.5 prompt. Use when the user or a shot plan asks to direct a scene's rhythm, tempo, or editing energy rather than only its content. Bullet time here is the freeze/slow-mo speed ramp; the camera-orbit technique belongs to seedance-camera-presets. Single Shot here is no-cuts pacing; the one-take pass-through camera path belongs to seedance-camera-presets.",
+      "description": "Write Seedance timing direction for held shots, steady motion, changing rhythms, speed ramps, time treatments and cuts.",
       "readme_summary": "Compose prompt-only rhythm, speed ramps, time-lapse, freeze frame, progressive part-by-part changes and named picture/audio transitions, including match cuts, dissolves, wipes and J/L cuts.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -669,8 +669,8 @@
     },
     "micro-drama": {
       "kind": "orchestrator",
-      "description": "Produce vertical short-form micro-drama episodes end to end for any market: source-led 9:16 episodes, with an optional hook, reveal and cliffhanger template and optional to-be-continued card. Orchestrates a market story writer when one exists (for example filipino-micro-drama), then appealing canon sheets, planning-only storyboards, review-mode-aware Seedance 2.5 scene clips with native dialogue bound to element references, speech-to-text dialogue QA with scoped repair decisions, ungraded assembly, unchanged native audio, and an optional full-episode showreel, all in a HyperFrames Studio project. Use for micro-dramas, vertical dramas, ReelShort/DramaBox-style series, TikTok drama episodes, or batches of several independent episodes produced in parallel. Do not use for a single prompt, a non-episodic ad, a music video, or long-form film; use film-production for general multi-scene work.",
-      "readme_summary": "Produce source-led vertical micro-drama episodes with an optional hook/reveal/cliffhanger template, element references, draft-first generation, dialogue QA, ungraded delivery with unchanged native audio and an optional showreel.",
+      "description": "Orchestrate short-form episodic drama from a supplied premise or serial format through canon, shots, review and delivery. Preserve the brief's language, aspect, ending and season conventions. Use for one episode or a batch, including vertical micro-drama. For an isolated prompt use its authoring skill.",
+      "readme_summary": "Orchestrate brief-led episodic drama, including requested serial conventions, through reviewed shots and delivery.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

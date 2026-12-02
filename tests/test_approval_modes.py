@@ -172,6 +172,22 @@ class ApprovalModeTests(unittest.TestCase):
             findings = request_validation.candidate_review_findings(self.root, review, artifact, self.hash(artifact))
             self.assertTrue(any(finding.rule_id == 'approval.inspection_method' for finding in findings))
 
+    def test_passing_style_cannot_override_failed_event_or_incomplete_sound(self):
+        artifact = 'take.mp4'
+        (self.root / artifact).write_bytes(b'synthetic media')
+        self.review(artifact, 'review.json', 'playback_and_listening')
+        review = json.loads((self.root / 'review.json').read_text())
+        review['checks'] = [{'criterion': 'Painted texture', 'status': 'pass', 'evidence': 'Brushwork visible throughout.'}]
+        self.assertFalse(request_validation.candidate_review_findings(self.root, review, artifact, self.hash(artifact)))
+        for status, criterion, evidence in (
+            ('fail', 'Ribbon catches on the door', 'At 2.1s the ribbon falls clear.'),
+            ('incomplete', 'Latch clicks', 'Audio playback unavailable.'),
+        ):
+            with self.subTest(criterion=criterion):
+                review['checks'][1:] = [{'criterion': criterion, 'status': status, 'evidence': evidence}]
+                findings = request_validation.candidate_review_findings(self.root, review, artifact, self.hash(artifact))
+                self.assertIn('approval.passing_review', {finding.rule_id for finding in findings})
+
     def test_interrupted_decision_write_recovers_canvas_and_audit_once(self):
         service = self.service()
         original = selection.atomic_write

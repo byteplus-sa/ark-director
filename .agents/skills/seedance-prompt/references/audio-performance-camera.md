@@ -191,9 +191,9 @@ exact layout or copy. Keep exact typography in post and inspect actual output.
 
 ## Camera language
 
-Put camera facts on every shot of a clip that cuts, and choose each shot's size,
-angle and move from the scene's shot plan; see [Shot Staging](shot-staging.md).
-A prompt with no camera line leaves the model free to choose the flattest default.
+Use camera terms when they express requested coverage or make an event readable.
+Carry any supplied framing or movement through the relevant shots.
+See [Shot Staging](shot-staging.md).
 
 ### Basic terms
 

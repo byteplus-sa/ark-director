@@ -5,9 +5,7 @@ description: Develop micro-drama concepts, loglines, episode briefs, series bibl
 
 # Filipino Micro-Drama
 
-Write Filipino-market micro-drama story material that performs on vertical
-platforms and reads as authentically Pinoy on screen. The output is a locked
-episode brief, or a set of briefs for a series or batch. Any production
+Write Filipino-market story material grounded in the supplied relationships, place and language. Return an episode brief or a set of briefs for a series or batch. Any production
 orchestrator can consume it.
 
 ## Inputs and outputs
@@ -24,37 +22,33 @@ Output per episode: the brief fields below, with dialogue in `{braces}`.
 Provide subtitle translations only when requested, and only in the requested
 target languages; preserve the locked dialogue separately. If subtitles are
 requested without a target language, ask before translating. Do not add
-translations merely because dialogue contains Tagalog. For batches, choose a
-different formula for each episode unless the user asks otherwise.
+translations merely because dialogue contains Tagalog. For batches, maintain an approved season pattern. Vary the premise or viewpoint when independent concepts are requested.
 
 ## Procedure
 
 1. **Plan a series first.** For 6-10 connected episodes, write the bible with
    [the series bible template](references/series-bible.md) before any episode brief.
-2. **Choose the formula.** Use [formulas](references/formulas.md). Match it to
-   the audience and to what can be staged with at most three recurring
-   characters and one or two locations.
-3. **Build the beats.** Hook in the first 3 s, then the setup, the sampal or
-   reveal with physical proof, and a cliffhanger held on a close-up. Keep each
-   scene to 3–5 short lines when the requested delivery fits. About 2.2 words
-   per second is an English planning estimate, not a universal gate. Use
-   measured delivery or a native-language-informed read with pauses, onset and
-   tail; preserve exact text and propose retiming before authorized rewrites.
-4. **Write the dialogue.** Follow [Taglish dialogue](references/taglish-dialogue.md):
+2. **Develop the premise.** Use the supplied relationships, setting, register
+   and the change the audience should perceive. Offer [genre formulas](references/formulas.md)
+   when the brief requests an episodic convention. Selecting the Filipino market
+   alone leaves cast size, conflict, proof, shot count and ending open.
+3. **Build the beats.** Preserve a supplied quiet reunion, closed ending or
+   wordless action. For an explicitly selected cliffhanger serial, a fast hook,
+   tangible proof and a held reaction are available devices. Fit any exact lines
+   to a timed read in the requested language and register.
+4. **For spoken scenes, write the dialogue.** Follow [Taglish dialogue](references/taglish-dialogue.md):
    preserve the requested language and locked wording, including plot-critical
    Tagalog words. Do not assign content to English or feeling to Tagalog by
    default. Keep lines speakable in the chosen register; use listening evidence
    to diagnose delivery problems, not language density or ASR difficulty alone.
-5. **Cast the characters.** Make every character appealing on a phone screen:
-   bright eyes and soft, readable faces, elders warm and endearing rather than
-   haggard, villains marked by wardrobe and manner. Spread a natural range of
-   complexions and hair silhouettes across the cast so each reads distinctly.
+5. **Cast the characters.** Derive the number, ages, silhouettes, wardrobe and
+   relationships from the story. Keep recurring people recognizable in their
+   selected framing.
 6. **Dress the world.** Use [visual signifiers](references/visual-signifiers.md)
    for settings, props, wardrobe and look. Everything is fictional: no real
    brands, plain unlettered surfaces instead of signage, no celebrity likeness.
 7. **Lock the brief.** Use [the episode brief template](references/episode-brief.md)
-   and state the formula, the logline and the cliffhanger question in one line
-   each.
+   and state the premise and intended ending. Include a formula or unresolved question when selected.
 
 ## Boundaries
 

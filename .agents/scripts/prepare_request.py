@@ -12,8 +12,8 @@ from typing import Any
 
 from operation_store import (
     adopt_submitted_operation,
-    prepare_operation,
     read_registry,
+    register_operation,
     registry_lock,
     require_current_approval_contract,
     require_provider_result,
@@ -24,6 +24,7 @@ from validate_request import (
     capability_digest,
     compute_request_hash,
     contained_path,
+    file_sha256,
     frontmatter,
     parse_frontmatter,
     prepared_evidence_findings,
@@ -188,7 +189,7 @@ def build_references(root: Path, items: list[str]) -> list[dict[str, Any]]:
         references.append(
             {
                 "path": path,
-                "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                "sha256": file_sha256(target),
                 "role": role,
                 "binding": f"@{kind} {counters[kind]}",
                 "approval_evidence": evidence,
@@ -379,23 +380,20 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], list[Finding]]:
         )
     request = build_request(root, args)
     findings = schema_findings(request, "generation-request.schema.json")
-    if not findings:
-        findings = prepared_evidence_findings(
-            root, request, adopting, existing_submission=adopting
-        )
     result: dict[str, Any] = {"request_sha256": request["request_sha256"]}
     review = capabilities = None
-    if args.capabilities and not findings:
-        capabilities = load_json(root, args.capabilities)
-        findings = validate_request(
-            root, request, capabilities, adopting, existing_submission=adopting
-        )
+    if not findings:
+        if args.capabilities:
+            capabilities = load_json(root, args.capabilities)
+            findings = validate_request(
+                root, request, capabilities, adopting, existing_submission=adopting
+            )
+        else:
+            findings = prepared_evidence_findings(
+                root, request, adopting, existing_submission=adopting
+            )
     if args.register and not findings:
         review = load_json(root, args.review) if args.review is not None else None
-        capabilities = load_json(root, args.capabilities)
-        findings = validate_request(
-            root, request, capabilities, adopting, existing_submission=adopting
-        )
         if args.review is not None and review is None:
             findings.extend(schema_findings(review, "review-result.schema.json"))
         findings.extend(
@@ -427,7 +425,7 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], list[Finding]]:
                     args.adopt_terminal,
                 )
             else:
-                prepare_operation(
+                register_operation(
                     root, request, capabilities, review, args.required_rule
                 )
         except ValueError as error:

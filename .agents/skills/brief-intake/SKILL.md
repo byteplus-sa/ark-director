@@ -61,8 +61,9 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. Missing technical move or
-preset names need not block an otherwise clear creative brief.
+Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+draft a direction now. Choose the framing, staging and light the scene needs.
+Keep those choices open to revision.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
 Answer them from the brief when you can and ask only when the answer changes
@@ -104,8 +105,9 @@ question; static images and sound-only briefs skip the ones that do not apply.
   sound, with silent picture and the authorized bed added in post; `silent`
   preserves purposeful silence. Separate lip-sync audio remains opt-in:
   use `lipsync_audio` only for a requested separate dialogue track. Preserve
-  accepted routes. If sound ownership is unresolved, ask which route is wanted
-  rather than treating wordless as picture-only. Confirm supported controls;
+  accepted routes. A draft may propose sound or leave its route open. If audio
+  ownership is unresolved and affects the requested result, ask before generation.
+  Wordless scenes may use native sound. Confirm supported controls;
   native audio may add unwanted speech or music despite exclusions. A post
   bed needs cue alignment to the measured cut, not a promise of frame sync.
 - **Look.** For delegated art direction, propose a custom palette, lens
@@ -136,11 +138,10 @@ platform or brief requires it.
 ## 3. Choose the appropriate depth
 
 - **Fast proposal (default):** give one compact treatment tied to the creative
-  spine and the axes needed to execute it. For a moving-image brief the
-  treatment always includes a camera and light stance, an energy level
-  (restrained, standard or kinetic), the audio route and the look, because
-  those carry the reaction and decide how footage is generated. Do not
-  produce alternatives or a questionnaire merely because a project is new.
+  spine and the axes needed to execute it. Start with the
+  visible or audible event, existing locks, and how the viewer will recognize it.
+  Choose camera, lighting, pace and look when they support that event. Record sound
+  ownership when it affects generation. Do not generate alternatives simply because a project is new.
 - **Exploration:** only when direction is unresolved or the user requests
   alternatives, offer materially different treatments or a focused question.
   Two treatments are a useful option, not a required exploration exercise. Distinguish
@@ -160,10 +161,8 @@ of the same shot does not constitute two treatments.
 
 Every recommended choice needs a concrete visible or audible purpose and a
 tradeoff where it affects feasibility. Choose coherent instructions over an
-exhaustive preset stack: fewer axes are fine, but a moving-image brief is never
-left without a camera and light stance. A static or locked camera is a proposal
-that needs a reason tied to the idea (a held reaction, a revealed contradiction,
-a format that is static by design), not a neutral default.
+exhaustive preset stack. A clear event can stand on its own. Record a named
+control or a creative proposal where it changes what the audience perceives.
 
 | Axis | Derivation | Composition hint for a calling agent |
 | --- | --- | --- |
@@ -180,8 +179,7 @@ a format that is static by design), not a neutral default.
 
 These hints do not require loading sibling skills. Never require acting for a
 product-only still, a camera move for an audio brief, or a speed ramp because a
-genre is energetic. Do not leave a narrative, ad, music-video or showcase brief
-without a camera and light stance, and name the energy level it implies. Genre examples such as noir concealment or comic reaction
+genre is energetic. Keep unspecified axes available for the agent to decide. Genre examples such as noir concealment or comic reaction
 holds are optional creative heuristics, not model requirements or performance
 claims. A bright noir comedy can use information withholding in cheerful light;
 it need not inherit a neon palette or fear performance.

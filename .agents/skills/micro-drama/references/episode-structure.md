@@ -5,8 +5,7 @@ checking an episode brief, or when no market writer skill supplies one.
 
 ## Format
 
-The following is an optional development template, not a mandatory arc or
-cadence for supplied writing. Preserve source intent, exact words and canon.
+Use the following serial recipe only when selected. For other stories, record the premise, relevant cast, requested format and intended ending directly. Preserve source intent, exact words and canon.
 Confirm the episode's audience response, attention carrier and ending purpose;
 record early sound/editorial intent and project-specific playback criteria.
 Adapt durations and coverage to the approved scene, including equal lengths,
@@ -55,7 +54,7 @@ For a selected cliffhanger, a held close-up before the card is an option.
 Duration and framing follow the time needed to perceive the ending; no hold
 minimum applies. Preserve a supplied unresolved question or resolved ending.
 
-## Cards
+## Optional cards for a selected serial
 
 - **Title card:** 1.5–2 s, deterministic HTML render, placed after the cold
   open line or dissolving in under it, never before the hook.
@@ -67,7 +66,7 @@ minimum applies. Preserve a supplied unresolved question or resolved ending.
 
 A market writer skill or the author supplies:
 
-1. `slug`, title, market, language and register, formula.
+1. `slug`, title, market, language and register, plus a formula when explicitly selected.
 2. Logline in one sentence.
 3. Cast table: name, age, look, wardrobe, always-worn items, role.
 4. Locations: layout, light, time of day, geography-critical landmarks.

@@ -4,9 +4,9 @@
     {
       "skill": "seedance-prompt",
       "before_lines": 1336,
-      "after_lines": 199,
+      "after_lines": 202,
       "before_bytes": 62913,
-      "entry_bytes": 11439,
+      "entry_bytes": 11654,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,7 +30,7 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22317,
+        "loaded_bytes": 22532,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },

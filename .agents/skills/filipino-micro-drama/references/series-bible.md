@@ -5,7 +5,12 @@ Write the bible first, lock it, then write each episode brief with
 [the episode brief template](episode-brief.md). A bible is story material only; it
 names no model, task or file.
 
-## Template
+Start with the premise, recurring cast, continuity and each episode’s distinct
+event and ending. A season can contain self-contained stories. Keep an accepted
+series signature consistent. The following template and devices apply when
+the brief selects a serialized mystery with recurring cliffhangers.
+
+## Optional serialized mystery template
 
 ```text
 ## <slug> — "<Series title>" (<main formula> + <supporting formula>)
@@ -26,7 +31,7 @@ Ladder:
 Open choices for the owner: <ending: closed or season cliffhanger>, <tone>, <purpose>.
 ```
 
-## Rules
+## Devices for the selected mystery
 
 - **One spine, one hidden truth.** Every episode ends on a question that the
   ladder answers later; no question is answered before the episode that owns it.

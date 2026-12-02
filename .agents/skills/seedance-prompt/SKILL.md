@@ -37,15 +37,18 @@ separately authorized execution, review, media preparation and persistence.
 **Subject + Action or Event + Scene and Environment + Visual Style +
 Camera Movement or Cuts + Audio**
 
-Start with who or what matters and the event or sustained state the audience
-should perceive. Add the remaining parts only when supplied, requested or needed
-for clarity. This is a flexible composition aid, not a rigid heading order.
-Do not describe the same action twice or pad the prompt with unused presets.
+For a new scene, even a one-line subject or action is enough to draft a shot.
+Choose what the viewer should notice. Frame and stage the action so it reads,
+use light that fits the setting or requested mood, and carry positions, screen
+direction and light sources across cuts. When concealment matters, decide what
+stays hidden. Express the choices that affect this scene in plain language.
+Honor supplied references and locks. For a narrow edit, change only its scope.
+Use the phrasing below in any order and omit parts the scene does not need.
 
 ```text
 <Subject> performs <primary action or sustained state> in <scene>.
-The visuals feature <requested medium, lighting, lens character and look>.
-Use <requested framing, camera path or cuts, with relevant endpoints>.
+The visuals feature <the medium or light that matters here, if any>.
+Use <framing, movement or a hold that serves the action>.
 Audio includes <selected dialogue, ambience, effects, music or silence>.
 Keep <critical identity, spatial, timing and preservation constraints>.
 ```

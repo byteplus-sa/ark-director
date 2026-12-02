@@ -76,14 +76,11 @@ action would look silly, such as a compelled walk across a room.
 - Shots: a strong push-in on the character's face while a declared light cue
   dims or switches the room lights off during the move. Then an assembly blink
   cut (see the pacing preset skill) straight to the end state, such as the
-  character already kneeling. Prompted focus loss tends not to hold (see
-  the lens preset skill), so generate the push-in with ordinary focus and add
-  any defocus ramp in post.
+  character already kneeling. When a focus shift is requested, name both planes and verify the actual result. Propose post defocus only for a demonstrated miss.
 - What changes: focus, light and position all change between the two clips;
   the missing action is never shown.
 - Generate the push-in and the end state as separate clips at natural lengths.
-  The defocus ramp and the blink, a few frames of darkness or soft image, are
-  added in post.
+  Join with the selected blink in assembly. Keep a requested focus shift in the source prompt; authorize post repair separately.
 - Watch for: a prompt that asks one clip to "skip" the walk. The model fills
   the gap with a walk. Keep the ellipsis in the edit.
 
@@ -126,9 +123,9 @@ Use when attention should shift inside one frame.
   trucks or pushes past it, or the subject steps out from behind it, so the
   subject takes over the frame.
 - What changes: what the frame is about, carried by the move or the staging.
-- Watch for: a prompted rack focus as the device. Seedance tends to keep a face
-  sharp, so a pull from the face to the background fails, and a pull onto a
-  face is unverified. Plan the shift as a move, or mark the focus pull `post`.
+- Watch for: loss of the requested focus pull. Preserve its starting plane and
+  endpoint in the prompt. Inspect playback before offering a blocking change
+  or separately authorized post repair.
 
 ## Transition shot between places
 
@@ -226,5 +223,5 @@ equal timing, stable light and sustained attention.
 | Equal shot lengths around a supplied turn | Is the supplied change readable? | Use performance evidence within the locks; change duration only when requested or motivated, and do not invent a turn |
 | A move that decorates but has no story reason | Movement without meaning adds noise | State what the move reveals or emphasizes |
 | A long spot with many beats in one request | Can the viewer perceive the action within supported generation limits? | Split only as needed for feasibility and intended rhythm; no fixed cadence or `wow` quota |
-| A focus pull away from a face asked of the prompt | Drafts keep the face sharp | Generate with ordinary focus and add the defocus in post |
+| A focus pull away from a face asked of the prompt | An observed draft holds the face sharp | Keep the requested planes and compare a targeted repair; post requires authorization |
 | A multi-character scene covered by clean singles only | Is the intended relationship readable? | Preserve purposeful isolation; add shared framing only where it supplies missing evidence |

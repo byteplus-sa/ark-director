@@ -24,8 +24,7 @@ characters or plots.
   show.
 - Formulas with one location per scene and two or three characters hold
   identity best.
-- Kabit and hidden-heir stories are the strongest vertical-platform performers
-  in 2024–2026. Aswang and kilig add range to a batch.
+- Select a convention for its fit to the premise and audience. Performance rankings require relevant campaign evidence.
 
 ## Source basis
 

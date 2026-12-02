@@ -1,33 +1,18 @@
 # Episode Brief
 
-Read [the entrypoint](../SKILL.md). Fill every field; a production
-orchestrator treats the dialogue as locked wording.
+Read [the entrypoint](../SKILL.md). Record the premise, intended ending and
+relevant cast, location and continuity facts. A brief may use one shot or more,
+with dialogue in the selected language or a wordless event. Carry accepted
+lines exactly. Use a formula, timed hook, proof reveal, close-up, cliffhanger
+or subtitle track only when selected. Preserve established season conventions.
 
-## Template
+## Brief
 
-```text
-## <slug> — "<Title>" (<formula>)
-
-Formula: <formula + key devices>.
-Logline: <one sentence>.
-Cliffhanger question: <the question the episode leaves open>.
-
-Cast (≤3): **<Name>** (<age>, <complexion and hair>, <appealing look>,
-<wardrobe>, always-worn: <items>). ...
-Location(s): <name> — <layout, landmarks, light, time of day>.
-Props: <story-critical objects, described as plain, unlettered surfaces>.
-Dialogue mode: <requested language, register and code-switch preference; clarify if material and unknown>.
-
-S1 Hook (<N> s, <W> words): <action beats>.
-- <Speaker>: {<exact line>}
-S2 Turn (<N> s, <W> words): <action, sampal or reveal, proof shown in close-up>.
-- <Speaker>: {<exact line>}
-S3 Cliffhanger (<N> s, <W> words): <action>; hold on <character>'s face.
-- <Speaker>: {<exact line>}
-
-Subtitles: <requested target language(s), or none>; "<approved source line>" = "<approved translation>"; ...
-Limits: fictional cast, no real brands, plain unlettered surfaces, non-injurious conflict.
-```
+- Premise and audience.
+- Supplied cast and setting, including relationships the viewer must recognize.
+- Relevant action and the evidence that lets the ending read.
+- Requested language, register, code-switching, dialogue and subtitle choices.
+- Selected recurring form or unresolved decision, if applicable.
 
 Use measured delivery or a native-language-informed read to fit each scene,
 including pauses, onset and tail. About 2.2 words per second is an English

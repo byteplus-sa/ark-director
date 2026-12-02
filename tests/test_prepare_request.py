@@ -12,6 +12,7 @@ import unittest
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".agents/scripts"))
@@ -380,6 +381,27 @@ class PrepareRequestTests(unittest.TestCase):
         self.assertEqual(result["findings"][0]["rule_id"], "registry.prepare")
         tasks = json.loads((self.root / "task_ids.json").read_text())["tasks"]
         self.assertEqual(len(tasks), 1)
+
+    def test_registration_uses_one_preflight_and_rechecks_changed_reference(self) -> None:
+        _, dry = self.run_cli(self.argv())
+        self.write_review(dry["request_sha256"])
+        previous = MODULE.register_operation
+        reference = self.root / "elements/hero/vid_hero_motion_v01.mp4"
+
+        def change_before_registration(*args: Any, **kwargs: Any) -> None:
+            reference.write_bytes(b"changed after preflight")
+            previous(*args, **kwargs)
+
+        with (
+            patch.object(MODULE, "validate_request", wraps=MODULE.validate_request) as preflight,
+            patch.object(MODULE, "register_operation", side_effect=change_before_registration),
+        ):
+            code, result = self.run_cli(self.register_args())
+        self.assertEqual(preflight.call_count, 1)
+        self.assertEqual(code, 1)
+        self.assertIn("reference content changed", result["findings"][0]["message"].lower())
+        if (self.root / "task_ids.json").exists():
+            self.assertEqual(json.loads((self.root / "task_ids.json").read_text())["tasks"], [])
 
     def register_args(self, *extra: str) -> list[str]:
         return self.argv(

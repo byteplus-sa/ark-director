@@ -2,7 +2,7 @@
 
 Read [the entrypoint](../SKILL.md). Use this reference to dress settings,
 props and wardrobe so an episode reads as Filipino without signage or a real
-brand.
+brand. Use only details supported by the characters and setting. These are optional examples for specific stories.
 
 ## Settings
 
@@ -48,11 +48,7 @@ wrist or neck throughout.
 
 ## Look
 
-- Teleserye warmth: motivated practical light, warm homes, cool-gold mansions,
-  rain or night for heartbreak.
-- Micro-drama punch: saturated color, tight close-ups, a push-in on the slap, a
-  whip to the reaction, a held final close-up.
-- Keep all generated footage free of on-screen text; titles and the
-  "ABANGAN..." card are added in post.
-- Colour stays as generated; a grade or retro look is a post choice made only
-  on request.
+Use the selected medium and look. In an explicitly chosen teleserye serial,
+a reaction close-up, warm practical light or a teaser card are available
+choices. Record a card only when selected; preserve wordless and closed endings.
+Keep generated footage free of overlay text. Compose requested copy in post.

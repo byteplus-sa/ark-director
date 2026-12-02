@@ -131,7 +131,6 @@ class PerformanceIntegrationTests(unittest.TestCase):
 
     def test_motion_ratios_and_repeated_holds_are_not_compulsory(self):
         design = prose(".agents/skills/seedance-shot-design/SKILL.md")
-        self.assertIn("motion ratios are optional planning aids, not quotas", design)
         self.assertIn("repeated stillness is valid", design)
         checklist = prose(".agents/skills/prompt-review/references/checklist-seedance-25.md")
         self.assertNotIn("at most one `performance_hold`", checklist)

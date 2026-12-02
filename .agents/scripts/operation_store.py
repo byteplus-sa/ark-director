@@ -20,7 +20,6 @@ from validate_request import (
     contained_path,
     parse_frontmatter,
     prepared_evidence_findings,
-    project_mode_findings,
     request_review_findings,
     schema_findings,
     studio_project,
@@ -196,28 +195,42 @@ def prepare_operation(
     existing_submission: bool = False,
 ) -> None:
     findings = validate_request(
-        root,
-        request,
-        capabilities,
-        allow_board_references,
+        root, request, capabilities, allow_board_references,
         existing_submission=existing_submission,
     )
-    findings.extend(
-        request_review_findings(
-            root, review, request.get("request_sha256", ""), required_rule_ids
-        )
-    )
+    findings.extend(request_review_findings(
+        root, review, request.get("request_sha256", ""), required_rule_ids
+    ))
     if findings:
         raise ValueError("; ".join(finding.message for finding in findings))
+    register_operation(
+        root, request, capabilities, review, required_rule_ids, allow_board_references,
+        existing_submission=existing_submission,
+    )
+
+
+def register_operation(
+    root: Path,
+    request: dict[str, Any],
+    capabilities: dict[str, Any],
+    review: dict[str, Any] | None,
+    required_rule_ids: list[str],
+    allow_board_references: bool = False,
+    *,
+    existing_submission: bool = False,
+) -> None:
     with selection_lock(root), registry_lock(root) as path:
-        mode_findings = project_mode_findings(root, request)
-        mode_findings.extend(
+        findings = validate_request(
+            root, request, capabilities, allow_board_references,
+            existing_submission=existing_submission,
+        )
+        findings.extend(
             request_review_findings(
                 root, review, request.get("request_sha256", ""), required_rule_ids
             )
         )
-        if mode_findings:
-            raise ValueError("; ".join(finding.message for finding in mode_findings))
+        if findings:
+            raise ValueError("; ".join(finding.message for finding in findings))
         require_current_approval_contract(root, request)
         registry = read_registry(path)
         if any(

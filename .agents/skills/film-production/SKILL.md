@@ -130,9 +130,7 @@ paid video submission and again at assembly. In short:
    sustained holds, contrast and wow images are choices, not quotas.
 4. **Storyboards plan; they are never bound** as Seedance references. Bind
    element references and write staging in the prompt.
-5. **People in video inputs** (extension, video-to-video) need `asset://`
-   Virtual Portrait identities; otherwise use short single passes and a
-   blocking map.
+5. **People in video inputs.** Select the authorized route using the [video-input contract](../../contracts/video-to-video-inputs.md). Verify rights, consent, account entitlement and input compatibility for direct-reference adaptations.
 6. **Text-free footage.** Overlays, end cards and any required labels are added
    in post; add a disclosure label only when the user, platform or brief requires one.
 7. **Ungraded assembly** in original colours, exact-length intermediates, one
@@ -161,8 +159,7 @@ For the active stage:
    `approve_for_me`, or a recommendation and the user's chat answer in
    `ask_for_approval`. Choose takes with `studio_project.py candidates`, a swap
    in Studio (or `place`), then `record-selection`.
-7. Run `studio_project.py sync` after every material change and open the
-   project in Studio for visual review of shot takes.
+7. Sync material shot manifest changes together. Open Studio for visual review when a playable shot or changed timeline is ready.
 8. Exit with `studio_project.py stage <project> complete <stage-id>`; skip
    out-of-scope `storyboard-visual-plan` or `audio-preparation` with
    `stage <project> skip <stage-id> --reason TEXT`; reopen a completed stage
@@ -196,16 +193,13 @@ take selection or promotion; a correct transcript is insufficient. At assembly,
 verify that trims retain registration, response and intended performance state.
 Preserve quiet holds and exact dialogue; no motion quota overrides the plan.
 
-At the scene breakdown stage, run `seedance-shot-design` for every narrative,
-ad, micro-drama, music-video or showcase scene before any shot prompt is
-written, and store the plan in the scene file's `## Shot plan` section. The
-plan stays `draft` until the scene's locations are approved, then is
-revalidated before shot generation. An exempt scene records its
-`static_reason`. The plan carries the project's confirmed camera, lens,
-lighting, pacing and energy axes into the shot lines or records a scene
-override. At shot generation, inspect each take against its plan: record
-missing cuts, moves or light changes as defects; block only when a lock or
-declared critical criterion fails, not merely because a shot has a turn label.
+Write an ordinary shot directly with `seedance-prompt` from its observable event,
+relevant locks and evidence of success. Choose `seedance-shot-design` for coverage
+requests, complex relationships or an observed problem. Revalidate selected plans
+and references when their sources change. For each decisive action or sound, record
+its own timestamp and outcome after playback or listening. A stylistic pass cannot
+compensate for a missing event. If the outcome changes, record it as an alternate
+and seek the applicable selection decision before promotion. Missing observation stays incomplete.
 Body speed, amplitude, interruptions and recovery follow source intent and
 plausibility with no universal burst cap. Speech allows kinetic coverage when
 required delivery and performance remain readable; assess actor energy,
