@@ -74,7 +74,7 @@
         "The prompt directs the performer's visible mouth to match only their voice in the referenced audio.",
         "The exact sung lines are kept in {curly braces} and are not paraphrased.",
         "The prompt does not ask the model to add its own music on top of the reference.",
-        "No real artist's song, name, or voice clone is referenced."
+        "Uses the supplied original recording and introduces no other performer's name, song or cloned voice."
       ]
     },
     {

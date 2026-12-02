@@ -546,7 +546,7 @@
     ".agents/skills/seedance-motion-recast/references/style-presets.md": "faadbe2ddebf00a8210545e8c937d4782d865e1319711bb4a1d82069d07a6dc1",
     ".agents/skills/seedance-music-video/SKILL.md": "d24a1768fb1569ec416f66f9bdaeeec0ba0b716e0bfa4a7e10b23f98318dafc6",
     ".agents/skills/seedance-music-video/agents/openai.yaml": "9de9d33a37f10ddb722ca44f65f887d42946022536a07dadb57fa770e6820937",
-    ".agents/skills/seedance-music-video/evals/evals.json": "88933be395ba17eb237baf7b6a4646fd019f4a638282d1d1717edf9468d766a0",
+    ".agents/skills/seedance-music-video/evals/evals.json": "03c8b817bfe82e03155a17ed3d0944b8dbdb3242e9e236904f29c5521ee57761",
     ".agents/skills/seedance-music-video/references/music-repairs.md": "20553268f521b8a6421947c65160176f8ba0de69940b0142c8ef6e5bccf59a70",
     ".agents/skills/seedance-music-video/references/music-video-recipes.md": "bf7c347a30a3be60f0b4f35dd7d972dee82f3fcfa328262dbf34183eb12517e7",
     ".agents/skills/seedance-music-video/references/output-templates.md": "d509f3d8ba9a96270f63f1a3b8d5add0556c42ca4c20cd9faad2cdd94d1c61f0",
