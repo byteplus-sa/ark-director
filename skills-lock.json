@@ -166,6 +166,13 @@
       "computedHash": "f5a793dc15525d29936719cdd7652d5cb3f60d29afdf72a84ad828dc0d06a001",
       "sourceNotes": "Adapted from a user-supplied prompt-only bundle, source version 1.4.2 (original entrypoint SHA-256 3ddd40aa66534616788bddeda9fb7478f69fb1dcf1d4f8b63124e260cea91849). Scoped to explicit Seed Audio 1.5 prompt work; automatic updater removed, private source URLs replaced with provenance labels, supplied planning limits distinguished from verified API support. Existing audio defaults remain unchanged."
     },
+    "seed-tts-3": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/seed-tts-3/SKILL.md",
+      "computedHash": "d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2",
+      "sourceNotes": "Adapted from a user-supplied consolidated prompting bundle, entrypoint SHA-256 d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2. Two internal-only reference links omitted; tag revision 52 and language revision 135 snapshots checked on 2026-11-13 retained. Prompt-only, no API calls, audio generation, training or script contracts; explicit Seed TTS 3 routing preserves existing audio defaults. Manual maintenance outside automated sync allowlists."
+    },
     "seedance-acting-console": {
       "source": "./local",
       "sourceType": "local",
