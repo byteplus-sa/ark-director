@@ -187,8 +187,13 @@ def read_inventory(root: Path, inventory: Path | None) -> set[str]:
                 "Inventory must be a JSON list of repository-relative files"
             )
         return set(value)
-    output = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
-    return set(output.decode().strip("\x00").split("\x00"))
+    try:
+        output = subprocess.check_output(
+            ["git", "ls-files", "-z"], cwd=root, stderr=subprocess.PIPE
+        )
+    except (FileNotFoundError, subprocess.CalledProcessError) as error:
+        raise ValueError("Cannot read the Git file inventory. Supply --inventory with a JSON list of repository-relative files.") from error
+    return set(output.decode().split("\x00")) - {""}
 
 
 def validate_workspace(

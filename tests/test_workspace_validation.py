@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -76,6 +77,38 @@ class WorkspaceValidationTests(unittest.TestCase):
         self.assertIn("catalog.coverage", {f.rule_id for f in validation.validate_workspace(self.root, promoted)[1]})
         self.skill.unlink()
         self.assertIn("bundle.integrity", {f.rule_id for f in validation.validate_workspace(self.root, portable)[1]})
+
+    def test_catalog_sync_accepts_prospective_archive_inventory_without_git(self):
+        catalog = self.root / ".agents/catalog"
+        catalog.mkdir()
+        (catalog / "skills.json").write_text(json.dumps({"skills": {"example": {
+            "kind": "leaf", "description": "Old", "readme_summary": "A useful example."
+        }}}))
+        (self.root / "skills-lock.json").write_text(json.dumps({"skills": {"example": {"sourceType": "local"}}}))
+        (self.root / "README.md").write_text("| **example** | Old. |")
+        candidate = self.skill.parent / "references/next.md"
+        candidate.parent.mkdir()
+        candidate.write_text("Prospective reference.")
+        (candidate.parent / "private.md").write_text("Unpublished notes.")
+        expected = [path.relative_to(self.root).as_posix() for path in (self.skill, candidate)]
+        inventory = self.root / "inventory.json"
+        inventory.write_text(json.dumps(expected))
+        cli = [sys.executable, str(ROOT / ".agents/scripts/sync_catalog.py"), "--root", str(self.root), "--refresh-integrity"]
+
+        unavailable = subprocess.run(cli, text=True, capture_output=True, check=False)
+        self.assertEqual(unavailable.returncode, 1)
+        self.assertIn("--inventory", json.loads(unavailable.stdout)["error"])
+        self.assertFalse((catalog / "integrity.json").exists())
+
+        preview = subprocess.run([*cli, "--inventory", str(inventory)], text=True, capture_output=True, check=False)
+        self.assertEqual(preview.returncode, 1)
+        self.assertIn(str((catalog / "integrity.json").resolve()), json.loads(preview.stdout)["changed"])
+        self.assertFalse((catalog / "integrity.json").exists())
+
+        subprocess.run([*cli, "--inventory", str(inventory), "--write"], check=True, capture_output=True)
+        self.assertEqual(set(json.loads((catalog / "integrity.json").read_text())["files"]), set(expected))
+        clean = subprocess.run([*cli, "--inventory", str(inventory)], check=True, capture_output=True)
+        self.assertEqual(json.loads(clean.stdout)["changed"], [])
 
     def test_invalid_yaml_and_name_return_diagnostics(self):
         self.skill.write_text("---\nname: example\ndescription: invalid: value\n---\n")

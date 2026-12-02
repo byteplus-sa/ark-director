@@ -16,15 +16,19 @@ def replacement_text(text: str, match: re.Match[str]) -> str:
     return text
 
 
-def desired_outputs(root: Path, refresh_integrity: bool) -> dict[Path, str]:
+def desired_outputs(
+    root: Path, refresh_integrity: bool, inventory: Path | None = None
+) -> dict[Path, str]:
     lock_path = root / "skills-lock.json"
     catalog_path = root / ".agents/catalog/skills.json"
     lock = json.loads(lock_path.read_text())
     catalog = json.loads(catalog_path.read_text())
     readme = (root / "README.md").read_text()
-    portable = read_inventory(root, None)
-    skills = sorted(p for p in (root / ".agents/skills").glob("*/SKILL.md")
-                    if p.relative_to(root).as_posix() in portable)
+    portable = read_inventory(root, inventory)
+    skills = sorted(
+        path for path in (root / ".agents/skills").glob("*/SKILL.md")
+        if path.relative_to(root).as_posix() in portable
+    )
     if {p.parent.name for p in skills} != set(catalog["skills"]) or set(
         catalog["skills"]
     ) != set(lock["skills"]):
@@ -88,11 +92,12 @@ def main() -> int:
     parser.add_argument(
         "--root", type=Path, default=Path(__file__).resolve().parents[2]
     )
+    parser.add_argument("--inventory", type=Path, help="JSON list of published repository-relative files")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--refresh-integrity", action="store_true")
     args = parser.parse_args()
     try:
-        outputs = desired_outputs(args.root.resolve(), args.refresh_integrity)
+        outputs = desired_outputs(args.root.resolve(), args.refresh_integrity, args.inventory)
         changed = [
             path
             for path, text in outputs.items()

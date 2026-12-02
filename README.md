@@ -407,7 +407,7 @@ This is an internal workspace. See the repository for license details.
 
 Install the locked Python tooling with `uv sync --locked`. Run `uv run python .agents/scripts/validate_workspace.py --offline`, `uv run python -m unittest discover -s tests -v`, and the scoped lint/type commands in AGENTS.md. These checks never submit provider generations.
 
-For uncommitted changes, supply `--inventory <prospective-files.json>` to validate the exact intended tracked file set without staging it. The validator otherwise uses `git ls-files`, so missing/untracked runtime dependencies fail rather than relying on local-only documents. Browser/media smoke tests use synthetic fixtures; paid provider checks are separate and explicitly scoped.
+For an exported tree or a prospective change, pass `--inventory <prospective-files.json>` to both `validate_workspace.py` and `sync_catalog.py`. This JSON list of repository-relative files can include new skills before staging. The catalog sync preview and `--refresh-integrity --write` use the same inventory. The validator otherwise uses `git ls-files`, so missing/untracked runtime dependencies fail rather than relying on local-only documents. Browser/media smoke tests use synthetic fixtures; paid provider checks are separate and explicitly scoped.
 
 Catalog descriptions and installed bundle hashes live in `.agents/catalog/`. Review source changes before refreshing integrity. Upstream commit revisions missing from legacy lock entries remain explicitly unknown.
 
