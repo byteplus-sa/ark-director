@@ -188,7 +188,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
-      "computedHash": "1bff24ac14fdc10555a6eec64c83d13d7cf1f189b312056a8e3a7dc303f61d32"
+      "computedHash": "fa101902da46afe1e52668868296c00018bd8854792583b1a7c6f657ac02383a"
     },
     "seedance-frame-break": {
       "source": "./local",
@@ -230,7 +230,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pacing-presets/SKILL.md",
-      "computedHash": "ac054b154c40bd1aa3ba7ac953b0dffc27c4914e4e0917fa6bfbb582ec2e1617"
+      "computedHash": "cbc51c8869973276c5acd0c4b8470ef7fb7646255d0e30c84a56aa5993ad1469"
     },
     "seedance-prompt-25-filipino": {
       "source": "./local",

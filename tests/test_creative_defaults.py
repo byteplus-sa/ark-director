@@ -310,7 +310,7 @@ class CreativeDefaultsTests(unittest.TestCase):
 
     def test_progressive_change_does_not_force_slow_crossings_or_fixed_intervals(self):
         paths = (
-            "seedance-pacing-presets/SKILL.md",
+            "seedance-pacing-presets/references/time-treatments.md",
             "prompt-review/references/checklist-seedance-25.md",
         )
         for relative in paths:

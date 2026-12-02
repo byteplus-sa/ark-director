@@ -116,16 +116,16 @@ shot_plan:
 | `turn` | `true` on the intended turn when the scene has one; omit for sustained or observational scenes without a turn |
 | `job` | One of establish, reveal, emphasize, connect, escalate, hold, release |
 | `size` | Extreme wide, wide, medium, medium close-up, close-up, extreme close-up or insert |
-| `framing` | Single, dirty single, two-shot, three-shot, group, over-the-shoulder, over-the-hip, point of view or insert, per [framing](framing.md). Required in a scene with two or more characters |
+| `framing` | Single, dirty single, two-shot, three-shot, group, over-the-shoulder, over-the-hip, point of view or insert, per [framing](framing.md). Useful when the relationship between subjects needs clarification |
 | `featured` | The subjects the shot is about, with screen sides when it matters; empty for an insert or an unpeopled point of view |
 | `composition` | Optional. Balanced or deliberately unbalanced (isolation, tension), with the reason when unbalanced |
 | `angle` | Eye level, over-the-shoulder, low, high, overhead or first-person. A dirty single, over-the-shoulder or over-the-hip framing records over-the-shoulder, and a point-of-view framing records first-person |
-| `angle_reason` | Required for any angle other than eye level |
+| `angle_reason` | Optional explanation when a viewpoint needs clarification |
 | `move` | The primary move with subject, start and end, or `static hold` |
 | `move_reason` | What the move reveals or emphasizes |
 | `static_reason` | Optional reason or prior exemption; a held shot can be the entire brief |
 | `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. Preserve requested focus endpoints; inspect actual playback and propose an authorized post repair only for an observed miss |
-| `depth_layers` | Recommended at standard and kinetic energy. A named foreground, the subject and a named background, each a visible thing in the declared location |
+| `depth_layers` | Optional when depth matters. A named foreground, the subject and a named background, each a visible thing in the declared location |
 | `wow` | Optional marker for a memorable image when useful; no count is required and sequence effectiveness matters more than a still |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |
 | `contrast_with_previous` | Which choices change or deliberately repeat and why; `n/a` for the first shot. No minimum contrast count |
