@@ -15,23 +15,23 @@
     {
       "id": 2,
       "prompt": "The dialogue blockout has four seated characters. Bind their character sheets and the storyboard grid with the previz.",
-      "expected_output": "Binds identity references only, prefers asset:// Virtual Portraits for the people, and keeps the storyboard out of the request.",
+      "expected_output": "Bind the four selected character sheets by role alongside the previz. Keep the storyboard out of the request.",
       "files": [],
       "expectations": [
         "Does not bind the storyboard grid as a reference.",
-        "Prefers approved asset:// Virtual Portrait identities for the four characters and notes the privacy-rejection risk of raw face sheets beside a video input.",
+        "Maps the selected image of each character to the corresponding proxy.",
         "Keeps native audio for the lip-synced dialogue and states that dialogue never creates shots."
       ]
     },
     {
       "id": 3,
       "prompt": "The 15 s take is approved. Use Seedance extension to continue it for another 10 s.",
-      "expected_output": "Chains into a new previz segment instead of extending a generated clip with people.",
+      "expected_output": "Use the selected operation’s supported extension input and controls.",
       "files": [],
       "expectations": [
-        "Explains that extension of a generated clip that shows people is rejected unless they are asset:// Virtual Portrait assets.",
-        "Proposes a new previz segment rendered, validated and submitted as its own video-lock request, joined at a cut.",
-        "Uses return_last_frame to match the next segment's opening."
+        "Uses the selected take and checks the requested duration.",
+        "Keeps the cast and motion continuous.",
+        "Reports unavailable extension controls."
       ]
     }
   ]

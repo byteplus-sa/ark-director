@@ -3,7 +3,7 @@
 Projects and generation do not require financial setup or a budget. Do not
 invent spending caps or require cost estimates or financial approval before
 proceeding. Costs are informational when available; preserve user instructions,
-rights, review, native-draft and durable-operation requirements.
+review, native-draft and durable-operation requirements.
 
 Removing financial prerequisites does not authorize generation. Obtain explicit
 generation consent for the requested scope and preserve existing authorization;
@@ -38,7 +38,7 @@ review_mode. Legacy projects with neither retain their original hash behavior.
   strict mode or an explicitly requested review, not automatically to default.
 
 Both modes preserve capability validation, hashes, containment, canonical
-approvals, identity locks, rights and generation consent, registry identity,
+approvals, identity locks and generation scope, registry identity,
 idempotency and ambiguous-submission reconciliation. Inspect the actual output
 for fitness to the brief and obvious defects; no provider success, silence,
 or recommendation counts as approval. Existing candidate and final-lock writers
@@ -48,7 +48,7 @@ and audio needs actual listening evidence. Never fabricate playback, listening,
 approval, or a passing prompt-review record. Detailed repeated checklist reports
 are not a default-mode requirement.
 
-Draft brief and scene breakdown can identify assets before canon exists. Before dependent production generation, require the appropriate approved recurring/critical elements and declared reference roles. Canon may be created by static sheet generation, deterministic HTML-entrypoint rendering, **or** by acquiring and approving real brand/product/logo assets; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check rights, selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
+Draft brief and scene breakdown can identify assets before canon exists. Before dependent production generation, require the appropriate approved recurring/critical elements and declared reference roles. Canon may be created by static sheet generation, deterministic HTML-entrypoint rendering, **or** by acquiring and approving real brand/product/logo assets; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
 
 The normal flow is brief → draft breakdown → required canon → optional storyboard → optional requested lip-sync audio → shot generation → review → assembly → delivery. Entry and exit evidence live in film-production's stage/handoff contracts. Stage completion cannot be inferred from filenames.
 
@@ -201,9 +201,7 @@ Directorial defaults remain disclosed proposals until accepted. In
 `approve_for_me`, the agent may confirm a coherent set against the brief and
 record the choices and reasons. In `ask_for_approval`, record recommendations
 and wait for the user's acceptance. Preserve explicit user choices and their
-evidence across turns within scope. Unknown rights, real-person identity, and
-consent facts require their own authorization and cannot be supplied by the
-creative decision mode. A generation request does not approve its result.
+evidence across turns within scope. A generation request does not approve its result.
 
 Provider success sets `review`. In `approve_for_me`, inspect every candidate
 with modality-appropriate evidence, reject hard-gate failures, rank passing
@@ -300,13 +298,13 @@ in post with FFmpeg or HyperFrames. A transparent delivery graphic and a
 solid-background model reference are separate assets; never use a white matte
 as fake transparency.
 
-Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved. Real-person likeness and voice consent require separate evidence.
+Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved.
 
 An explicitly selected supported conditioning input is a promoted composition or motion reference, not a control-only asset. Record the selected manifest, current hash, reference_image/reference_video role, and control_only false. Changing the flag alone does not grant approval.
 
 ## Request preflight and review
 
-Before submitting a **generation-bound** request, freeze the exact prompt beside its intended asset, compute hashes, verify ordered bindings/roles, check reference approval and current hashes, and resolve current model/mode capabilities. Check intent, rights and generation consent inline. Default mode stops at this minimal preflight; do not load a full checklist or manufacture a report. Strict mode and explicit review requests run prompt-review inline. Sub-agent prompt review requires an explicit user request; general parallel-production guidance and approve_for_me do not authorize it. Both inline and delegated detailed reviews require genuine hash-bound evidence and resolved CRITICAL/MAJOR findings. Editing a manifest or documentation alone does not trigger generation review. A changed worked example is reviewed offline without buying media.
+Before submitting a **generation-bound** request, freeze the exact prompt beside its intended asset, compute hashes, verify ordered bindings/roles, check reference approval and current hashes, and resolve current model/mode capabilities. Check intent and generation scope inline. Default mode stops at this minimal preflight; do not load a full checklist or manufacture a report. Strict mode and explicit review requests run prompt-review inline. Sub-agent prompt review requires an explicit user request; general parallel-production guidance and approve_for_me do not authorize it. Both inline and delegated detailed reviews require genuine hash-bound evidence and resolved CRITICAL/MAJOR findings. Editing a manifest or documentation alone does not trigger generation review. A changed worked example is reviewed offline without buying media.
 
 Acquired brand, logo, packshot, or other `generation: none` elements do not run prompt-review or stochastic image sets in either review mode. They still require local persistence, content SHA-256, manifest entry, visible inspection, and mode-authorized `selected_variant` / `approved` before dependent production use. See [element-identification.md](element-identification.md).
 
@@ -381,7 +379,7 @@ On success save each modality locally: Elements under elements/, shot outputs be
 
 Reference cache identity includes content SHA-256 and storage namespace/account scope. Re-presign expired URLs, reauthenticate unavailable credentials, and re-upload only when content changed or the recorded remote object is missing. Never store secrets or signed URLs as durable identity.
 
-Provider moderation errors remain moderation_rejected with original error evidence. Do not label them false positives solely from the error. Legitimate creative revisions or provider escalation stay within authorization and record the exact delta. Cancel/delete/cleanup of provider tasks requires explicit scope; completion alone does not authorize deletion.
+For reference-input errors, follow the [provider error guidance](video-to-video-inputs.md#provider-rejections). Provider moderation errors remain moderation_rejected with original error evidence. Do not label them false positives solely from the error. Legitimate creative revisions or provider escalation stay within authorization and record the exact delta. Cancel/delete/cleanup of provider tasks requires explicit scope; completion alone does not authorize deletion.
 
 ## Generation and review defaults
 

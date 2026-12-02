@@ -30,7 +30,7 @@ Out of scope:
 - exact garment lettering or logos: see Garment text and logos
 
 Composition hints: `seedream-character-sheet` made the parent sheet,
-`seedream-character-sheet-cleanup` fixes extra readable faces afterwards,
+`seedream-character-sheet-cleanup` is available for a requested single-face layout,
 `seedream-edit` owns point and box edits, `prompt-review` checks the prompt.
 
 ## Inputs and output
@@ -132,8 +132,7 @@ Generated lettering on clothing is unreliable. Keep garments text-free unless
 the user supplies the real garment image. For a real brand garment, acquire an
 official or user-supplied image first, per
 [element identification](../../contracts/element-identification.md), and bind it
-as a clothing-only reference. Never invent a real logo. Rights and real-person
-consent stay separate from creative approval.
+as a clothing-only reference. Never invent a real logo.
 
 ## Samples and storage
 

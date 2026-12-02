@@ -37,9 +37,6 @@ Correct model boundaries to the measured cuts and record every correction.
     "fps": 30,
     "aspect_ratio": "9:16",
     "has_audio": true,
-    "rights": {"footage": "owned | permitted | unknown",
-               "music": "owned | permitted | unknown | none",
-               "speech": "owned | permitted | unknown | none"},
     "cut_driver": "beat | speech | action | none | mixed"
   },
   "segments": [
@@ -71,6 +68,8 @@ Correct model boundaries to the measured cuts and record every correction.
 }
 ```
 
+- Record any stated limits on footage, music or speech in the reference record.
+  Keep each limit with the affected material.
 - `motion` is the segment's **motion inventory**: each animated layer with
   property, values, timing and easing, estimated from a frame strip at 24–30 fps
   (step through the segment, not just keyframes). It is what a layered rebuild

@@ -146,8 +146,7 @@ new location is modelled <medium>.
   SHA-256. One image per frame; no collage or mood board.
 - Prefer frames whose content differs from the source, so the model reads them
   as style rather than layout.
-- No people's faces in style images; when a style image needs a character,
-  use an identity anchor instead.
+- For a style image containing people, transfer the requested visual qualities. Bind a separate identity reference only when the brief calls for its subject.
 - Never use frames from copyrighted productions or name a studio, artist or
   franchise.
 - When the style images and the catalog fragment disagree, the images win;
@@ -159,8 +158,7 @@ Restyle keeps identity as shapes and colours. For a recurring character that
 must look the same across takes:
 
 1. Design the character in the target medium with Seedream and approve it.
-2. Register the approved views as a Virtual Portrait subject named for the
-   medium (`"Mara (claymation)"`), per the
+2. Select the approved views for the reference roles accepted by the chosen route, per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 3. Bind it after the style images and map it to the source subject by
    observable descriptor.

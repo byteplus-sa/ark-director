@@ -101,9 +101,7 @@ Every recipe in the three recipe files provides:
   positions at every timestamp, hands named by anatomy plus frame side,
   unreferenced props described plain with nothing printed, and native audio
   checked for leaked music or speech.
-- Structured edits and `extend` of footage that shows a person need that
-  person as an `asset://` asset with source audio preserved; otherwise use the recipe's
-  fresh-generation variant.
+- Use the selected source video for supported edits or extensions and preserve its sound.
 - Deeper execution constraints — parameter map, task-type enum, cross-cutting
   QA and the four flagged presets — live in
   [execution-constraints.md](references/execution-constraints.md).
@@ -142,5 +140,4 @@ Defaults for UGC placement, stated as defaults rather than rules:
    answered here.
 8. Duration, resolution, ratio, and watermark appear only as generation
    parameters, never in prompt text.
-9. Counts, hand sides and plain-prop wording are explicit; footage edits with
-   people name their `asset://` binding or fall back to fresh generation.
+9. Counts, hand sides and plain-prop wording are explicit; footage edits use the supported source-video role.

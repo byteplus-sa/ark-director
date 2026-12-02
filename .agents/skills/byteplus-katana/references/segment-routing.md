@@ -36,9 +36,9 @@ flowchart TD
   D -- yes --> K[keep, plus post_effect<br/>for timing-only changes]
   D -- no --> S{On-camera speech with<br/>new or changed lines?}
   S -- yes --> V[dialogue_sync]
-  S -- no --> F{Rights cover source footage<br/>and one element changes?}
+  S -- no --> F{Source selected and one element changes?}
   F -- yes --> W[object_swap]
-  F -- no --> H{Rights cover source footage<br/>and motion must be kept?}
+  F -- no --> H{Source selected and motion must be kept?}
   H -- yes --> M[motion_recast]
   H -- no --> N[fresh_generation]
 ```
@@ -52,14 +52,14 @@ packshot is in frame on `fresh_generation`, `motion_recast`, `object_swap` or
 | Route | Method | Notes |
 | --- | --- | --- |
 | `motion_layout` | HyperFrames composition: asset layers animated with keyframes, masks, easing, parallax, type and transitions on the EDL timeline | For posed, graphic, cutout, card and packshot segments. Supplied photos are placed as unaltered pixels. No credits |
-| `derived_still` | A Seedream edit or try-on still of a person or wardrobe built from the supplied assets (for example `seedream-character-outfit` for a model wearing a flat-lay outfit), then placed as a layer | For person and wardrobe layers the supplied photo cannot fill as it is; never for products, logos or labels, which need an authorized packshot or a reframed layer. A real person's derived still needs consent covering generated edits of their likeness. Generative stills follow the three-sample selection set and their own review |
+| `derived_still` | A Seedream edit or try-on still of a person or wardrobe built from the supplied assets (for example `seedream-character-outfit` for a model wearing a flat-lay outfit), then placed as a layer | For person and wardrobe layers the supplied photo cannot fill as it is; never for products, logos or labels, which need an authorized packshot or a reframed layer. Generative stills follow the three-sample selection set and their own review |
 | `deterministic_graphic` | One HTML entrypoint rendered by `html-graphic-render`, animated in HyperFrames when it moves | Exact copy, fonts, UI, logos, price and CTA cards, counters, lower-thirds, captions |
 | `keep` | Place the user's own footage unchanged | Record the source hash |
 | `post_effect` | FFmpeg or HyperFrames on kept or generated footage | Speed ramps, flashes, freezes, zooms, transitions |
 | `fresh_generation` | Seedream first frame with the locked identity references at the reference aspect ratio, then Seedance 2.5 image-to-video, prompt per `seedance-prompt` | For footage segments with no usable source. One take per setup, cut into its appearances |
 | `label_composite` | A treatment on any footage route: the label turned away, out of focus or on a plain stand-in of the same shape and colour, plus the real packshot or label as a layer | The readable moment is a layered insert or a held frame with the real label composited in HyperFrames. Tracked label replacement on moving footage is not promised; record it as a risk when the brief needs it |
-| `dialogue_sync` | The speaker says approved lines: Seedance 2.5 native dialogue bound to the speaker's identity asset, or `omnihuman-prompt-20` from one approved image plus the approved voice track when a still-led talking head is enough | Voice from the person's own recording or a cloned voice with voice consent. A presenter run longer than the live duration range is windowed at speech boundaries, or routed to OmniHuman. After the final voice exists, the segments are re-timed from its word timings |
-| `motion_recast` | `seedance-motion-recast` | Source clip, rights recorded, cast and world rebuilt around the same performance |
+| `dialogue_sync` | The speaker says approved lines: Seedance 2.5 native dialogue bound to the selected presenter reference, or `omnihuman-prompt-20` from one approved image plus the approved voice track when a still-led talking head is enough | Use the selected recording or specified voice. A presenter run longer than the live duration range is windowed at speech boundaries, or routed to OmniHuman. After the final voice exists, the segments are re-timed from its word timings |
+| `motion_recast` | `seedance-motion-recast` | Source clip, cast and world rebuilt around the same performance |
 | `object_swap` | `seedance-object-swap` | One named element changes, rest preserved; footage owned or permitted |
 
 ## Setups
@@ -110,7 +110,7 @@ is drafted.
 ## Reference footage as input
 
 Binding the reference itself as a video input is allowed only for
-`motion_recast` and `object_swap` with recorded rights, preserved source audio
+`motion_recast` and `object_swap` with selected source footage, preserved source audio
 and the [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 For layered and generated routes, describe the reference's structure and motion
 in text and measurements; do not bind its frames.

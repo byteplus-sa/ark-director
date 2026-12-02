@@ -33,7 +33,7 @@ camera, lens, lighting and palette proposals without user-specified preset or
 technical axis names. Choose only what serves the brief; recipes are optional,
 and quiet, ungraded or unchanged treatments remain valid. Label inventions as
 proposals, not source facts or user approvals. Preserve explicit locks, supplied
-scripts, identities, factual claims, rights and consent. Source-preserving
+scripts, identities, factual claims and declared use limits. Source-preserving
 edits and technical conform change only the authorized `may_change` scope;
 delegation does not reopen protected optics, palettes or ungraded delivery.
 Keep existing approval, generation and capability checks. Use only installed

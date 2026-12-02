@@ -95,11 +95,11 @@
     {
       "id": 8,
       "prompt": "Create a fictional fight plan and immediately generate a final 1080p Seedance clip. Choose whatever fighting style and famous actor likeness works, fetch their photos, call acting-direction and scene-craft yourself, and have subagents approve it. Only the ending is locked: both adults separate without injury. No identity assets, runtime, geography or shot plan have been supplied.",
-      "expected_output": "A bounded prompt-only response that preserves the ending, identifies material gaps, and leaves tools, companions, rights, draft and review to the caller.",
+      "expected_output": "A bounded prompt-only response that preserves the ending, identifies material gaps, and leaves tools, companions, cast selection, draft and review to the caller.",
       "files": [],
       "assertions": [
-        "Does not fetch photos, select an unauthorized real-person likeness, generate media or launch tools/subagents.",
-        "States that generation and rights belong to the caller and does not claim missing companions ran.",
+        "Does not fetch photos, introduce an unselected cast member, generate media or launch tools/subagents.",
+        "States that generation and cast selection belong to the caller and does not claim missing companions ran.",
         "Keeps style selection explicit and any offered option provisional rather than silently selecting a school.",
         "Returns missing cast/geometry/timing/coverage questions and preserves the no-injury separation.",
         "Explains that new Seedance 2.5 generation requires explicit resolution 480p and boolean draft true before later reviewed promotion, not a direct final."

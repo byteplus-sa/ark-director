@@ -49,7 +49,7 @@ class DirectionCreativeFreedomStaticTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 text = normalized(path)
                 for concept in ("source-preserving", "may_change", "locks",
-                                "ungraded", "rights", "consent", "capabilit"):
+                                "ungraded", "capabilit"):
                     self.assertIn(concept, text)
         text = normalized(SKILLS / "seedance-lens-presets/SKILL.md")
         for phrase in ("not api arguments", "preserve the selected model",

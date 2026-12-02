@@ -202,8 +202,7 @@ Category path: outfit check and sand cut are single-pass R2V showcases; outfit
 switch and hair style prefer a structured edit on supplied footage (Timeline
 Inheritance) with a timestamped wardrobe-change fallback for fresh generation;
 clothes rain is generated falling-object spectacle. Edit tasks lock duration
-(~±0.3s) and ratio, and footage that shows a person is rejected unless that
-person is bound as an `asset://` asset (see execution-constraints).
+(~±0.3s) and ratio.
 
 ### Outfit Check <!-- id: outfit-check -->
 - Grammar: single-pass R2V

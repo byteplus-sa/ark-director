@@ -84,7 +84,7 @@ For mixed ownership, name which layers are native and which are post. Preserve
 an approved provider master; additions require authorization. Separate lip-sync
 audio remains opt-in. Confirm live model/mode support for switches and reference
 roles; if the chosen route is unsupported, return the conflict before submission.
-Keep rights, consent and source approvals unchanged.
+Honor the selected sources and any use limits the user specified.
 
 Describe critical native contact sounds in `<>`, for example
 `<the latch clicks as the door closes>`. Exclude unwanted voices and score, then

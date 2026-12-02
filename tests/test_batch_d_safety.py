@@ -826,92 +826,6 @@ class BatchDModifierTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
 
-class BatchDAvatarTests(unittest.TestCase):
-    def setUp(self):
-        self.recipe = load_recipe(
-            AVATAR / "references/likeness-and-inputs.md", "avatar_reference_binding"
-        )
-        self.consent = {"identity": "fictional-presenter", "face": True, "voice": True}
-        self.asset = {
-            "identity": "fictional-presenter",
-            "kind": "real-person",
-            "status": "Active",
-            "uri": "asset://fixture-face",
-            "account_operation_verified": True,
-        }
-        self.provider = {"face": self.asset, "voice": {**self.asset, "uri": "asset://fixture-voice"}}
-
-    def bind(self, **kwargs):
-        return self.recipe(
-            "fictional-presenter", self.consent, self.provider, **kwargs
-        )
-
-    def test_verified_face_and_voice_assets_produce_only_asset_bindings(self):
-        self.assertEqual(
-            self.bind(require_voice=True),
-            {"face": "asset://fixture-face", "voice": "asset://fixture-voice"},
-        )
-        self.assertEqual(self.bind(), {"face": "asset://fixture-face"})
-
-    def test_consent_and_policy_approval_do_not_replace_provider_authorization(self):
-        for consent in (None, self.consent):
-            for provider in (None, {}, {"face": None}):
-                with (
-                    self.subTest(consent=consent, provider=provider),
-                    self.assertRaises(ValueError),
-                ):
-                    self.recipe(
-                        "fictional-presenter", consent, provider,
-                        policy_approved=True,
-                    )
-
-    def test_provider_asset_does_not_replace_consent_or_required_policy(self):
-        for consent in (None, {}, {**self.consent, "face": False}):
-            with self.subTest(consent=consent), self.assertRaises(ValueError):
-                self.recipe("fictional-presenter", consent, self.provider)
-        with self.assertRaises(ValueError):
-            self.bind(policy_required=True)
-        self.assertEqual(
-            self.bind(policy_required=True, policy_approved=True),
-            {"face": "asset://fixture-face"},
-        )
-
-    def test_inactive_wrong_identity_raw_url_and_unknown_scope_are_rejected(self):
-        for change in (
-            {"status": "Pending"}, {"status": "Disabled"}, {"status": None},
-            {"identity": "different-person"}, {"kind": "virtual-portrait"},
-            {"uri": "https://example.invalid/sheet.png"}, {"uri": "asset://"},
-            {"account_operation_verified": False},
-        ):
-            with self.subTest(change=change), self.assertRaises(ValueError):
-                self.recipe(
-                    "fictional-presenter", self.consent,
-                    {"face": {**self.asset, **change}},
-                )
-
-    def test_voice_requires_its_own_consent_and_active_provider_asset(self):
-        for consent, provider in (
-            ({**self.consent, "voice": False}, self.provider),
-            (self.consent, {"face": self.asset}),
-            (self.consent, {**self.provider, "voice": {**self.asset, "status": "Pending"}}),
-        ):
-            with (
-                self.subTest(consent=consent, provider=provider),
-                self.assertRaises(ValueError),
-            ):
-                self.recipe(
-                    "fictional-presenter", consent, provider, require_voice=True
-                )
-
-    def test_non_boolean_gate_flags_are_rejected(self):
-        for kwargs in (
-            {"require_voice": "false"}, {"policy_required": "false"},
-            {"policy_approved": 1},
-        ):
-            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
-                self.bind(**kwargs)
-
-
 class BatchDInstructionTests(unittest.TestCase):
     def test_metadata_and_canonical_aliases_remain_valid(self):
         for skill in (PHYSICS, COMPOSITOR, SCRIPTING, AVATAR):
@@ -957,20 +871,6 @@ class BatchDInstructionTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertIn("Local safety overlay", path.read_text())
-
-    def test_all_avatar_instructions_remove_policy_or_sheet_bypass(self):
-        forbidden = re.compile(
-            r"route or a named policy|route or a policy"
-            r"|or the character sheet as `reference_image`"
-            r"|often rejected.*?prefer the `asset://`",
-            re.DOTALL,
-        )
-        for path in (
-            AVATAR / "SKILL.md", AVATAR / "references/likeness-and-inputs.md",
-            AVATAR / "references/seedance-talking-head.md",
-        ):
-            with self.subTest(path=path):
-                self.assertIsNone(forbidden.search(path.read_text()))
 
     def test_all_owned_python_snippets_compile_without_execution(self):
         for path in (

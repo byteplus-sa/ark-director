@@ -61,7 +61,7 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+Missing source facts remain unresolved. For a usable one-line idea,
 draft a direction now. Choose the framing, staging and light the scene needs.
 Keep those choices open to revision.
 
@@ -197,7 +197,7 @@ minimal inline preflight and actual output sanity, not a full prompt-review
 checklist or mandatory report. Plan one image unless a count is requested and
 native 480p Draft-first Seedance 2.5 video in both review modes.
 Strict retains the detailed workflow. Neither review mode grants approval or
-changes existing user locks, rights, consent or requested scope.
+changes existing user locks or requested scope.
 
 Present the proposed direction with reasons, then identify decisions actually
 requiring acceptance: a new concept, a changed lock, or an impactful assumption.
@@ -208,7 +208,6 @@ accepts the displayed set. Do not demand a fixed checklist of confirmations
 for prompt-only drafts. Silence and an undisplayed default do not approve a
 set. An explicit acceptance of a displayed set confirms that set. Existing task
 instructions can already establish an accepted choice; do not request it again.
-Neither mode can infer rights or real-person likeness/voice consent.
 
 When project-file updates are in scope, record in `project.md`:
 

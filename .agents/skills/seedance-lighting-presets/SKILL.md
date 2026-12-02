@@ -50,7 +50,7 @@ unclear scope needs clarification before adding sources. Source-preserving
 edits and technical conform change only the authorized `may_change` axes.
 Preserve approved continuity and explicit locks, including practicals-only,
 no hidden fill, ungraded and grain-free delivery. Creative delegation never
-supplies rights, consent, generation approval or verified capabilities.
+supplies generation approval or verified capabilities.
 
 Each preset carries three pieces: a **causal intent** (what the light does to
 the scene — where sources sit, where shadows fall, how the subject separates),

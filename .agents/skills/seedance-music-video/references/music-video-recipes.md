@@ -31,7 +31,7 @@ and return conflicts with locked workflows rather than silently replacing them.
 - **Lyric interpretation:** Amplified (status, place, swagger) with occasional literal illustration; the emotion behind the bars, not a mime of every line.
 - **Prompt opening:** `A cinematic hip-hop performance in a lavish urban space with deep shadow and gold highlights, bold color-contrast wardrobe, low angles, hard beat-locked cuts on the kick, and a confident direct-to-camera delivery.`
 - **Style seal:** `Hip-hop video with bold color-contrast staging, low-key gold-lit shadows, low-angle icon framing, staccato beat-locked cuts, and confident direct address.`
-- **Relevant exclusions:** An unwanted second vocal, unapproved logos, unauthorized likeness or voice use, changes to a locked palette.
+- **Relevant exclusions:** An unwanted second vocal, unapproved logos, changes to a locked palette.
 - **Common failure modes:** Missing a requested beat relationship; face drift across close-ups; wardrobe color bleeding into an approved grade.
 
 ## EDM / dance

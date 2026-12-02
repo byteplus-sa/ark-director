@@ -95,7 +95,7 @@ actual output sanity: no mandatory prompt-review checklist report, one image
 unless a count is requested. Native 480p Draft-first Seedance 2.5 video remains
 required in both modes. Set `review_mode: strict` for detailed reviews and
 three-image sets. Missing review mode defaults for new actions; invalid values block.
-Review depth never changes who may approve, rights, generation consent or user locks.
+Review depth never changes who may approve, generation scope or user locks.
 Existing candidate/final lock writers still require short, truthful sanity
 records from actual inspection.
 
@@ -169,7 +169,7 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 |---|---|
 | **film-production** | Orchestrates multi-scene, multi-modality production one stage at a time while keeping one HyperFrames Studio project synchronized for review and handoff. |
 | **seedance-effects-studio** | Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow. |
-| **template-factory** | Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result. |
+| **template-factory** | Adapt a source video using a direct reference by default or a storyboard on request. |
 | **micro-drama** | Orchestrate brief-led episodic drama, including requested serial conventions, through reviewed shots and delivery. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **brief-intake** | Shape intent-led briefs and treatments; hand off brand-ad / footage inspiration for watchable-media analysis; preserve confirmed decisions. |
@@ -177,7 +177,7 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
 | **update** | Updates the repository from its remote, resolves merge conflicts while preserving local work, and re-runs validation and catalog refresh. |
 | **blender-to-seedance** | End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video. |
-| **seedance-ai-avatar** | Authorized real-presenter avatar planning with independent consent, policy and Active face/voice asset gates; raw sheets and voice clips remain onboarding/QA material. |
+| **seedance-ai-avatar** | Create a presenter avatar and lip-synced takes from selected portrait and voice references. |
 | **seedance-avatar-news** | Creator-style news shorts hosted by an AI avatar: sourced script, official B-roll with provenance, and a deterministic split/full/card caption edit. |
 
 ### Deterministic Graphics
@@ -211,11 +211,11 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 |---|---|
 | **seedance-vfx-prompt** | Write Seedance 2.5 video-to-video edit prompts for background replacement, object integration, relighting, weather and timed effects, with a may-change/must-preserve contract. |
 | **seedance-vfx-pipeline** | Run a complete Seedance video-to-video VFX, Object Swap, Motion Transfer or Restyle shot, or batch variants of one take, and keep source, prompt, outputs, comparison and QA synchronized in the project manifests and Studio project. |
-| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, Virtual Portrait identities, preserved source or native audio and a 480p probe ladder. |
+| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity references, preserved source or native audio and a 480p probe ladder. |
 | **byteplus-katana** | Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list with a cut driver per segment (beat, speech, action or none), routing by what each segment shows (layers, kept, recast, generated or dialogue footage), setups scaled to the reference, a code-built type layer and per-segment refinement. |
-| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, Virtual Portrait characters, preserved source or native audio and swap QA. |
-| **seedance-restyle** | Write Seedance 2.5 Restyle prompts that redraw a whole clip in a visual style while keeping its content, motion, camera and cuts, with medium-matched Virtual Portrait anchors, same-place environment guidance, preserved source or native audio and a 480p probe ladder. |
-| **seedance-virtual-portrait** | Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route. |
+| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character references, preserved source or native audio and swap QA. |
+| **seedance-restyle** | Write Seedance 2.5 Restyle prompts that redraw a whole clip in a visual style while keeping its content, motion, camera and cuts, with medium-matched identity references, same-place environment guidance, preserved source or native audio and a 480p probe ladder. |
+| **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
 | **source-subject-map** | Map a source clip's cuts, subjects, objects, contacts, speakers and on-screen text into a hash-bound subject_map.json before recast, swap or VFX edits; open ambiguities block prompt writing. |
 
 ### OmniHuman — Lip-Sync Avatar Video

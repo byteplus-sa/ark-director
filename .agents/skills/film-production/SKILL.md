@@ -60,7 +60,7 @@ specialist runs it, and which production defaults make the result better.
    decision, and the review mode before each new action. An absent review mode
    defaults for new actions only; invalid values block, never relax the gate.
 6. State the current stage, the next safe objective, required specialist
-   skills, and any unresolved creative or rights decision.
+   skills, and any unresolved creative decision.
 
 Read [stage contracts](references/stage-contracts.md) for entry evidence,
 required outputs and exit conditions, and
@@ -74,7 +74,7 @@ between modalities.
 | Production need | Primary skill |
 | --- | --- |
 | Brief intake, directorial defaults, audio route, look intent | `brief-intake` |
-| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Vertical episodic micro-drama | `micro-drama` (with a market writer such as `filipino-micro-drama`) |
 | Scene writing or structural feedback | `scene-craft`; selected framework, preserving supplied writing |
 | Character intentions, listening and performance beats | `acting-direction`; required for new or revised character-performance scenes |
@@ -83,7 +83,7 @@ between modalities.
 | Camera, cuts and timing locked from a 3D blockout | `blender-to-seedance` |
 | Character identity asset | `seedream-character-sheet` |
 | Character sheet cleanup | `seedream-character-sheet-cleanup` |
-| Authorized face or voice asset (`asset://` Virtual Portrait) | `seedance-virtual-portrait` |
+| Explicitly selected registered portrait asset | `seedance-virtual-portrait` |
 | Location identity asset | `seedream-location-asset` |
 | Prop or product identity asset (acquire an authorized real brand or product first) | `seedream-prop-asset` |
 | Exact static typography, poster, title/end card, UI, product grid, price/CTA treatment, or transparent overlay | `html-graphic-render` |
@@ -130,7 +130,7 @@ paid video submission and again at assembly. In short:
    sustained holds, contrast and wow images are choices, not quotas.
 4. **Storyboards plan; they are never bound** as Seedance references. Bind
    element references and write staging in the prompt.
-5. **People in video inputs.** Select the authorized route using the [video-input contract](../../contracts/video-to-video-inputs.md). Verify rights, consent, account entitlement and input compatibility for direct-reference adaptations.
+5. Follow the [video-input contract](../../contracts/video-to-video-inputs.md) for direct references.
 6. **Text-free footage.** Overlays, end cards and any required labels are added
    in post; add a disclosure label only when the user, platform or brief requires one.
 7. **Ungraded assembly** in original colours, exact-length intermediates, one
@@ -214,7 +214,7 @@ production policy. The orchestration-specific rules are:
   Promote only selected drafts.
 - A tie between passing candidates uses stable operation ID and
   variation-index order. Do not promote the least-bad output merely to advance.
-- Rights, real-person likeness or voice consent, external delivery and
+- Voice cloning, external delivery and
   publishing need their own scope in either mode. An approval to generate
   never approves its result.
 - Record estimated and confirmed cost separately when known; missing estimates

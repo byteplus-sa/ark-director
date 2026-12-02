@@ -112,11 +112,8 @@ Before writing any prompt:
 3. Derive the **dummy map** and observable motion criteria from the validated
    manifest. Never make Seedance guess which proxy represents which subject.
 4. Enumerate the references (previz + element sheets) and confirm the ordered
-   array matches the `@Image N` / `@Video N` bindings 1:1. When the shot
-   dresses proxies as people, prefer approved `asset://` Virtual Portrait
-   identities per the
-   [video-to-video inputs](../../contracts/video-to-video-inputs.md) contract:
-   a raw face sheet beside a video input can be rejected with a privacy error.
+   array matches the `@Image N` / `@Video N` bindings 1:1. Bind each selected portrait or character sheet
+   to the corresponding proxy using a supported image role.
    Never bind a storyboard grid or panel; the previz and element sheets carry
    everything the model needs.
 5. Preserve source audio and keep suitable native sound, including wordless
@@ -153,9 +150,9 @@ manifest. The prompt's job is to dress the world, never to re-choreograph it.
    - `generate_audio` as chosen in preflight step 5,
    - verify previz duration against the live edit limit; omit auto-locked
      `duration` and `ratio` parameters,
-   - `return_last_frame=true` when chaining. Chain into a new previz segment,
-     not native extension: extension of a generated clip that shows people is
-     rejected unless they are `asset://` Virtual Portrait assets.
+   - `return_last_frame=true` when chaining. When the brief asks to extend the clip, use the selected
+     operation’s supported extension controls. A new previz segment is an
+     option when a new motion plan is needed.
 3. Record the task in `task_ids.json`, poll `gen_task_get` until terminal.
    A local timeout without acceptance evidence enters `submission_unknown`;
    reconcile the existing operation and never automatically resubmit. Explicit

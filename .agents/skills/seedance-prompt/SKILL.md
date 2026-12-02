@@ -77,8 +77,7 @@ Storyboard grids, panels, crops and animatics remain planning-only. Translate
 their staging into text; never label them eligible conditioning inputs.
 Redraws or regeneration from a panel prompt preserve planning origin.
 Independently authored non-board production stills and independent animated
-blockouts require their own selection, exact-role support, rights, applicable
-consent, current hashes, lineage and artifact-specific QA.
+blockouts require their own selection, exact-role support, current hashes, lineage and artifact-specific QA.
 
 ## Action, Performance And Continuity
 
@@ -117,8 +116,7 @@ language, register and delivery. Include relevant listener behavior without
 forcing a reaction or emotion change. Guide bracket conventions may help when
 verified for the destination; plain-language sound direction remains useful.
 Do not promise language, voice, lip-sync or audio-preservation support from a
-family name. Rights, real-person consent, face authorization and voice
-authorization are independent.
+family name. Use the supported visual reference role.
 
 ## Edits, Extensions And Revisions
 

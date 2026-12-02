@@ -1,4 +1,4 @@
 interface:
   display_name: "Template Factory"
   short_description: "Direct reference or explicit storyboard"
-  default_prompt: "Use $template-factory to adapt this authorized source. Verify rights and the full input combination before supporting assets. Use direct reference by default or storyboard when requested, and stop at the requested deliverable."
+  default_prompt: "Use $template-factory to adapt this authorized source. Verify the full input combination before supporting assets. Use direct reference by default or storyboard when requested, and stop at the requested deliverable."

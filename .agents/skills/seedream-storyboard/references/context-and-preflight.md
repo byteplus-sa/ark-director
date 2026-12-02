@@ -9,7 +9,7 @@ a full checklist report. Generate one stochastic image per grid or separate
 panel unless a count is requested; strict uses three variants. Narrative panel
 count and three-panel sheet layout do not imply three stochastic samples.
 These mode rules take precedence over generic defaults in the references.
-Preserve capabilities, hashes, canonical approvals, rights, generation consent and user
+Preserve capabilities, hashes, canonical approvals, generation scope and user
 locks; an agent may select a passing result under approve_for_me, while
 ask_for_approval requires the user's choice.
 

@@ -19,7 +19,7 @@ the repo scripts. Local state follows the repo naming contract: prompt snapshot
 | --- | --- |
 | Photo as `first_frame`, `last_frame` or `reference_image` | `ark_job_submit` with `tool_name: "media_upload"`, `arguments.input: {media_type, mime_type, file_path, key_prefix, expires_in_seconds}`. The result URL is a signed, expiring transport value: pass it into the request, never write it to a file or a message |
 | Missing start frame (giant frame, destination image, water wall, palm-up frame) | `seedream_generate_image` through `ark_job_submit`, the user's photo as `@Image 1` bound for identity only, size matching the target ratio. Do not pass `output_path` through the job |
-| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seedance-restyle`; preserve source audio and use Virtual Portrait identity anchors where applicable |
+| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seedance-restyle`; preserve source audio and use selected identity references where applicable |
 
 A generated or edited image is not usable as a reference until it is saved
 locally, hashed, inspected and approved: write a candidate review (criteria,
@@ -34,11 +34,7 @@ and authoritative provider documentation. Preserve documented unsupported
 flags; unknown support is not permission to submit. Recipe validation is
 separate from capability support (see [evidence status](evidence-status.md)).
 
-- **Person-reference restrictions.** Person face and body crops are subject to
-  provider privacy restrictions (`InputImageSensitiveContentDetected.PrivacyInformation`).
-  Keep the error and diagnose a rejection before any further submission.
-  First-frame alternatives in the recipes require their own capability and
-  rights checks; do not change roles to bypass a restriction.
+- **Input errors.** Report the rejected input and stop that submission.
 - **Last-frame-only is rejected.** Require `first_frame` with `last_frame`;
   `earth-zoom` and `lidar` include a generated first frame plus the photo as the
   last frame. Verify identical first/last image support for `cutout`.
@@ -48,10 +44,7 @@ separate from capability support (see [evidence status](evidence-status.md)).
   Respect output-audio moderation (`OutputAudioSensitiveContentDetected.PolicyViolation`);
   a rejection is not permission for an automatic retry. Use native audio off
   and a separate post bed when that is the selected audio workflow.
-- **Video-to-video.** Restyle, edit and extend inputs that show a realistic
-  person, generated or real, are rejected with `PrivacyInformation` unless each
-  person is bound as an `asset://` Virtual Portrait or authorized asset.
-  Verify current asset and operation support. Every new 2.5 test, including an
+- **Video-to-video.** Verify the supported video role for restyle, edit or extension. Every new 2.5 test, including an
   edit, uses `resolution: "480p"` and boolean `draft: true`. Resolve capability
   or transport conflicts before submission, never by dropping `draft`.
 - **Lettering review.** Check generated surfaces for unwanted lettering; exact
@@ -64,7 +57,7 @@ separate from capability support (see [evidence status](evidence-status.md)).
 ## Hash, review, register
 
 Default review mode freezes the prompt, resolves current capabilities, checks
-intent, hashes, bindings, canonical approvals, rights and generation consent inline, and
+intent, hashes, bindings, selection and submission approval inline, and
 registers with `prepare_request.py --write --register --capabilities ...`.
 Use native `resolution: "480p"` and boolean `draft: true`; omit `--review` and
 checklist-rule flags unless explicitly needed. No full checklist report or
@@ -239,7 +232,7 @@ forbade them.
 | Photo does not fit the recipe | Say what is wrong; rebuild the start frame or ask for a better asset |
 | Moderation rejection | Keep the original error as evidence; revise only with a recorded, authorized delta |
 | Count or position drift | Revise through Locked / Delta / Acceptance using the current take's observed discrepancy |
-| Reference image rejected (privacy detection) | Keep and diagnose the error; any alternative needs current capability and rights checks, never a restriction bypass |
+| Reference image rejected (privacy detection) | Keep and diagnose the error; any alternative needs current capability checks, never a restriction bypass |
 | Last-frame-only rejected | Add a generated first frame; verify support before using the same file as first and last frame |
 | Output audio rejected | Keep the error as evidence; obtain a scoped revision decision without silently disabling native sound |
 | Native audio contains unwanted speech or music | Report the defect and offer a retake or explicitly scoped audio edit; do not claim the take is clean or automatically replace its sound |

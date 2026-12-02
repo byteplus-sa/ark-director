@@ -77,7 +77,7 @@ At 8.3s the subject slows, stops, turns to face the camera and raises the left h
 - Same face and (unless outfits were requested) same outfit before and after every wipe.
 - Final wave occurs after about 8 s with the last backdrop holding.
 - No lettering generated on tickets.
-**Risks:** Check foot placement at wipe edges, shadows, ticket count, outfit and face continuity, card design, unwanted lettering and the final turn-and-wave on the current take. A real-person photo remains subject to provider restrictions and rights checks; Virtual Portrait assets (`asset://`) are for invented characters, never a specific real person.
+**Risks:** Check foot placement at wipe edges, shadows, ticket count, outfit and face continuity, card design, unwanted lettering and the final turn-and-wave on the current take.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `monster-dab` - Monster dab
@@ -114,7 +114,7 @@ At 1s exactly one colossal invented creature, {creature_design}, drops from abov
 - Creature wears the subject's outfit colours.
 - Camera stays locked; subject keeps walking toward the lens and the face stays recognisable.
 - Shadows share one direction; no clipping or fusing of creature and subject.
-**Risks:** scale collapses to normal size; creature identity drifts frame to frame; subject face drifts as it nears the lens; creature and subject fuse or clip; shadow mismatch; unwanted push-in or shake; second creature appears; native audio invents a roar or score. Confidence in the recipe is medium. Real-person photo: a real face may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented character, and a real specific person needs separate rights and consent.
+**Risks:** scale collapses to normal size; creature identity drifts frame to frame; subject face drifts as it nears the lens; creature and subject fuse or clip; shadow mismatch; unwanted push-in or shake; second creature appears; native audio invents a roar or score. Confidence in the recipe is medium.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `pigeons` - Pigeons (animal ride)
@@ -146,7 +146,7 @@ At 0s exactly two grey city pigeons sweep in from the frame edges at ground leve
 - Rider hovers about 1-2 ft above the ground in a bent-knee stance with arms out.
 - Camera low, tracking, one take; after post the frame is a round fisheye with black corners.
 - Rider face and clothing match the photo; pedestrians neither react nor morph.
-**Risks:** bird count drifts to one or three; birds fuse with shoes or drift in front; feet float above the birds; wing motion reads static; the fisheye reads as plain wide-angle (hence the post); rider face drift; pedestrians morph. Real-person photo: a real face may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented rider, and a specific real person needs separate rights and consent.
+**Risks:** bird count drifts to one or three; birds fuse with shoes or drift in front; feet float above the birds; wing motion reads static; the fisheye reads as plain wide-angle (hence the post); rider face drift; pedestrians morph.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `skatedog` - Skatedog (animal ride)
@@ -178,14 +178,14 @@ At 0s exactly one {dog_colour} dachshund, long low body, four short legs, nose p
 - Both feet on the dog's back for the whole ride, dog beneath the rider, never beside.
 - Ledge climb at about 4.5 s and drop at about 6.3 s; one continuous take.
 - Round fisheye with black corners after post; face matches the photo.
-**Risks:** dog leg count and gait errors; the dachshund elongates; rider feet float or sink into the dog; the dog's posture does not reflect the rider; dog changes between frames; face drift on the ledge jump; fisheye reads plain-wide without post. Keep the dog tone playful. Real-person photo: a real face may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented rider, and a specific real person needs separate rights and consent.
+**Risks:** dog leg count and gait errors; the dachshund elongates; rider feet float or sink into the dog; the dog's posture does not reflect the rider; dog changes between frames; face drift on the ledge jump; fisheye reads plain-wide without post. Keep the dog tone playful.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `agamemnon` - Agamemnon
 **Look:** A cinema audience watches a burning-siege movie until the screen rips open and armoured warriors step out into the theatre.
 **Route:** `i2v-first-frame`. Image role: `first_frame` only (the cinema selfie). The screen footage, hero and warriors are text-described; the whip-pan is scripted so the wide shot stays in the same auditorium.
 **Parameters:** duration 15 s; ratio follows the photo (typical: 16:9 and 3:4); `generate_audio` true is justified for the screen rip and fire (sound effects and ambience only; the model otherwise invents a score and roar); draft 480p.
-**Start photo:** A selfie or first-person phone photo taken seated in a dark cinema, face lit, seats and audience behind, a projector beam or screen glow visible. Bad inputs: no cinema cues, face in shadow, standing in a lobby, a screen visible with real film frames or a recognisable poster on it. Likeness: use only the user's own photo or a photo they have consent for; real-face handling follows the repo's real-person contract.
+**Start photo:** A selfie or first-person phone photo taken seated in a dark cinema, face lit, seats and audience behind, a projector beam or screen glow visible. Bad inputs: no cinema cues, face in shadow, standing in a lobby, a screen visible with real film frames or a recognisable poster on it.
 **Beats:**
 - 0-3 s: handheld selfie, the subject grins mouth open, audience and projector beam behind.
 - 3-5 s: fast whip-pan from the face to the curved screen; the screen shows a medieval siege at a burning stone gate. Cut at about 3 s (a scene detector fired near 3.2 s).
@@ -213,14 +213,14 @@ The clip ends on the hero centred in the smoke, two warriors flanking the hero, 
 - Screen shows the gate and fire first; the tear opens at that gate and the hero steps out of it.
 - Hero plus exactly two warriors, not a horde; one hero costume throughout.
 - Curved screen geometry holds; hero stays visible in the smoke.
-**Risks:** selfie face drifts after the whip-pan; audience faces melt; the curved screen flattens; warriors appear on the screen instead of stepping out; smoke hides the hero; fire flickers; native audio invents a score. A real-person photo may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented character, and a specific real person needs separate rights and consent. Confidence in the recipe is medium.
+**Risks:** selfie face drifts after the whip-pan; audience faces melt; the curved screen flattens; warriors appear on the screen instead of stepping out; smoke hides the hero; fire flickers; native audio invents a score. Confidence in the recipe is medium.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `mighty-fighter` - Mighty fighter
 **Look:** A battered knight in a misty poppy field drops the helmet, is revealed face-last by a slow tilt up, then lies fallen among the flowers.
-**Route:** `composite`. Seedance image role: `reference_image` for the portrait in both shots (identity only), and no `first_frame`. First_frame cannot mix with reference_image, and a first_frame portrait would open on the face, which kills the legs-first, face-last reveal and puts a face-forward portrait where the scene needs boots; so the portrait is an identity reference and the opening is text-described. Provider privacy restrictions apply (`InputImageSensitiveContentDetected.PrivacyInformation`); verify current capabilities and stop to diagnose a rejection, without assuming another role permits the same input. Unvalidated alternative, only when supported and authorized: build three Seedream stills from the portrait (a legs-and-torso frame with the face out of frame, a face-and-shoulders frame, a fallen high-angle frame); shot A is `i2v-first-and-last` (legs frame first, face frame last: `@Image 1 is the first frame and @Image 2 is the last frame`, with the face kept out of view before 5 s), shot B is `i2v-first-frame` on the fallen frame, and the two are joined by the FFmpeg hard cut as before. Two Seedance generations (shot A, shot B) are joined with an FFmpeg hard cut so the cut lands exactly where wanted.
+**Route:** `composite`. Seedance image role: `reference_image` for the portrait in both shots (identity only), and no `first_frame`. First_frame cannot mix with reference_image, and a first_frame portrait would open on the face, which kills the legs-first, face-last reveal and puts a face-forward portrait where the scene needs boots; so the portrait is an identity reference and the opening is text-described. Unvalidated alternative, only when supported and authorized: build three Seedream stills from the portrait (a legs-and-torso frame with the face out of frame, a face-and-shoulders frame, a fallen high-angle frame); shot A is `i2v-first-and-last` (legs frame first, face frame last: `@Image 1 is the first frame and @Image 2 is the last frame`, with the face kept out of view before 5 s), shot B is `i2v-first-frame` on the fallen frame, and the two are joined by the FFmpeg hard cut as before. Two Seedance generations (shot A, shot B) are joined with an FFmpeg hard cut so the cut lands exactly where wanted.
 **Parameters:** two separate requests, each with its own prompt snapshot, review and take: Shot A duration 7 s, Shot B duration 4 s (11 s total; trim shot B in post if wanted); ratio chosen to match the portrait orientation (9:16 for vertical, 16:9 for landscape) because no first frame locks it; native audio when supported, with sound following the brief; draft 480p.
-**Start photo:** A clear face-forward portrait or head-and-shoulders photo in even light with hair and face unobstructed. Bad inputs: sunglasses, a hat or heavy shadow, a very small face, group photos, heavy filters. Likeness: use only the user's own photo or a photo they have consent for; real-face handling follows the repo's real-person contract.
+**Start photo:** A clear face-forward portrait or head-and-shoulders photo in even light with hair and face unobstructed. Bad inputs: sunglasses, a hat or heavy shadow, a very small face, group photos, heavy filters.
 **Beats:**
 - 0-1.5 s: ground-level close-up of armoured legs and a long white cape in dewy red poppies at blue-hour dusk; the knight takes a slow step, a helmet hangs from one hand.
 - 1.5-3 s: the helmet drops and thuds into the grass beside the boots as the camera starts to tilt up.
@@ -254,7 +254,7 @@ The same knight in {armour_block} lies on the back among red poppies in a misty 
 - Knight buckles at the end of shot A; shot B shows the knight already lying on the back, eyes closed.
 - Face in shot B matches shot A and the portrait; no blood.
 - No text anywhere in frame.
-**Risks:** face drift between shot A and shot B; helmet physics (appears worn or floats); armour merges with the cloak; extra swords; the face never fully matches the portrait; the collapse reads as a glitch. Real-person photo: a real face may be rejected as a `reference_image`; the identity route is a Virtual Portrait asset (`asset://`, see the video-to-video inputs contract) for an invented character only, and a specific real person needs separate rights and consent. Single-pass fallback: one 11 s generation with the portrait as `reference_image` and the cut written as "At 7s, hard cut to", with cut timing to be reviewed on the current output.
+**Risks:** face drift between shot A and shot B; helmet physics (appears worn or floats); armour merges with the cloak; extra swords; the face never fully matches the portrait; the collapse reads as a glitch. Single-pass fallback: one 11 s generation with the portrait as `reference_image` and the cut written as "At 7s, hard cut to", with cut timing to be reviewed on the current output.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `fairytale-castle` - Fairytale castle
@@ -287,7 +287,7 @@ The clip ends on the high wide view: castle lit, last firework fading, the runne
 - Exact sheep count crossing right to left in the first 3 s.
 - Camera rises and pulls back into a high wide view with the stream visible and curving.
 - Subject keeps the garment colour and moves toward the castle; fireworks appear only from about 11 s.
-**Risks:** the castle appears too early or looks pasted in; subject scale and identity drift once the subject is small; sheep count drifts; fireworks flicker or smear; sky continuity between dusk and night; the follow-plus-crane path loses coherence or readability (move count alone is not a failure). Real-person photo: a real face may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented character, and a specific real person needs separate rights and consent.
+**Risks:** the castle appears too early or looks pasted in; subject scale and identity drift once the subject is small; sheep count drifts; fireworks flicker or smear; sky continuity between dusk and night; the follow-plus-crane path loses coherence or readability (move count alone is not a failure).
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `frozen-in-motion` - Frozen in motion
@@ -322,5 +322,5 @@ At 0s exactly one {vehicle_a} passes behind the subject from left to right and l
 - Counts hold: one bus, one dog with one walker, one cyclist, one taxi.
 - The foreground walker crosses in front without merging with the subject.
 - No lettering on vehicles or clothing.
-**Risks:** the subject starts to fall, land or sway; micro-motion in the face or breathing; pedestrians morph near the subject; the shadow shifts; crowd chaos when counts are not stated; the foreground crossing is the occlusion stress test. Real-person photo: a real face may be refused or drift; the identity route is a Virtual Portrait asset (`asset://`) for an invented character, and a specific real person needs separate rights and consent.
+**Risks:** the subject starts to fall, land or sway; micro-motion in the face or breathing; pedestrians morph near the subject; the shadow shifts; crowd chaos when counts are not stated; the foreground crossing is the occlusion stress test.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.

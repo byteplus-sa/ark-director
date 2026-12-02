@@ -158,7 +158,7 @@ The visuals feature warm firelight against the cool {ambient_light}, natural fil
 - Double's outfit matches the original's, and both faces stay readable.
 - The handshake shows two hands with five fingers each and no fusion.
 - Fire does not spread to the original, the ground or the scene.
-**Risks:** Both figures burning; a third person appearing; the double's face or outfit not matching; finger fusion at the handshake; fire spreading into the scene; crowd count changing in the background; moderation flags on fire plus a real person's face (reflect before submit; moderation rejection is evidence to diagnose, not proof of a false positive).
+**Risks:** Both figures burning; a third person appearing; the double's face or outfit not matching; finger fusion at the handshake; fire spreading into the scene; crowd count changing in the background.
 **Status:** Unvalidated on current inputs; verify current capabilities and review the current take against QA.
 
 ### `particles` - Particles

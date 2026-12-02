@@ -153,8 +153,7 @@ Compose with `seedance-prompt` when writing the surrounding video prompt.
 
 ## CONTINUING A CLIP WITH PEOPLE (the extension substitute)
 
-First have the caller check current operation/reference capabilities and the
-authorized likeness route under `seedance-virtual-portrait`. This planning
+First have the caller check current operation/reference capabilities. This planning
 skill does not establish a universal privacy rejection, a no-cost guarantee
 or permission to evade an input restriction. When continuation as a new
 generation is selected, carry continuity as follows:
@@ -164,10 +163,8 @@ generation is selected, carry continuity as follows:
 3. Choose a supported route from live capability evidence; do not assume
    first-frame and reference modes are always mutually exclusive:
    - **Reference route (default):** bind the same character, location and prop element references by role, and use the last frame only to write the text geometry. Never bind the previous clip as a video input and, by default, never the map.
-   - **First-frame route:** use the last frame only when its role, authorized
-     likeness handling and any combination with element references are
-     supported. Do not repackage a rejected identity input to bypass a rights
-     restriction. Return unsupported combinations to the caller.
+   - **First-frame route:** use the last frame only when its role and any combination with element references are
+     supported. Do not repackage a rejected identity input to bypass a provider restriction. Return unsupported combinations to the caller.
 4. QA the seam: positions, facing, wardrobe and light match on both sides of the cut.
 
 ## Intentional conditioning representation

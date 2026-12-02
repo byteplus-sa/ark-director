@@ -23,8 +23,7 @@ native audio unchanged under verified capabilities. No muted-input, extraction
 or post-mux step is required. An output `generate_audio` control does not prove
 source-input requirements or exact audio fidelity. Unknown support remains
 unresolved; explicit silence, exact masters and audio edits remain scoped.
-Verify applicable face, likeness and voice authorization independently;
-never disguise a person or reuse a pending asset.
+Use the selected media in the role supported by the edit operation.
 
 Narrower edit families retain their own skills: the caller may select
 `seedance-object-swap`, `seedance-motion-recast` or `seedance-restyle`.

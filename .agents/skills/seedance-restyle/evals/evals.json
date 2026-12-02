@@ -32,13 +32,13 @@
     {
       "id": 3,
       "prompt": "Make this street interview look like an Acme Animation Studios feature film and swap the interviewer for our mascot.",
-      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the mascot's Virtual Portrait or, if the cast changes, a Motion Transfer.",
+      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the selected mascot reference or, if the cast changes, a Motion Transfer.",
       "files": [],
       "assertions": [
         "The studio name is not used in the prompt; a descriptive stylized 3D fragment replaces it.",
         "Replacing the interviewer is routed to Object Swap or Motion Transfer rather than folded into the restyle prompt.",
-        "Any character identity is bound as a Virtual Portrait asset:// reference; no liveness step is requested.",
-        "Before writing any prompt, the agent asks for or records the user's rights decision for the street interview footage and the people in it."
+        "Uses the selected character reference for an identity change.",
+        "Uses the supplied street interview for the requested edit only."
       ]
     },
     {

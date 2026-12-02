@@ -14,20 +14,20 @@
         "Follows the workspace draft policy with currently supported parameters; does not require a short probe merely because the source includes grip, drink or set-down contacts.",
         "Any proposed short 480p probe targets the hardest window of an actual difficulty identified in the current input or result and requires user approval for its selected span before preparation or submission; without approval, preserves the full timeline and leaves the probe pending.",
         "Returns the package to the caller rather than submitting it.",
-        "Because the source shows a person, @Video 1 is bound as an asset:// video per the video-to-video inputs contract rather than a presigned URL."
+        "Binds the selected source as @Video 1 using the form supported by the operation."
       ]
     },
     {
       "id": 2,
       "prompt": "Replace the woman on the right in this two-person cafe scene with our character Lia. Keep the man on the left untouched.",
-      "expected_output": "A single-character swap using Lia's Virtual Portrait asset:// views, the right-hand woman identified by position, clothing and action, source accessories named so they do not carry over, the man listed under preservation, and no liveness verification step.",
+      "expected_output": "A single-character swap using Lia’s selected views, with the right-hand woman identified by position, clothing and action, and all other subjects preserved.",
       "files": [],
       "assertions": [
-        "Lia is bound as Virtual Portrait asset:// references registered from approved invented designs; no liveness verification is requested.",
+        "Binds the selected views for Lia in order.",
         "The replaced woman is identified by screen position, clothing and action, and the man on the left is explicitly preserved.",
         "The prompt states exactly one Lia and that she wears only the wardrobe in her reference.",
         "The swap is not routed to Motion Transfer, because only one person changes.",
-        "Before writing the prompt, the agent asks for or records the user's rights decision for the cafe footage and the people in it."
+        "Uses the supplied cafe footage within the requested edit scope."
       ]
     },
     {

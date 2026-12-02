@@ -17,8 +17,7 @@ operation and destination. Historical syntax belongs in
 [Parameter Reference](parameter-reference.md), not a family-wide request.
 Keep the entire source and its fractional timing, audio tail and original
 content locked. No trim, retime, probe, upload or substitute chaining workflow
-is authorized here. Missing support or independent face/voice authorization
-remains unresolved; alternatives are proposals for the caller.
+is authorized here. Unsupported extension inputs remain unresolved; alternatives are proposals for the caller.
 
 ### Forward extension
 

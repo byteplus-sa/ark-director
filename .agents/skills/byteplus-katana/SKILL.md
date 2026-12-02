@@ -31,7 +31,7 @@ genre label.**
 - **Footage layer.** What each reference segment shows decides its route. A
   segment that shows photographic footage of a subject moving through space
   (walking, turning, pouring, a camera moving around a person) needs footage:
-  the user's own clip kept, a recast or swap with rights, or a generated shot.
+  the user's own clip kept, a requested recast or swap, or a generated shot.
   A segment that shows a subject posed on a graphic (cutout, sticker, card,
   collage, screenshot, packshot) is built from the supplied assets as layers.
   Most edits mix both. Animating a still to stand in for a moving-footage
@@ -39,7 +39,7 @@ genre label.**
   faithful rebuild.
 - **Type-and-effects layer.** Always code-built in HyperFrames: words on the
   cut driver, masks, flashes, split screens, insets, grain. Typography follows
-  the reference (or a rights-safe equivalent in grammar-only mode).
+  the reference (or an original equivalent in grammar-only mode).
   Deterministic, exact, cheap and editable per segment.
 
 It is a prompt-and-plan leaf. It never calls MCP tools, the Ark API or any
@@ -68,14 +68,9 @@ less and nothing else needs to be kept, recast or swap is simpler.
 - **Reference edit**: an uploaded file or a link to the media file itself. A
   social profile or page URL is not a reference; acquire the file first. Record
   source, SHA-256, duration, fps, aspect ratio and audio presence.
-- **Rights record**: owner or permission for the reference footage, its music,
-  speech, characters and logos, each recorded separately. Unknown rights for a
-  part means grammar-only for that part (see rule 1).
 - **Assets**: up to five photos, clips or approved elements of characters,
   products or clothing, each with a role and SHA-256. More than five needs an
   explicit user decision recorded as a plan limit.
-- **People**: for each person asset, whether it is an invented character, the
-  user, or another real person, with the consent record for real people.
 - **Instructions** (optional): priorities such as a hero product shot, an
   element to keep unchanged, platform, length, new script lines and version count.
 
@@ -92,8 +87,7 @@ A **Rebuild Plan** returned to the caller:
    ([segment routing](references/segment-routing.md)).
 4. Setup list: the distinct footage setups the generated or recast segments
    need, each with the segments it serves and its take duration.
-5. Audio route: keep, replace, dialogue or silent, per part, with the rights
-   and consent basis.
+5. Audio route: keep, replace, dialogue or silent, per part.
 6. Generation windows, draft resolution, version count and cost estimates when known.
 7. Refinement ledger with hashes, ready for targeted fixes.
 8. Handoff gates: every generation-bound prompt is a draft until the caller
@@ -103,9 +97,8 @@ A **Rebuild Plan** returned to the caller:
 
 ## Workflow
 
-1. **Intake and rights.** Record the reference, rights decisions, assets and
-   people. Stop on an unusable link or unknown rights that the user will not
-   resolve.
+1. **Intake.** Record the selected media and any use limits the brief gives for
+   the footage, music or speech. Obtain a usable copy before measuring the edit.
 2. **Measure before describing.** Build the EDL from measured cuts (ffmpeg
    scene detection), picture duration and a frame strip, then add model
    analysis per segment. Measured times win over described times.
@@ -118,7 +111,7 @@ A **Rebuild Plan** returned to the caller:
    edits often switch drivers.
 4. **Slot assignment.** Map reference subjects to assets. Every visible
    subject gets a disposition. Prepare each asset as a layer (cutout with
-   alpha, crop, safe margins) and resolve each person's identity route (rule 6).
+   alpha, crop, safe margins) and assign the selected references to their subject slots.
    When a person or wardrobe asset cannot fill a layer as it is (a flat-lay
    where the reference shows the outfit worn), plan a `derived_still` for that
    slot. A product shot from the wrong angle is never redrawn: ask for or
@@ -140,8 +133,10 @@ A **Rebuild Plan** returned to the caller:
    EDL times; its take duration is the longest continuous use plus handles,
    never below the live minimum and split or chained above the live maximum.
    The EDL stays the cut authority.
-7. **Audio decision.** Keep each reference audio part only with a recorded
-   rights basis; otherwise brief a replacement conformed to the cut driver.
+7. **Audio decision.** Follow the brief for each source audio layer. If the user
+   identifies a track they cannot clear or whose origin is unknown, leave that
+   track out of the rebuild and propose replacement music against the measured cuts.
+   Continue with the selected picture. A change to the soundtrack needs user scope.
    Native generated sound is sufficient unchanged when supported. Use
    `generate_audio: false` only for explicit silence, an exact supplied master
    or explicitly selected post sound. Speech-led segments with new lines use
@@ -162,12 +157,7 @@ A **Rebuild Plan** returned to the caller:
 
 ## Hard rules
 
-1. **Rights first, per part.** Rebuild the reference itself only when the user
-   owns it or holds permission for the parts being kept: footage, music,
-   speech, characters and logos. With unknown footage rights, extract grammar
-   only: de-identify, drop its taglines, typography and trade dress, and return
-   inspection-only direction without binding source footage or frames. With owned footage but unknown music, rebuild
-   the picture and replace the track.
+1. **Follow the source role.** If the brief asks for inspiration only, extract the editing grammar without binding the footage. Carry a selected source only into the parts it is meant to control.
 2. **The cut grid lives in the assembly.** Seedance stretches or shifts dense
    timelines, so cut times are enforced when the takes are trimmed and
    assembled, not promised in a prompt. Never claim a generated clip hits a
@@ -188,17 +178,7 @@ A **Rebuild Plan** returned to the caller:
 5. **Every visible subject has a disposition**: mapped, removed or kept extra.
    Never write "replace everyone".
 6. **Identity from approved elements only.** Real brands, logos and packshots
-   come from authorized downloads before any Seedream fallback. People:
-   - An invented character uses its approved element and, in generated
-     segments, a Virtual Portrait `asset://` reference.
-   - The user or another real person needs a recorded consent basis. Layered
-     segments place their own photo; generated or dialogue segments bind an
-     authorized real-person asset per `seedance-virtual-portrait`, never a
-     Virtual Portrait group. Voice reuse needs its own voice consent, and a
-     `derived_still` of a real person needs consent that covers generated
-     edits of their likeness.
-   - Without consent or an authorized asset, use layers only, or offer an
-     invented character. Never disguise an input to pass a check.
+   come from authorized downloads before any Seedream fallback. Use the selected presenter image or footage in the role supported by the operation.
 7. **Refine by segment.** A correction invalidates only the segments it
    touches and their dependents. Unchanged takes keep their hashes and are not
    resubmitted.
@@ -222,8 +202,8 @@ Before delivery, compare the assembled edit with the EDL:
 | Cut driver | Beat cuts within their recorded offset; speech cuts on word boundaries with no clipped words; action cuts on the action peak |
 | Subject slots | Each slot shows its assigned asset, no residual reference subject |
 | Text events | Appear at EDL times, exact copy, legible at thumbnail size |
-| Dialogue | Words match the approved script by transcript, mouth follows speech, speaker identity matches its consent record |
-| Audio | Route matches the rights decision, no baked music or speech in silent routes |
+| Dialogue | Words match the approved script by transcript, mouth follows speech, speaker matches the selected voice |
+| Audio | Route matches the selected audio plan, no baked music or speech in silent routes |
 | Motion | Easing, travel and timing of each layer match the motion inventory within tolerance |
 | Layer fidelity | Supplied photos and labels are unaltered pixels, cut cleanly, no halos or stretched edges |
 | Duration, ratio, fps | Match the reference unless the user changed them or a recorded re-time did |

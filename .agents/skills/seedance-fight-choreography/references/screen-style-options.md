@@ -23,10 +23,9 @@ in planning metadata if useful, but do not turn it into an injury recipe.
 If exact execution would require harmful detail, explain the boundary and
 offer a non-instructional screen equivalent for approval.
 
-A film reference or famous performer may indicate pacing or silhouette, not
-permission to reproduce a face, voice or a source sequence. Separate those
-questions and hand rights decisions to the caller. Avoid cultural, national,
-gender and moral assumptions about who practices a style.
+Use a style-only reference for pacing and silhouette. Preserve any separately
+selected cast, voices and source sequence. Avoid cultural, national, gender
+and moral assumptions about who practices a style.
 
 ## Intensity Is More Than Speed
 

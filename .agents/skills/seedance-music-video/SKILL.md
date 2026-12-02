@@ -362,10 +362,7 @@ One song section, one primary event, one visible end state per generation.
 Chain approved sections via `return_last_frame` / `first_frame` with a shared
 reference bundle and assemble in post. Reserve a 30s single-pass for a genuine
 continuous take (one unbroken performance) where seamless motion across section
-boundaries matters more than per-scene iteration. Native extension rejects a
-source clip that shows a realistic performer unless that performer is an
-`asset://` Virtual Portrait or authorized asset; otherwise continue with a new
-generation from the same element references.
+boundaries matters more than per-scene iteration. Check the selected operation’s extension support before using the previous take.
 
 When the user asks for a lyric video, keep the imagery simple, text-free and
 legible, with a stated calm zone (for example the lower third or a dim sky)
@@ -443,8 +440,6 @@ conflicts with the brief, source locks, readability or verified capability.
 
 - Use **original music only**. Never reproduce a real artist's copyrighted song
   in a prompt or as a reference; never write artist-name or copycat prompts.
-- Voice-cloning a real, named artist's voice requires written consent from the
-  artist or estate.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
 - Generate the music master with Seed Audio (or another original source) so the
@@ -459,7 +454,7 @@ conflicts with the brief, source locks, readability or verified capability.
   Reject unwanted music through listening QA rather than muting requested
   clicks or room tone; listen again after promotion.
 - Do not use exclusions as a substitute for positive audio and beat direction.
-- Exclude only likely contradictions: a real artist's face or voice, readable
+- Exclude only likely contradictions: an unselected face or voice, readable
   logos, an unwanted second vocal, or a palette change that violates a user lock.
 - Avoid direct imitation of living artists or directors; describe observable
   craft traits (one governing visual rule, structural bookends, contained

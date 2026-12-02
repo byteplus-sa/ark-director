@@ -165,32 +165,16 @@ Policy: [video-to-video inputs](../../../contracts/video-to-video-inputs.md).
 V1. **Audio preservation (`v2v.audio_preservation`).** `@Video 1` is the recorded
     source with its hash. Audio handling follows verified operation support
     and explicit user scope; no muted-input, extraction or mux is required.
-    Native audio is sufficient unchanged. Template Factory direct uploads follow
-    the shared contract's
-    [scoped policy](../../../contracts/video-to-video-inputs.md#template-factory-direct-uploads),
-    including videos showing real people. Require an authorized `asset://`
-    source binding only for an explicitly selected asset workflow, independently
-    of audio scope; no automatic ACR registration or liveness onboarding.
+    Native audio is sufficient unchanged.
 
-V2. **Virtual Portrait identities (`v2v.virtual_portrait_identity`).** For
-    explicitly selected Virtual Portrait workflows, each identity reference is
-    an `asset://` binding registered from an approved invented design, with
-    recorded asset IDs and source hash. In that workflow, a raw face or character
-    image URL is MAJOR; a real, identifiable person in an AIGC Virtual Portrait
-    group is CRITICAL. For Template Factory direct uploads, a direct image/video
-    reference, including real people, is not a defect merely because it lacks
-    ACR registration or liveness verification. Do not add this asset-only rule
-    to the route's required-rule list; if already required, resolve applicability
-    before submission. Record it as `not_applicable` with this scoped reason,
-    not a fabricated registration pass. Still verify consent, rights, current
-    account entitlement, provider safety and the full input combination.
-    Unsupported or unknown permissions keep submission pending; future ModelArk
-    rollout is not current support. Rejection stops the affected route, never
-    authorizes bypass or automatic ACR.
+V2. **Reference roles (`v2v.virtual_portrait_identity` for library assets).**
+    Use the direct image or video input accepted by the operation for the
+    selected subject, including real people. Apply the library-asset rule only
+    for an explicitly selected library asset. Verify its usable status and
+    project, and record its source hash and ordered reference role.
 
-V3. **Source rights.** A recorded user rights decision covers the footage and
-    the people in it. A missing record is CRITICAL. Do not suggest wording that
-    routes around a provider rejection.
+V3. **Provider response.** Stop and report a rejected request. Preserve its
+    input and request ID. Never modify or re-route the input to bypass the block.
 
 ---
 
@@ -231,8 +215,8 @@ unresolved and blocks execution; prompt-only text can still be reviewed.
    is MAJOR. Studio, artist or franchise names, or frames from copyrighted
    productions, are CRITICAL.
 
-4. **Identity anchors.** Anchors, when used, are Virtual Portraits designed in
-   the target medium and mapped to a source subject by observable descriptor.
+4. **Identity anchors.** Use a selected reference in a supported role, match its look to the target
+   medium, and map it to the source subject by observable descriptor.
    A photoreal anchor under a drawn or crafted style is MAJOR.
 
 5. **Cadence and text.** Stepped styles state that beat poses still land.

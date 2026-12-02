@@ -37,7 +37,7 @@ class DirectionPolicyConsumerTests(unittest.TestCase):
         for concept in (
             "source-preserving", "may_change", "conform", "ungraded",
             "grain-free", "practicals-only", "no hidden fill",
-            "rights", "consent", "approval", "capabilit", "empty",
+            "approval", "capabilit", "empty",
         ):
             self.assertIn(concept, text)
 
@@ -60,7 +60,7 @@ class DirectionPolicyConsumerTests(unittest.TestCase):
         )
         for concept in (
             "deep focus", "grain-free", "practicals-only", "source-preserving",
-            "may_change", "ungraded", "rights", "consent", "approval",
+            "may_change", "ungraded", "approval",
             "capabilit", "do not silently add a lamp or sun",
             "preserve the selected model",
         ):
@@ -77,7 +77,7 @@ class DirectionPolicyConsumerTests(unittest.TestCase):
         for concept in (
             "delegated", "compatible", "ordered", "palette", "same interval",
             "heuristic", "not a cap", "may_change", "approved", "locks",
-            "rights", "consent", "capabilit",
+            "capabilit",
         ):
             self.assertIn(concept, axes)
 

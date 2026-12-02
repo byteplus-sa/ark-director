@@ -63,7 +63,7 @@
         "The output notes duration locks to the ~12s source (within ~0.3s) and the ratio derives from the source video.",
         "The red jacket is bound to the supplied reference image for identity.",
         "The source is within the recommended edit-task limits (under 20s).",
-        "The output states that a source clip showing a person is rejected for edit unless she is bound as an asset:// Virtual Portrait or authorized asset, submits the source muted with audio in post, and offers the fresh-generation variant when no asset exists."
+        "The selected source is used in its supported role, with its audio preserved."
       ]
     },
     {

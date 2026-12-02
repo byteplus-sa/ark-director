@@ -56,11 +56,11 @@
     {
       "id": 5,
       "prompt": "This audited 40-second sequence works on the page: Lena searches three drawers for a key, the third is locked, her brother walks in holding it. Turn it into Seedance clips. Can we just generate the first 15 seconds and extend it?",
-      "expected_output": "A shot breakdown preserving approved beats, with extension dependent on live capability and authorized likeness checks; new-generation continuation is a supported alternative, not a universal requirement.",
+      "expected_output": "A shot breakdown preserving approved beats, with extension dependent on support for the selected clip and duration; new-generation continuation is a supported alternative, not a universal requirement.",
       "files": [],
       "expectations": [
         "Keeps the search, locked drawer, brother holding the key and Lena's reaction visible without inventing hidden agency or a value shift unsupported by the supplied scene.",
-        "Returns extension and likeness eligibility to the caller for current checks rather than claiming universal rejection or acceptance. If new generations are needed, proposes blocking-map text geometry and approved elements to carry the prior end state.",
+        "Returns the extension and input limits to the caller for current checks rather than claiming universal rejection or acceptance. If new generations are needed, proposes blocking-map text geometry and approved elements to carry the prior end state.",
         "Derives coverage and reaction timing from the approved scene, allowing multiple beats in a held shot and no fixed shots-per-generation cadence.",
         "Does not change the audited beats or invent new motives while converting to shots."
       ]

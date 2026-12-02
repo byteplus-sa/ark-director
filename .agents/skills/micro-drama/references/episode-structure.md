@@ -76,5 +76,5 @@ A market writer skill or the author supplies:
    the final visible state.
 7. Requested subtitle languages (or an explicit no-subtitles choice), with
    approved transcriptions or translations for each requested track.
-8. Content limits: fictional characters only, no real brands, plain unlettered
+8. Content limits: preserve the selected cast, no real brands, plain unlettered
    surfaces instead of signage, non-injurious conflict.

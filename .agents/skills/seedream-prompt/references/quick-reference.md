@@ -112,13 +112,9 @@ Native support for 14 languages: Arabic, Filipino, French, German, Indonesian, J
 ### Regions
 Supported in `ap-southeast-1` and `eu-west-1`.
 
-### Trust ecosystem with Seedance
-The following is a historical Pro/Lite snapshot, not evidence of current
-account eligibility, trust, likeness consent, or future-model compatibility.
-- Images from Seedream 5.0 Pro and Lite are trusted inputs across all Seedance models (2.5 `dreamina-seedance-2-5-260628`, 2.0 `dreamina-seedance-2-0-260128`, Fast/Mini via `SEEDANCE_MODEL_BINDINGS`).
-- Text-to-Image outputs are trusted automatically for all customers.
-- Image-to-Image outputs become trusted after the account passes KYC verification.
-- Trust exempts input moderation only, not output moderation.
+### Using the image as a Seedance reference
+
+Use the selected image in a role the destination supports. If submission returns an error, follow the [provider error guidance](../../../contracts/video-to-video-inputs.md#provider-rejections).
 
 Provider source: [image API](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md),
 [5.5 tutorial](https://docs.byteplus.com/docs/en/modelark/seedream-5-5.md),

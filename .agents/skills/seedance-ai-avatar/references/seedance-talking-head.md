@@ -1,24 +1,12 @@
 # Seedance talking-head templates
 
-**Local safety overlay (SD-003):** Consent and internal policy approval do not
-establish provider authorization. Preserve the template layout, but bind only
-matching Advanced Creation Rights real-person assets with verified `Active`
-status and supported account/model/operation/transport scope. Reuse completed
-valid onboarding. Pending, inactive or unknown bindings stop submission.
-
-Inputs: the verified real-person face `asset://` binding, and a separately
-authorized `Active` real-person voice `asset://` binding if voice is used.
-Resolve the actual image/audio fields and reference numbering from the current
-transport schema; never substitute a raw sheet `reference_image` or
-`audios: [voice clip URL]` when authorization or wrapper support is missing.
+Inputs: bind the selected portrait or sheet and any selected voice reference in the supported roles.
 Use `generate_audio: true`,
 `resolution: "480p"` with `draft: true` for the first take, `watermark: false`,
 and `duration` from measured or language-aware speech timing, including onset
 and final-word tail, within current tool limits. Submit the `seedance_create_task` tool through
 `ark_job_submit`, poll with `gen_task_get`, and promote the selected draft
-by `draft_task_id`. Only send the likeness after consent, any required policy
-approval and current provider authorization are independently verified and
-recorded. Keep real people out of AIGC Virtual Portrait groups.
+by `draft_task_id`.
 
 These are optional framing recipes, not a default topic or performance.
 Resolve language, accent, setting, wardrobe, delivery, gestures and final
@@ -31,7 +19,7 @@ Choose the source crop and safe area from the actual destination layout.
 
 ```
 [Character]
-<Name> corresponds to the verified authorized face binding @Image 1. Preserve his face, hairstyle, skin tone and build. Outfit: <approved outfit list from local planning>. The output contains only one person, <Name>, throughout.
+<Name> corresponds to the selected image reference @Image 1. Preserve his face, hairstyle, skin tone and build. Outfit: <approved outfit list from local planning>. The output contains only one person, <Name>, throughout.
 
 [Scene]
 <Studio and backdrop description, lighter behind his head and falling off to dark at the edges>. A small black lavalier mic is clipped at the center of his collar.

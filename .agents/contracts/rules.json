@@ -341,7 +341,7 @@
       "owner_path": ".agents/contracts/video-to-video-inputs.md",
       "summary": "In explicitly selected Virtual Portrait workflows, each identity reference is an asset registered from an approved invented design.",
       "exceptions": [
-        "Template Factory direct uploads use direct image/video references, including real people, without automatic ACR registration or liveness onboarding. Do not add this asset-only rule to that route's required-rule list; resolve any existing applicability conflict before submission and record not_applicable with scoped evidence, never a fabricated pass. Consent, rights, current account entitlement, full input support and provider safety still apply. Unknown or unsupported permissions stay pending, and rejection never authorizes bypass or automatic ACR."
+        "Direct image and video uploads use the provider’s supported reference roles. Apply this rule only to an explicitly selected reusable library asset."
       ]
     },
     {
@@ -431,7 +431,7 @@
         "narrative_video"
       ],
       "owner_path": ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
-      "summary": "Sound ownership follows the brief: requested native diegetic sound, including wordless action or ambience; an exact master or controlled post soundtrack; or purposeful silence with no added bed. Speech-free alone does not require picture-only. Preserve exact masters and approved native sound; use supported controls and verify unwanted audio, sync and master fidelity through playback and listening, again after promotion. Negative wording is not proof of compliance. Missing or conflicting ownership stays unresolved; preserve rights, consent and approvals.",
+      "summary": "Sound ownership follows the brief: requested native diegetic sound, including wordless action or ambience; an exact master or controlled post soundtrack; or purposeful silence with no added bed. Speech-free alone does not require picture-only. Preserve exact masters and approved native sound; use supported controls and verify unwanted audio, sync and master fidelity through playback and listening, again after promotion. Negative wording is not proof of compliance. Missing or conflicting ownership stays unresolved; preserve the selected sources and approvals.",
       "exceptions": [
         "A recorded, user-requested native-audio exception for a named take."
       ]

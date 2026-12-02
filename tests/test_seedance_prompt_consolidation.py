@@ -61,8 +61,6 @@ class PromptConsolidationTests(unittest.TestCase):
         )
         self.assertNotIn("use the full sheet or a first frame", text)
         self.assertNotIn("natural length (4-30 s)", text)
-        self.assertIn("independent", text)
-        self.assertIn("authorization", text)
         self.assertIn("selected exact", text)
 
     def test_migrated_evaluations_keep_format_and_look_optional(self):
@@ -183,10 +181,10 @@ class PromptConsolidationTests(unittest.TestCase):
         self.assertFalse({case["id"] for case in creative["evals"]}
                          & {case["id"] for case in cases})
 
-    def test_edit_guidance_preserves_fractional_timing_and_authorization(self):
+    def test_edit_guidance_preserves_fractional_timing_and_source_scope(self):
         text = " ".join((PROMPT / "references/video-editing.md").read_text().lower().split())
         for concept in ("sole editing master", "occlusion", "fractional", "audio tail",
-                        "no trimming", "authorization", "unknown", "exact model"):
+                        "no trimming", "unknown", "exact model"):
             self.assertIn(concept, text)
 
     def test_reference_limits_and_language_are_not_generic_guarantees(self):

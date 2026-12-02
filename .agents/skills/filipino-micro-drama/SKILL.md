@@ -45,8 +45,8 @@ translations merely because dialogue contains Tagalog. For batches, maintain an 
    relationships from the story. Keep recurring people recognizable in their
    selected framing.
 6. **Dress the world.** Use [visual signifiers](references/visual-signifiers.md)
-   for settings, props, wardrobe and look. Everything is fictional: no real
-   brands, plain unlettered surfaces instead of signage, no celebrity likeness.
+   for settings, props, wardrobe and look. Use the selected cast for the story. Keep brands
+   fictional and use plain unlettered surfaces in place of signage.
 7. **Lock the brief.** Use [the episode brief template](references/episode-brief.md)
    and state the premise and intended ending. Include a formula or unresolved question when selected.
 

@@ -6,7 +6,7 @@ description: >-
   cuts and timing while rebuilding cast, wardrobe, product, location and style
   from locked reference images. Covers the motion-only authority split, an
   explicit mapping or disposition for every visible source subject, bleed and
-  extra-people guards, Virtual Portrait asset:// identity references,
+  extra-people guards, role-bound identity references,
   unchanged source or native audio, named look presets, and a 480p
   key-beat probe ladder. Consumes a subject_map.json when available or
   inspects the source itself. Use to recast performers, localize a take for
@@ -44,14 +44,12 @@ Input:
 
 - A source clip inspected per the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
-  (duration, fps, aspect ratio, audio presence, cuts, SHA-256, recorded
-  rights), retaining its source audio.
+  (duration, fps, aspect ratio, audio presence, cuts, SHA-256), retaining its source audio.
 - Either a `subject_map.json` from a separate subject-mapping step, or the
   agent's own inspection of the source (see
   [multi-subject mapping](references/multi-subject-mapping.md)). Use a subject
   map only when its `status` is `ready`; open ambiguities block prompt writing.
-- Approved target elements with hashes, one image per view. Characters are
-  Virtual Portrait `asset://` assets; products, props and locations are
+- Approved target elements with hashes, one image per view. Use the selected character views; products, props and locations are
   approved sheets or authorized downloads.
 - The requested style (a named preset or free text) and audio requirements.
 
@@ -119,12 +117,9 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 2. **References come only from approved elements** (Seedream sheets or
    authorized downloads) with current SHA-256. Use separate images per view;
    never collages or turnaround strips.
-3. **Every new character is a Virtual Portrait**, and the source footage
-   carries a recorded rights decision, both per the
-   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
-   A real, identifiable person as the target is out of scope, including when
-   the job is called a test; offer a Virtual Portrait character. Brands and
-   products follow [element identification](../../contracts/element-identification.md).
+3. **Bind character views in request order.** Use the provider's supported image
+   reference role for each selected subject. Brands and products follow
+   [element identification](../../contracts/element-identification.md).
 4. **Rejections are diagnosed, not routed around**, per the contract's
    [rejection rule](../../contracts/video-to-video-inputs.md#provider-rejections).
 5. **Stay within recommended reference ranges**: 1–8 distinct subjects in R2V,
@@ -145,16 +140,12 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 
 ## Mode selection
 
-The default route rebuilds cast and world from a Virtual Portrait `asset://`
-image while keeping the source's motion, timing and camera. It binds `@Video 1`
-as an `asset://` video when the source shows a person, with audio handling
-verified for the selected operation. Evaluate multi-subject, location-image and moving-camera
+The default route binds target views as images and the source as a motion reference. Evaluate multi-subject, location-image and moving-camera
 cases in the full-duration native Draft and record the result. Do not infer
 route verification from another run or require an extra partial probe.
 
 - **Default route: multimodal R2V.** Bind the source as
-  `@Video 1` with role `reference_video`, stated as a motion-only reference (an `asset://` video when
-  the source shows a person).
+  `@Video 1` with role `reference_video`, stated as a motion-only reference.
   Bind targets as `reference_image`. Set `omni_reference_task_type` to `auto`,
   `ratio` to the source ratio and `generate_audio` from the supported audio route. Set `duration`
   to the full measured fractional source length only when the selected
@@ -175,19 +166,14 @@ route verification from another run or require an extra partial probe.
   additional test. Do not mandate a second test before plan B.
 
 Resolve the live tool's accepted parameters and model ID before writing
-parameters; do not assume a `seed` parameter exists. Extending a recast take
-with `omni_reference_task_type: extend` is also a video input: a take that shows
-people is rejected unless it is bound as an `asset://` video, so plan the full
-length as one natural-duration recast or assemble separate shots.
+parameters; do not assume a `seed` parameter exists. Check the extension operation’s input support before extending a recast take.
 
 ## Procedure and reference loading
 
 1. **Route check.** Confirm the request is a recast, not a region edit.
-2. **Gates and intake.** Record footage rights, measure source timing and keep
+2. **Gates and intake.** Measure source timing and keep
    the full-span source with its audio without tail loss.
    Any adaptation follows [Source timing](#source-timing).
-   Register or reuse a Virtual Portrait for every new
-   character (rule 3).
 3. **Source analysis.** Load the subject map, or inspect the source yourself.
    Build the disposition table and per-cut presence.
    Read [multi-subject mapping](references/multi-subject-mapping.md).
@@ -230,11 +216,11 @@ bundle or route per retry.
 - [ ] Request is a recast; single-element swaps and same-cast restyles routed
       to `seedance-object-swap` and `seedance-restyle`
 - [ ] Full fractional source timing inspected: duration, fps, frame count,
-      timestamps, ratio, audio, cuts, SHA-256, rights; final word and tails kept
+      timestamps, ratio, audio, cuts, SHA-256; final word and tails kept
 - [ ] Any timing derivative has current requirement evidence, explicit user
       adaptation approval, separate span/hashes, timing delta and audio effects
 - [ ] Source bound as `@Video 1`; audio preserved with capability-verified handling
-- [ ] Every new character bound as a Virtual Portrait `asset://` reference
+- [ ] Each character reference has a selected view and role
 - [ ] Subject map ambiguities resolved, or own inspection covers every cut
 - [ ] Every visible source subject and swappable object has a disposition
 - [ ] Each mapped subject has an observable descriptor (position, clothing, action)
@@ -244,7 +230,6 @@ bundle or route per retry.
 - [ ] Guards: exact people count, wardrobe only from references, residual originals
 - [ ] Style block present; no overlay text, captions or legible signage requested
 - [ ] Audio route recorded, with lip-sync QA when someone speaks on screen
-- [ ] Source with a person bound as an `asset://` video; route evidence recorded
 - [ ] Full-duration native Draft first; any extra partial probe is optional
       and explicitly approved, recorded separately and not delivery
 - [ ] Independent audio timing measured; no automatic padding, truncation or `-shortest`
