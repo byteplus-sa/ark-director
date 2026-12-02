@@ -112,8 +112,8 @@ class PerformanceIntegrationTests(unittest.TestCase):
     def test_ark_ugc_motion_and_production_tools_remain_available(self):
         retained = {
             "ugc-ad-modes", "ugc-motion-presets", "seedance-motion-design",
-            "seedance-motion-recast", "seedance-music-video", "seedance-effects-studio",
-            "seedance-vfx-pipeline", "blender-to-seedance", "general-video",
+            "seed-genjutsu", "seedance-music-video", "seedance-effects-studio",
+            "blender-to-seedance", "general-video",
         }
         for path in (".agents/catalog/skills.json", "skills-lock.json"):
             self.assertTrue(retained <= set(json.loads(read(path))["skills"]))

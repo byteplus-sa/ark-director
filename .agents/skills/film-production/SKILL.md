@@ -96,8 +96,8 @@ between modalities.
 | Per-shot coverage, camera, lens intent and light for a scene | `seedance-shot-design` |
 | Seedance video prompt for any selected exact model | `seedance-prompt` |
 | Market-specific video dialogue (for example Filipino or Taglish) | The market's dialogue skill, such as `seedance-prompt-25-filipino`, with `seedance-prompt` |
-| Footage-driven VFX prompt | `seedance-vfx-prompt` |
-| End-to-end Seedance 2.0 VFX shot | `seedance-vfx-pipeline` |
+| Footage-driven VFX prompt | `seed-genjutsu` (vfx-edit mode) |
+| End-to-end Seedance 2.0 VFX shot | `seed-genjutsu` (execution mode) |
 | Model submission, polling, artifact access, speech-to-text | `ark-mcp` |
 | Animated exact graphics or timed overlays | appropriate HyperFrames skill |
 | Assembly, media transforms, captions, explicitly requested audio edits | appropriate HyperFrames or FFmpeg skill; the result is placed in Studio and rendered with `studio_project.py render` |

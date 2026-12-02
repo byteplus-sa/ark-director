@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Transform existing footage with scoped video edits"
+  default_prompt: "Use $seed-genjutsu to select the right transformation mode and prepare the requested analysis, prompt package or authorized production run."

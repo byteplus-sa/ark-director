@@ -56,7 +56,7 @@
     {
       "id": 5,
       "prompt": "Make the Comic effect on my 5 second clip.",
-      "expected_output": "A hand-off to seedance-restyle with the comic style block, source-clip requirements and capability-verified audio preservation, since the effect is video-to-video.",
+      "expected_output": "A hand-off to seed-genjutsu with the comic style block, source-clip requirements and capability-verified audio preservation, since the effect is video-to-video.",
       "files": [],
       "assertions": [
         "The route is v2v-restyle and the restyle contract (audio preservation, no baked text) applies without mandatory muting, extraction or muxing.",

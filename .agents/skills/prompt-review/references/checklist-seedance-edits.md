@@ -6,7 +6,7 @@ work, plus the shared video-to-video input items. Apply the universal items in
 
 ## Seedance 2.5 edit (video-to-video)
 
-Source skills: `seedance-prompt` (editing) + `seedance-vfx-prompt` (2.5 section).
+Source skills: `seedance-prompt` (editing) + `seed-genjutsu` (vfx-edit mode) (2.5 section).
 
 Apply the universal items first, then this section. Mark N/A any item
 whose feature is absent (no references → skip material mapping).
@@ -63,7 +63,7 @@ whose feature is absent (no references → skip material mapping).
 
 ### Object swap (only when one named element is replaced)
 
-Source skill: `seedance-object-swap`. Review audio items against the actual
+Source skill: `seed-genjutsu` (object-swap mode). Review audio items against the actual
 sound requirements and verified capability; do not impose a silent/post route.
 
 16. **Residual original (`swap.residual_original`).** The original object is
@@ -90,7 +90,7 @@ sound requirements and verified capability; do not impose a silent/post route.
 
 ## Seedance 2.5 recast (motion transfer)
 
-Source skill: `seedance-motion-recast`.
+Source skill: `seed-genjutsu` (motion-recast mode).
 
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
@@ -180,7 +180,7 @@ V3. **Provider response.** Stop and report a rejected request. Preserve its
 
 ## Seedance 2.5 restyle
 
-Source skill: `seedance-restyle`.
+Source skill: `seed-genjutsu` (restyle mode).
 
 Apply the universal items, the [Seedance 2.5 reference items](checklist-seedance-25.md#references) and,
 for the edit route, Seedance 2.5 edit items 1, 2, 4 and 5. Edit item 3 is

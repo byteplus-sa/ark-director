@@ -25,9 +25,9 @@ source-input requirements or exact audio fidelity. Unknown support remains
 unresolved; explicit silence, exact masters and audio edits remain scoped.
 Use the selected media in the role supported by the edit operation.
 
-Narrower edit families retain their own skills: the caller may select
-`seedance-object-swap`, `seedance-motion-recast` or `seedance-restyle`.
-This leaf does not load them, upload references, prepare media or submit.
+For specialized transformation contracts, the caller may select `seed-genjutsu`
+in object-swap, motion-recast, restyle or VFX-edit mode.
+This leaf does not load it, upload references, prepare media or submit.
 
 ### General editing pattern
 
@@ -124,4 +124,4 @@ ambience, and visuals from @Video 1.
 
 For the full language-swap pattern (English ⇄ Chinese/Japanese, re-lip-sync with
 visuals locked), see the "Language swap / audio edit (re-lip-sync)" subsection
-of `seedance-vfx-prompt`.
+of `seed-genjutsu` (vfx-edit mode).
