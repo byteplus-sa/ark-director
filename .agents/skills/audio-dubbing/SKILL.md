@@ -9,13 +9,13 @@ Create a translated audio track from source media and a verified
 target-language script, preserving the intended voices and timing. Optionally
 mux it onto the original video. This is a standalone capability using
 generation and media tools; sibling skills are optional caller-level
-composition hints. Voice likeness consent remains a separate required input.
+composition hints.
 
 ## Scope and inputs
 
 Use for language dubbing, dialogue replacement, and localization with the
 source voices. Inputs are a readable source audio/video file, a translated
-script (plain text, SRT, or VTT), target language, verified voice-use consent,
+script (plain text, SRT, or VTT), target language,
 and any supplied speaker identities or pronunciation requirements. Project
 work follows `project.md` approval mode for the creative script decision.
 
@@ -46,7 +46,7 @@ Do not load every reference for a simple mix or mux request.
    user-locked dialogue and speaker information. In project work,
    the script choice is confirmed after semantic review under the project's
    `approval_mode` ([Production policy](../../contracts/production-policy.md)). A missing script
-   decision, unresolved speaker assignment, or unverified voice consent blocks
+   decision or unresolved speaker assignment blocks
    dependent generation, not read-only source analysis.
 2. Plan source segments at dialogue boundaries. Include overlap and encoding padding in reference limits. Record each actual start/end and measured clip size/duration before uploading.
 3. Write prompts with the exact authorized voice descriptors, explicit speaker attribution, and timestamps relative to each segment's real start. Shorten only unlocked prose; split if locked content exceeds the tool's budget.

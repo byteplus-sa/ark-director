@@ -25,7 +25,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/audio-dubbing/SKILL.md",
-      "computedHash": "31b91d6fec265da79f3b1fa79897854812be020d606b00666f22fce6cf8d55fa"
+      "computedHash": "5c3c3a82a8bd8eea99c16ca739c9be8e203a3aff2d3cacac4efc557bf211bfa7"
     },
     "audio-split": {
       "source": "./local",
@@ -85,7 +85,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/blender-to-seedance/SKILL.md",
-      "computedHash": "f5ba301db62bc2bb295cab294ed51bbdae00feb8e030379bb72c791b7c4fb6fb"
+      "computedHash": "76088b7f4d6cf83bcd5ae6c41c556f1a71d5d72683463ccd4bd5f3e204279c01"
     },
     "brief-intake": {
       "source": "./local",
