@@ -78,6 +78,10 @@ Decision rules:
   Absent references authorize no image generation, invented bindings or subject-only restyling.
 - When a row changes only the product, prefer Object Swap over Motion Transfer;
   it keeps more of the approved source and needs fewer references.
+- A single-character swap defaults to [scene-image preparation](scene-image.md).
+  Resolve the effective choice and both complete combinations before dependent
+  asset generation. Reuse an identical selected scene where applicable;
+  explicit off and non-character rows do not acquire this image stage.
 
 ### Submission parameter differences
 
@@ -98,7 +102,7 @@ from [Submission](submission.md) or [Delivery And Manifest](delivery-and-manifes
 | `@Video 1` meaning | Editing master; pixels outside the change persist | Motion authority only: motion, poses, screen positions, camera, cuts, timing | Editing master with full-frame replace-all-subjects-and-environment scope | Editing master; every surface redrawn in the style | Authority for composition, poses, camera, cuts and timing |
 | `ratio` | Omit; locks to the source | Set explicitly to the source ratio | Omit; locks to the source | Omit; locks to the source | Set explicitly to the source ratio |
 | `duration` | Omit; source timeline is authoritative, verify actual output timing | Full measured fractional source length only if supported; otherwise unresolved, never round | Omit; source timeline is authoritative | Omit; source timeline is authoritative | Full measured fractional source length only if supported; otherwise unresolved, never round |
-| `images` | Optional; Object Swap uses 1–5 target references | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | Optional selected style images, same-place environment and anchors within the verified budget | Optional selected style images, same-place environment and anchors within the verified budget |
+| `images` | Selected target views; enabled character swaps reserve Image1 identity and Image2 scene, extras from Image3. Verify total simultaneous roles/counts | 1–8 subject references plus location; warn above | 1–5 references; split the shot above that | Optional selected style images, same-place environment and anchors within the verified budget | Optional selected style images, same-place environment and anchors within the verified budget |
 | `resolution` | `480p` for every new probe and full-duration Draft; promote to a supported final resolution | Same | Same | Same | Same |
 | `draft` | Boolean `true` for every new generation | Same | Same | Same | Same |
 
@@ -206,6 +210,10 @@ stable; it does not wait for unrelated rows.
    brands and products. Separate images per
    view; no collages. Reuse an element another row already approved instead of
    regenerating it.
+   Enabled character rows prepare and select their scene still under
+   [scene-image preparation](scene-image.md) before video prompt freeze.
+   Each image operation needs scoped authorization, review, registration,
+   actual QA and a selection; do not fan out duplicate shared image requests.
 2. **Prompt.** Write it with the route's internal mode guide: [VFX edit](vfx-edit.md) for VFX
    edit, [Object swap](object-swap.md) for Object Swap, [Motion recast](motion-recast.md) for
    Motion Transfer and [Restyle](restyle.md) for Restyle. Every
@@ -284,7 +292,8 @@ A creative scope change still follows the project's approval mode.
   current pricing evidence (`arkcli-pricing`) or the usage of a comparable
   confirmed task. State the source of the rate.
 - Batch total sums each row's full Draft and promotion, plus only explicitly
-  approved optional probes or revisions. Use measured fractional spans;
+  approved optional probes or revisions and enabled scene-image generation.
+  Count a reused identical selected scene only once. Use measured fractional spans;
   do not invent or round durations for a cost estimate.
 - Use native 480p for probes and full tests, then a supported promotion
   resolution. A different delivery size uses an authorized post resize or an

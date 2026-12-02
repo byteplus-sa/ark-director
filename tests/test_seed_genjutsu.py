@@ -76,7 +76,7 @@ class SeedGenjutsuTests(unittest.TestCase):
         data = json.loads((BUNDLE / "evals/evals.json").read_text())
         self.assertEqual(data["skill_name"], "seed-genjutsu")
         cases = data["evals"]
-        self.assertEqual(len(cases), 34)
+        self.assertEqual(len(cases), 41)
         identifiers = [case["id"] for case in cases]
         self.assertEqual(len(identifiers), len(set(identifiers)))
         for mode in ("object-swap", "motion-recast", "restyle", "source-analysis", "execution"):

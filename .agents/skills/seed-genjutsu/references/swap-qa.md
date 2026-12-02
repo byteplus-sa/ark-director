@@ -12,6 +12,12 @@ for routing and caller responsibilities.
 Inspect the output side by side with the source, frame by frame around
 each contact window and cut. Record each item as pass, fail or not applicable.
 
+Enabled character swaps first inspect and select the actual
+[scene still](scene-image.md) against its identity view and source frame.
+Check build, garment layers, camera distance, contact anchors, occlusions and
+unchanged subjects. Video QA then checks that source motion was not frozen and
+scene-still artifacts did not override identity or source camera/timing.
+
 - **Residual original.** No frame shows the original element, a blend of old
   and new, or a second copy of the target. Check the first and last frames and
   every re-entry.
@@ -28,7 +34,8 @@ each contact window and cut. Record each item as pass, fail or not applicable.
   surroundings' key direction, reflections and contact shadow.
 - **Character identity.** A swapped character matches the selected reference on
   every appearance, including profiles and after occlusions, and wears only the
-  referenced wardrobe.
+  referenced wardrobe unless retaining named source clothing is explicit.
+  Body proportions remain stable; source contacts do not force source anatomy.
 - **Location integration.** The new environment holds its layout across the
   camera move, parallax is plausible, and kept subjects show no cut-out edge or
   halo.

@@ -12,7 +12,11 @@ to separately authorized production.
 
 Object Swap changes **one named element** in existing footage and keeps the
 rest of the shot as filmed. `@Video 1` is the sole editing master; one or more
-reference images define only the target's appearance.
+reference images define the target's appearance. Character-class swaps default
+to [scene-image preparation](scene-image.md): an individual identity view plus
+a selected Seedream 5.5 still placing it into an actual source frame. Explicit
+off keeps the direct-view recipe. The still guides scene appearance only;
+source motion/camera and target identity remain authoritative.
 
 ## Boundary
 
@@ -53,6 +57,8 @@ Input:
 - The source with its audio preserved under the same contract.
 - One approved target element with hashes. Use the selected character view or product reference per
   [element identification](../../../contracts/element-identification.md).
+- For enabled character swaps, actual source-frame lineage and a selected scene
+  image, or explicitly pending slots in a provisional two-stage prompt handoff.
 - An optional `subject_map.json` with `status: ready`.
 - Audio requirements, including any explicitly requested sound change.
 
@@ -71,6 +77,10 @@ parameters, the audio route, and the test-ladder rung.
    Native audio is sufficient when supported; no mute/extract/mux pass is required.
 4. **Reference budget**: 1–5 target images, one view per image, no collage.
    Several views of one target state that the output contains only one.
+   Enabled character swaps reserve `@Image 1` for identity and `@Image 2` for
+   the selected scene still. Additional target views start at `@Image 3`.
+   Count the scene and every target view in current simultaneous-role limits;
+   the recommended view budget is not live capability evidence.
 5. **No baked text.** A label printed on a product is part of the product;
    captions, taglines, CTAs and end cards are added in post.
 6. **Test ladder**: follow the workspace draft policy with currently supported
@@ -86,7 +96,9 @@ Seedance 2.5 edit, through `seedance_create_task`:
 
 - `videos`: the source as `@Video 1`, first in order (see the
   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
-- `images`: target views as `reference_image`, in binding order.
+- `images`: target views and, for enabled character swaps, the selected scene
+  still as supported reference images in declared binding order. Verify both
+  complete stage combinations before generating dependent assets.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
   `edit_video`. Confirm the accepted value from current capability evidence for
   the case at hand.
@@ -112,6 +124,10 @@ returned timing rather than relying on a frame-count recipe.
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
 4. **Target.** Confirm the approved element and hash.
+   For character swaps, follow [scene-image preparation](scene-image.md):
+   writing-only returns two prompts and a pending scene slot; authorized
+   execution prepares and selects the scene before rebinding the video request.
+   Explicit off skips only this stage, not source/target checks.
 5. **Prompt.** Fill the class template in
    [swap templates](swap-templates.md).
 6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
@@ -152,6 +168,8 @@ retry.
 - [ ] Contact and occlusion windows listed with approximate times
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
 - [ ] Selected character target bound to the intended image role
+- [ ] Effective character scene-image choice recorded; enabled still selected
+      with current lineage/hashes, or clearly pending in a writing-only handoff
 - [ ] Target reference states what to ignore in the image
 - [ ] 1–5 target images, one view each
 - [ ] Audio route recorded; sound changes explicitly authorized

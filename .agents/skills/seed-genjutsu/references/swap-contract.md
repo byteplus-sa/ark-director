@@ -34,9 +34,12 @@ cause of a failed swap.
 
 Target reference rules:
 
-- `@Image N` defines only the target's appearance, structure, material and
+- Target-view `@Image N` defines only the target's appearance, structure, material and
   label layout. State what to ignore in the image: its background, table,
   hands, people or lighting.
+- Enabled character swaps reserve `@Image 2` for scene appearance under
+  [scene-image preparation](scene-image.md), subordinate to `@Image 1` target
+  identity and `@Video 1` motion/camera/timing. It is not another identity view.
 - Prefer 1–5 references: one clean packshot or sheet view per image, not a
   collage. Several views of one target need `The output contains only one
   <target> throughout.`
@@ -96,12 +99,15 @@ so the reference role excludes only what the target does not own: the
 reference's pose and lighting for a character, its people, vehicles and
 signage for a location.
 
-**Character.** The target identity is the selected reference bound by
-position, for example `@Image 1` (close-up) and `@Image 2` (full body). The
-image defines only face, hair, build, wardrobe and accessories; the
+**Character.** Default-on scene preparation binds the individual target view
+as `@Image 1` and selected generated scene as `@Image 2`. Target identity and
+body proportions belong to the target view, not the source silhouette or
+scene-still artifacts. Explicit off uses only the selected target views with
+successive labels. Those views define face, hair, build, wardrobe and accessories; the
 performance, gaze and timing stay with `@Video 1`. Name the source person's
 accessories that must not carry over (glasses, earrings, cap) and state that
-the target wears only what the reference shows. Replacing more than one person
+the target wears only what the reference shows unless keeping named source
+clothing is explicit. Replacing more than one person
 is a Motion Transfer.
 
 **Location.** The kept subjects stay as filmed: their pixels, lighting,

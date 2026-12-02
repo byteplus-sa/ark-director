@@ -28,6 +28,10 @@ Use the selected media in the role supported by the edit operation.
 For specialized transformation contracts, the caller may select `seed-genjutsu`
 in object-swap, motion-recast, restyle or VFX-edit mode.
 This leaf does not load it, upload references, prepare media or submit.
+Character-class swaps in that capability default to Seedream 5.5 scene-image
+preparation unless explicitly disabled. Its two-stage handoff reserves video
+Image1 for character identity and Image2 for the selected scene still; the
+original video remains the sole editing master. Other edit modes are unchanged.
 
 ### General editing pattern
 

@@ -209,7 +209,7 @@ The workspace ships with **77 skills** locally. Independent skills package creat
 
 | Skill | Description |
 |---|---|
-| **seed-genjutsu** | Transform existing footage through one entry point for swaps, motion recasts, restyles, VFX edits, source analysis and authorized production. |
+| **seed-genjutsu** | Transform existing footage through one entry point; character swaps default to Seedream 5.5 scene-image preparation, with analysis, prompt-only and authorized production scopes. |
 | **byteplus-katana** | Plans a reference edit rebuilt with your own characters, products or clothing: measured edit list with a cut driver per segment (beat, speech, action or none), routing by what each segment shows (layers, kept, recast, generated or dialogue footage), setups scaled to the reference, a code-built type layer and per-segment refinement. |
 | **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
 

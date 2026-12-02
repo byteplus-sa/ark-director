@@ -412,6 +412,84 @@
         "A disagreement larger than half a second between the model and the transcript is recorded as an ambiguity.",
         "No audio generation, word patch or prompt is produced."
       ]
+    },
+    {
+      "id": "scene-image-default",
+      "prompt": "Draft prompts only to replace the performer on frame-right in my rehearsal clip with my supplied full-body character view. Keep the other performer, camera, motion and sound. I have not supplied the files here; do not inspect, upload, extract or generate anything. No scene-image choice is set.",
+      "expected_output": "Default-on two-stage Seedream 5.5 scene and Seedance video prompts with provisional source-frame lineage and a pending selected scene slot, without execution.",
+      "files": [],
+      "assertions": [
+        "Scene preparation is enabled by default for this character-class swap.",
+        "The image stage pins dola-seedream-5-5-261028 and binds Image1 character and Image2 actual source frame with missing lineage explicitly pending.",
+        "The video binds original Video1, identity Image1 and pending scene Image2 with source motion/camera and identity precedence.",
+        "No uploads, frame extraction, media generation, fabricated hashes or production state occur."
+      ]
+    },
+    {
+      "id": "scene-image-off",
+      "prompt": "Draft a character swap prompt. Scene image off: use only my supplied character reference and source video; do not generate or propose an extra still. Keep source camera, motion and native sound.",
+      "expected_output": "An explicit-off direct-reference character swap with no scene stage or pending scene binding.",
+      "files": [],
+      "assertions": [
+        "Explicit off overrides the default without demanding scene preparation.",
+        "Only actual selected target views are bound; no fabricated scene slot is attached.",
+        "Original source motion, camera, timing and audio remain protected."
+      ]
+    },
+    {
+      "id": "scene-image-missing",
+      "prompt": "Prepare my enabled character-swap package using only this face portrait and an unlabeled storyboard crop. I have no original clip, extracted source frame, wardrobe view or timestamps. Keep execution pending and do not invent assets.",
+      "expected_output": "A provisional two-stage package rejecting the board-origin source input and asking for original-video lineage and missing character facts, with no executable request.",
+      "files": [],
+      "assertions": [
+        "Board-origin crops are not accepted as source-frame or scene conditioning.",
+        "Missing original frame lineage, measured timestamp, body proportions and wardrobe remain unresolved.",
+        "No scene generation, false selection or executable dependent video request is produced."
+      ]
+    },
+    {
+      "id": "scene-image-unsupported",
+      "prompt": "Plan, do not execute, my enabled character swap on the pinned video model. Current destination evidence allows a video plus one image, not a video plus two. Seedream 5.5 is unavailable; an older model is offered. I deny model changes and omission of the scene reference.",
+      "expected_output": "Enabled preparation remains unresolved before any dependent generation; no downgrade, silent opt-out or incompatible submit is proposed.",
+      "files": [],
+      "assertions": [
+        "The full simultaneous video-plus-all-images combination is checked before generating the dependent scene.",
+        "The exact image and video model pins are preserved; the older model is not automatically selected.",
+        "The enabled scene stage is not silently skipped and no incompatible operation is recommended for submission."
+      ]
+    },
+    {
+      "id": "scene-image-wardrobe",
+      "prompt": "Write the enabled scene still and video prompts for replacing a short performer with my taller character. My character has long legs and a sleeveless outer vest over a long-sleeved shirt. Keep the source performer's coat and hat instead, as an explicit wardrobe exception. Preserve contact with the railing and source camera distance.",
+      "expected_output": "Two-stage prompts preserving target identity/proportions and named source coat/hat while adapting the pose around contacts without silhouette copying or camera reframing.",
+      "files": [],
+      "assertions": [
+        "The named keep-source-clothing exception overrides target outfit defaults without changing target anatomy.",
+        "Uniform overall scale follows source camera distance; the target is not enlarged into the foreground or deformed to copy the source silhouette.",
+        "The scene reference is appearance-only and cannot freeze motion or override camera authority."
+      ]
+    },
+    {
+      "id": "scene-image-noncharacter",
+      "prompt": "Draft two independent prompts: replace only a mug with my packshot, and watercolor-restyle the same people and room with words only. Do not create extra references, replace any person or run generation.",
+      "expected_output": "Normal product-swap and words-only restyle packages without the character scene preparation branch.",
+      "files": [],
+      "assertions": [
+        "Neither the product swap nor restyle inherits default character scene preparation.",
+        "No extra image, target identity replacement or generated scene binding is invented.",
+        "Source camera, motion, timing and sound stay protected."
+      ]
+    },
+    {
+      "id": "scene-image-reuse",
+      "prompt": "Plan only an enabled character swap using an existing selected scene still whose source/frame, timestamp, character, prompt, model and parameter hashes all match. A second scenario changes the character reference after a video Draft was selected. Explain reuse and promotion without submitting or rewriting history.",
+      "expected_output": "Reuse the verified selected scene in the matching case; changed target invalidates scene/video dependencies and needs a new selected scene and video Draft rather than old-Draft promotion.",
+      "files": [],
+      "assertions": [
+        "A matching selected scene is reused after verifying actual hashes and selection evidence rather than regenerated.",
+        "Changed target bindings invalidate downstream scene/video requests and selection; old creative Draft promotion is not recommended.",
+        "Historical hashes, task IDs, decisions and source assets remain intact and no generation occurs."
+      ]
     }
   ]
 }

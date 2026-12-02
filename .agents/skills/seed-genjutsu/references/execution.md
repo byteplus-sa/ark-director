@@ -38,7 +38,9 @@ Use this mode when the user wants to:
 Do **not** use this mode when the user only wants to:
 - write a VFX prompt without submitting (see [VFX edit](vfx-edit.md))
 - generate text-to-video or image-to-video (see `seedance-prompt` for any selected exact model; execution follows the routing contract)
-- generate images or audio (use Seedream / Seed Audio skills)
+- generate standalone images or audio (use Seedream / Seed Audio skills).
+  Default-on character scene preparation is a dependent stage of an authorized
+  character swap, not standalone image production.
 
 
 ## Input and output contract
@@ -58,6 +60,9 @@ mentioned in prose are relative to this reference directory unless a link says o
 - [Delivery And Manifest](delivery-and-manifest.md) — Step 5 — Download and save the asset; Step 6 — Write the shot.md manifest; Step 7 — Verify the prepared standalone prompt file; Step 8 — Report results.
 - [Shot Chaining](shot-chaining.md) — Shot chaining workflow.
 - [Recast And Variants](recast-and-variants.md) — route selection (VFX edit, Object Swap, Motion Transfer, Restyle), source audio preservation, shared subject map, batch variant rows, parallel execution, cost preview, and recast QA. Read before prompt writing for any swap, recast, or multi-variant request.
+- [Character Scene Image](scene-image.md) - Default-on character-swap preparation,
+  full combination preflight, image operation, selection and video rebinding.
+  Explicit off and non-character modes follow the direct reference sequence.
 
 ## Orchestration boundary
 
@@ -84,7 +89,16 @@ technical success sets `review`, never approval.
 
 ```mermaid
 flowchart TD
-    IN[Inputs: source clip, change description, project context] --> PROMPT
+    IN["Authorized source transformation"] --> GATE
+    GATE{"Inputs and applicable stage combinations supported?"} -->|No| HOLD["Report unresolved; no dependent generation"]
+    GATE -->|Yes| SCENE
+    SCENE{"Character swap with scene image enabled?"} -->|No| PROMPT
+    SCENE -->|Yes| REUSE
+    REUSE{"Matching selected scene exists?"} -->|Yes| PROMPT
+    REUSE -->|No| IMAGE["Register Seedream 5.5 scene request; generate and save"]
+    IMAGE --> QA{"Actual still passes and is selected?"}
+    QA -->|No| HOLD
+    QA -->|Yes| PROMPT
     PROMPT[1. Compose prompt from selected internal mode] --> VALIDATE
     VALIDATE[2. Validate inputs and references] --> PREPARE
     PREPARE[Persist exact prompt and reviewed request] --> SUBMIT
@@ -100,7 +114,11 @@ flowchart TD
 
 Route selection precedes Step 1. A VFX edit takes its prompt from
 [VFX edit](vfx-edit.md) and an Object Swap from [Object swap](object-swap.md); both
-submit as an edit. A Motion Transfer recast takes its prompt from
+submit as an edit. Enabled character swaps first follow
+[scene-image preparation](scene-image.md), retaining the original clip and
+selecting the still before the video request is frozen and registered.
+Prompt-only returns both prompts and a pending scene slot without running
+that branch. A Motion Transfer recast takes its prompt from
 [Motion recast](motion-recast.md) and submits on the motion reference route
 or its full-frame edit fallback. A Restyle takes its prompt from
 [Restyle](restyle.md) and submits on its edit route (reference route as the alternative). Object Swap, Motion
@@ -206,8 +224,9 @@ Before submitting, verify:
    is reachable. If local, note the file size (large base64 uploads compete for
    bandwidth; the MCP server handles encoding).
 2. **Element references exist** — for each path in `element_refs`, confirm the
-   file exists under `projects/<project>/elements/`. Each reference should be
-   a character sheet, location sheet, or prop sheet image. Never bind a
+   selected file exists with current hashes and declared roles. Individual
+   character views, location/prop images and an enabled character scene still
+   retain their own source and selection lineage. Never bind a
    storyboard, board panel or sketch grid: its panel numbers and drawn look
    leak into the video and output-copyright rejections rise.
 3. **Source role** — use the selected clip in the supported video role.

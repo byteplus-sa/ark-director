@@ -22,8 +22,9 @@ whose feature is absent (no references → skip material mapping).
    present iff references are used: each `@Image N` mapped to one target, and
    the image's unowned content excluded ("Do not use its background/people").
    Exempt what the target class owns: a character reference owns its person, a
-   location reference owns its background. Single-person sheets directed to
-   use the close-up panel only.
+   location reference owns its background. An enabled character scene still
+   owns scene appearance only, not identity, motion or camera. Use selected
+   individual character views rather than conditioning on sheets or boards.
 4. `[Edit Scope]` states what changes and, for what must not change, a positive
    "exactly one <subject>, in open view at <position>" count.
 5. `[Content to Preserve]` lists identity/motion/timing/camera/lighting to keep.
@@ -79,12 +80,26 @@ sound requirements and verified capability; do not impose a silent/post route.
     duration, path and speed changes. Missing either is MAJOR.
 
 18. **Contact and preservation.** Each grip, mouth contact, occlusion and
-    set-down window is listed with its approximate time; hands, faces,
-    accessories and mouth movement stay under `[Content to Preserve]`. Swapping
+    set-down window is listed with its approximate time; unmodified hands,
+    faces, accessories and source mouth performance stay under preservation
+    locks. Character swaps replace identity/build/wardrobe, not the performance;
+    retain source clothes only when explicitly requested. Swapping
     several people or the whole cast belongs to the recast section below.
 
 19. **Video-to-video inputs.** Apply the shared items under
     [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
+
+20. **Character scene preparation.** Character-class swaps default on; explicit
+    off removes the stage without an invented dependency. Review the separate
+    image-stage bindings (Image1 character, Image2 actual source frame) and
+    video-stage bindings (Video1 original, Image1 identity, Image2 selected scene).
+    Count every image in the supported simultaneous video combination before
+    dependent generation. Missing support stays unresolved, not an implicit off.
+    Prompt-only work may retain pending lineage and scene slots without execution.
+    Actual scene selection checks target anatomy, clothing exceptions, scale,
+    contacts and occlusions. Source motion, camera and timing override the still;
+    identity overrides scene appearance. Changed inputs invalidate dependent
+    reviews and selections. No SAM, first-frame substitution or source mutation.
 
 ---
 

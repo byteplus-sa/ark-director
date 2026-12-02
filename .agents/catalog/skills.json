@@ -687,8 +687,8 @@
     },
     "seed-genjutsu": {
       "kind": "orchestrator",
-      "description": "Transform existing video with character or element swaps, motion recasts, restyles and VFX edits. Use for source analysis, prompt packages or authorized production, not new shots or image creation.",
-      "readme_summary": "Transform existing footage through one entry point for swaps, motion recasts, restyles, VFX edits, source analysis and authorized production.",
+      "description": "Transform existing video with character or element swaps, motion recasts, restyles and VFX edits. Character swaps default to Seedream 5.5 scene-image preparation. Use for analysis, prompt packages or authorized production, not standalone new-shot or image creation.",
+      "readme_summary": "Transform existing footage through one entry point; character swaps default to Seedream 5.5 scene-image preparation, with analysis, prompt-only and authorized production scopes.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

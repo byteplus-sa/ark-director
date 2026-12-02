@@ -194,9 +194,9 @@
     {
       "skill": "seed-genjutsu",
       "before_lines": 1282,
-      "after_lines": 136,
+      "after_lines": 146,
       "before_bytes": 72791,
-      "entry_bytes": 8565,
+      "entry_bytes": 9343,
       "references": [
         ".agents/skills/seed-genjutsu/references/audio-and-lipsync.md",
         ".agents/skills/seed-genjutsu/references/compact-legacy.md",
@@ -216,6 +216,7 @@
         ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
         ".agents/skills/seed-genjutsu/references/restyle-qa.md",
         ".agents/skills/seed-genjutsu/references/restyle.md",
+        ".agents/skills/seed-genjutsu/references/scene-image.md",
         ".agents/skills/seed-genjutsu/references/seedance-25-edit.md",
         ".agents/skills/seed-genjutsu/references/shot-chaining.md",
         ".agents/skills/seed-genjutsu/references/source-analysis.md",
@@ -236,7 +237,7 @@
           ".agents/skills/seed-genjutsu/references/restyle.md",
           ".agents/skills/seed-genjutsu/references/restyle-grammar.md"
         ],
-        "loaded_bytes": 30331,
+        "loaded_bytes": 31109,
         "measurement": "Exact bytes for the declared local loading path, not measured agent tokens or behavior."
       }
     }

@@ -55,6 +55,11 @@ by editing the input or switching providers. See [Template Factory Direct Upload
    roles, counts, and durations together, not isolated modality support. An unsupported combination leaves dependent generation pending. Do not silently drop a requested input or change models; do not
    switch modes to bypass a restriction. Ask which compatible route to use.
    For storyboard-only work, check board inputs instead of requiring video access.
+   A direct adaptation replacing only one character uses `seed-genjutsu` with
+   [default-on scene preparation](../seed-genjutsu/references/scene-image.md).
+   Explicit off wins; other changes and storyboard/inspiration paths stay
+   unchanged. Verify both the image stage and full original-video/all-images
+   combination before dependent generation; preserve explicit model pins.
 3. **Prepare the supporting references.** Reuse approved assets or acquire or
    create only those needed for the requested changes, within authorization.
    Follow [element identification](../../contracts/element-identification.md)
@@ -63,6 +68,11 @@ by editing the input or switching providers. See [Template Factory Direct Upload
    for sound ownership. Apply configured preflight, registration and generation
    approval before each submission. Select references under the approval mode;
    `ask_for_approval` leaves dependent work pending until the user selects.
+   For an enabled single-character swap, reuse a matching selected scene or
+   prepare, register, generate, save, inspect and select it within existing
+   authorized scope before rebinding the video. Announce necessary preparation;
+   respect explicit no-image limits without repeating settled approval.
+   Prompt-only returns two prompt blocks and a pending scene, not execution.
 4. **Prepare the selected mode.**
    - **Direct video reference.** Preserve the source master. Persist and select
      the original or approved derivative with its source span, source and
@@ -84,7 +94,8 @@ by editing the input or switching providers. See [Template Factory Direct Upload
      prompt text; source footage and the board remain planning/review material
      in this mode. Boards, panels, grids, crops, animatics and board-derived
      regenerations remain planning-only, never conditioning inputs.
-5. **Generate the authorized take.** Compose with `seedance-prompt`, describing
+5. **Generate the authorized take.** Compose with `seedance-prompt`, or
+   `seed-genjutsu` for the scoped character-swap branch above, describing
    the change, preserved decisions and what each ordered input controls.
    Preserve requested timing and explicitly requested coherent choreography.
    Camera simplicity is a planning heuristic, not a move cap; resolve conflicting

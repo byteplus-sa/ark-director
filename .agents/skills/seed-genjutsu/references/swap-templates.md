@@ -99,28 +99,42 @@ preserve list so they neither vanish nor migrate onto the new garment.
 
 ## Character swap
 
-`@Image 1` and `@Image 2` are selected views of the target.
+Default-on [scene-image preparation](scene-image.md) uses `@Image 1` for the
+approved individual target view and `@Image 2` for the selected scene still.
+Additional approved target views start at `@Image 3`. In prompt-only work,
+label `@Image 2` PENDING and return the still prompt separately; no scene asset
+is invented or submitted.
 
 ```text
 [Edit Goal]
 Edit @Video 1. Replace only <original person, position + clothing + action>
-with <target character> from @Image 1 and @Image 2.
+with <target character> from @Image 1, using @Image 2 for scene appearance.
 
 [Source Video Role]
 @Video 1 is the sole editing master. It defines the performance, body motion,
 gestures, gaze direction, mouth movement, timing, the scene, the other people,
-camera and cuts.
+camera, placement and cuts. It overrides any frozen pose or unrelated content
+drift in the scene still.
 
 [Target Reference Role]
-@Image 1 (close-up) defines <target character>'s face and hair. @Image 2 (full
-body) defines build, wardrobe and accessories. Do not use either image's
-background, pose or lighting.
+@Image 1 defines <target character>'s face, hair, body proportions, wardrobe
+layers and accessories. Ignore its background, pose and studio lighting.
+Use uniform overall scale at the source subject's camera distance. Retarget
+source movement onto that anatomy without stretching limbs or copying the
+source silhouette; keep physical contacts and occlusions coherent.
+
+[Scene Appearance Role]
+@Image 2 is the selected Seedream scene still, not a second identity view or
+first frame. It guides the replacement's integration into this scene only.
+@Image 1 wins conflicts over identity, body proportions and clothing;
+@Video 1 wins motion, camera, placement, timing and unrelated content.
 
 [Edit Scope]
 Modify only <original person>. The entire video contains exactly one
 <target character>. The original person is fully replaced in every frame;
 only <target character> appears in that role, wearing only the wardrobe and
-accessories shown in @Image 2. No <source accessories> appear. Keep every
+accessories shown in @Image 1, unless explicitly keeping named source clothing.
+No <unwanted source accessories> appear. Keep every
 other person exactly as in @Video 1.
 
 [Timeline Inheritance]
@@ -132,6 +146,14 @@ speed.
 Keep all other people, the scene, camera, cuts and lighting from @Video 1.
 Real human skin with pores and catchlights — never waxy, smoothed, or warped.
 ```
+
+**Explicit off:** omit scene preparation and the Scene Appearance Role block.
+Remove `using @Image 2 for scene appearance` from Edit Goal and the scene-still
+comparison from Source Video Role. Do not retain any scene dependency or slot.
+Use `@Image 1` as the target view; any additional selected target views take
+successive image labels without a reserved scene slot. Keep the source-authority,
+body-proportion, clothing exception and preservation clauses. No absent,
+unavailable or rejected scene stage becomes an implicit off.
 
 ## Prop or object swap
 

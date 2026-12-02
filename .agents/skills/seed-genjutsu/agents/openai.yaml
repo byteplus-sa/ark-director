@@ -1,4 +1,4 @@
 interface:
   display_name: "Seed Genjutsu"
   short_description: "Transform existing footage with scoped video edits"
-  default_prompt: "Use $seed-genjutsu to select the right transformation mode and prepare the requested analysis, prompt package or authorized production run."
+  default_prompt: "Use $seed-genjutsu to select the transformation mode and requested scope. Character swaps default to Seedream 5.5 scene preparation; writing-only returns two prompts with a pending scene, and execution requires authorization."
