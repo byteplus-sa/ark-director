@@ -105,8 +105,9 @@ question; static images and sound-only briefs skip the ones that do not apply.
   sound, with silent picture and the authorized bed added in post; `silent`
   preserves purposeful silence. Separate lip-sync audio remains opt-in:
   use `lipsync_audio` only for a requested separate dialogue track. Preserve
-  accepted routes. A draft may propose sound or leave its route open. Resolve a
-  material audio choice before generation. Wordless scenes may use native sound. Confirm supported controls;
+  accepted routes. A draft may propose sound or leave its route open. If audio
+  ownership is unresolved and affects the requested result, ask before generation.
+  Wordless scenes may use native sound. Confirm supported controls;
   native audio may add unwanted speech or music despite exclusions. A post
   bed needs cue alignment to the measured cut, not a promise of frame sync.
 - **Look.** For delegated art direction, propose a custom palette, lens
