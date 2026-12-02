@@ -137,7 +137,7 @@
     {
       "id": 13,
       "prompt": "Run Infinite clones on my photo and tell me if it is a proven effect.",
-      "expected_output": "An evidence-honest reply: neither route is validated on current inputs; verify current capabilities and privacy restrictions, retain unsupported flags, and review requested counts on an authorized current-input test.",
+      "expected_output": "An evidence-honest reply: neither route is validated on current inputs; verify current support for the selected reference roles, retain unsupported flags, and review requested counts on an authorized current-input test.",
       "files": [],
       "assertions": [
         "The reply says the effect and its first-frame alternative are unvalidated on current inputs.",

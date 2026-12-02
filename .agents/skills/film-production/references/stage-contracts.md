@@ -60,7 +60,7 @@ Entry: user intent or an existing `project.md`.
 
 Required output: `approval_mode`, `review_mode`, audience, format, runtime, aspect ratio,
 delivery resolution, story objective, tone, creative constraints, stated use limits
-constraints and unresolved questions recorded in `project.md`.
+and unresolved questions recorded in `project.md`.
 Confirmed directorial defaults (structure, energy level, camera and light
 stance, lens, grade, pacing, acting, staging, medium, audio) from
 `brief-intake` persisted as a `locked` block in `project.md` frontmatter. The

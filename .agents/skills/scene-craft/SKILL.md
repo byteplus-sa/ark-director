@@ -272,8 +272,8 @@ prose hints for the calling workflow, not steps this skill runs:
 - **Dialogue budget.** Derive timing from the actual words, speaker, pauses
   and delivery; verify with playback and listening. Keep room for the final
   word and intended tail rather than using a universal speech rate.
-- **Continuation capability.** The caller checks current model controls and
-  authorized likeness routes before editing or extending footage. This craft
+- **Continuation capability.** The caller checks whether the selected operation
+  supports editing or extending the supplied clip. This craft
   skill does not establish a provider restriction. When a new generation is
   required, carry the prior end state as text geometry through `blocking-map`
   and approved elements, placing cuts according to approved coverage.

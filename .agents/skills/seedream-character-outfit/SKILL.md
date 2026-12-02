@@ -30,7 +30,7 @@ Out of scope:
 - exact garment lettering or logos: see Garment text and logos
 
 Composition hints: `seedream-character-sheet` made the parent sheet,
-`seedream-character-sheet-cleanup` fixes extra readable faces afterwards,
+`seedream-character-sheet-cleanup` is available for a requested single-face layout,
 `seedream-edit` owns point and box edits, `prompt-review` checks the prompt.
 
 ## Inputs and output

@@ -323,8 +323,9 @@ Negative: no extra panels, no 3/4 view, no profile view, no props, no missing li
 Recommended sequence:
 1. Use this skill to write the character-sheet prompt.
 2. Generate the sheet with Seedream.
-3. Inspect the body panels for extra readable faces.
-4. If needed, optionally compose with `seedream-character-sheet-cleanup`.
+3. Compare the panels with the requested views of the character.
+4. When a single visible face was requested, `seedream-character-sheet-cleanup`
+   can repair an extra face in a body panel.
    For a new outfit on an approved sheet, compose with
    `seedream-character-outfit` instead of regenerating the identity.
 For new Studio characters the selection manifest is `element.md`. Retain legacy creative sidecars in place.

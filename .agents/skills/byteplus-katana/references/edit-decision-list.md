@@ -68,6 +68,8 @@ Correct model boundaries to the measured cuts and record every correction.
 }
 ```
 
+- Record any stated limits on footage, music or speech in the reference record.
+  Keep each limit with the affected material.
 - `motion` is the segment's **motion inventory**: each animated layer with
   property, values, timing and easing, estimated from a frame strip at 24–30 fps
   (step through the segment, not just keyframes). It is what a layered rebuild

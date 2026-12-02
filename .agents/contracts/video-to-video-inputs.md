@@ -5,9 +5,7 @@ for Seedance video-to-video work: Motion Transfer
 (`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
 (`seedance-restyle`) and the shot runner (`seedance-vfx-pipeline`).
 
-Users can generate with real people through BytePlus Advanced Creation Rights or [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) where enabled for the account.
-
-Use direct image and video references in the input form supported by the selected operation. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
+Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 
 ## Template Factory Direct Uploads
 
@@ -101,8 +99,6 @@ ffmpeg -i <generated>.mp4 -i <audio>.m4a -map 0:v:0 -map 1:a:0 \
 
 ## Provider rejections
 
-A `PrivacyInformation` or other sensitive-content rejection is evidence to
-diagnose. Report the request ID and the flagged input, and follow the
-moderation rule in the [production policy](production-policy.md).
+Report the provider’s error, affected input and request ID when available. Stop the rejected submission and preserve the input. Do not alter media or switch providers to bypass the decision.
 
-Stop the affected request. Do not alter inputs, change accounts or switch routes to bypass a rejection. Report the provider's stated reason and request ID.
+Only when the provider reports that the account lacks access to real-person inputs, ask the user to enable BytePlus Advanced Creation Rights (ACR) on ModelArk, or complete [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) if they used Lumina CLI. For other errors, address the reported cause.

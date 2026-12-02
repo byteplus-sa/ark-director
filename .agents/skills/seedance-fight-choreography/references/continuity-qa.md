@@ -62,7 +62,7 @@ Return only the checks that matter for this scene, tied to actor/prop/beat IDs:
 - Listen to actual dialogue and requested audio for wording, speaker, delivery,
   synchronization and unintended additions. With no audio evidence, say so.
 - Mark unseen or unprovided evidence unresolved. Do not invent playback,
-  inspection, reference approval, likeness authorization or an approved take.
+  inspection, reference approval or an approved take.
 
 The caller performs generation-bound prompt review and draft/media approval
 under the project's existing rules. A coherent ledger, a successful provider

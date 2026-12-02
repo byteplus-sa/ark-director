@@ -86,13 +86,10 @@ repair rather than relying on "no aura" constraints. Do not alter a locked input
 - **Resolve conflicting visible details.** A bound photo can overpower contrary
   text. If landing gear is down but must be raised, propose aligning or replacing
   the reference with authorization, not stronger adjectives.
-- **People in inputs.** Preserve independent face, likeness and voice rights.
-  The caller verifies exact-model privacy rules and applicable `Active`
-  authorized assets; creative approval alone is not provider authorization.
-  Never disguise an input or substitute a raw recording to pass a check.
-- **Face/body crops and frame roles** require current input eligibility.
-  Rejection is not permission to switch to a first-frame route. Keep unknown
-  combinations unresolved and propose only unselected alternatives.
+- **Portrait and footage references.** Bind a selected photo or video directly
+  in its supported role. Use a voice reference only for a requested voice.
+  Verify the media type, role and combination for the selected operation.
+  If the provider rejects an input, report the error and keep that route stopped.
 - **Storyboards and boards are never inputs under workspace policy**, not
   because of a provider incapability claim; see
   [Keyframes Storyboards Blockouts](keyframes-storyboards-blockouts.md#storyboards-are-never-bound).

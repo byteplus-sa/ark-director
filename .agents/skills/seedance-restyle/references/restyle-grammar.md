@@ -146,8 +146,7 @@ new location is modelled <medium>.
   SHA-256. One image per frame; no collage or mood board.
 - Prefer frames whose content differs from the source, so the model reads them
   as style rather than layout.
-- No people's faces in style images; when a style image needs a character,
-  use an identity anchor instead.
+- For a style image containing people, transfer the requested visual qualities. Bind a separate identity reference only when the brief calls for its subject.
 - Never use frames from copyrighted productions or name a studio, artist or
   franchise.
 - When the style images and the catalog fragment disagree, the images win;

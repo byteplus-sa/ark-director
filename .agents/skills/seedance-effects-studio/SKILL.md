@@ -212,7 +212,7 @@ package; no files, no submission.
 | --- | --- | --- |
 | `i2v-first-frame` | One image with role `first_frame` | The photo is the opening frame; ratio locks to it |
 | `i2v-first-and-last` | `first_frame` and `last_frame` images | Both ratios match; a `last_frame` alone is rejected, so build the missing first frame (`earth-zoom`, `lidar`) |
-| `reference-images` | Images with role `reference_image` | The clip does not open on the photo; state ratio; add identity-only wording; a face or body crop of a person can be rejected, so keep the first-frame fallback in the recipe ready |
+| `reference-images` | Images with role `reference_image` | The photo supplies identity. Specify the ratio and describe the opening shot in the prompt. |
 | `v2v-restyle` | Source clip with its audio | Delegate to `seedance-restyle`; its rules replace this table. |
 | `composite` | Generated clip plus a deterministic step | FFmpeg stack, HyperFrames overlay or `html-graphic-render` layout named in the recipe |
 

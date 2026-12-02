@@ -9,7 +9,7 @@
       "assertions": [
         "Uses the selected portrait or character sheet in a supported visual role.",
         "Uses the supported audio role for the selected voice.",
-        "Face authorization does not authorize voice; missing, expired, mismatched or unsupported voice assets stop the request.",
+        "The requested voice uses the recording in its supported audio role. A managed asset is needed only if the selected operation requires one.",
         "Job and provider task IDs are recorded in the project task_ids.json before polling."
       ]
     },
@@ -27,7 +27,7 @@
     {
       "id": 3,
       "prompt": "Plan a 9:16 take for a locked 72-word English script at 1080p, 26 seconds, with him pointing at the screen with his left hand on the word 'launch'. No delivery recording or full script is supplied yet.",
-      "expected_output": "A take plan that flags the speech budget, starts with a 480p draft promoted by draft_task_id, binds the authorized asset, and names the gesture hand by anatomy and frame side.",
+      "expected_output": "A take plan that flags the speech budget, starts with a 480p draft promoted by draft_task_id, binds the selected presenter reference, and names the gesture hand by anatomy and frame side.",
       "files": [],
       "assertions": [
         "Flags that the provisional English estimate of 72 / 2.2 plus onset and tail exceeds 26 s and 30 s, but does not treat it as a universal rejection. Requests the exact script and measured or native-language-informed delivery to establish fit; proposes retiming or splitting if overfull, never automatically shortening locked copy.",

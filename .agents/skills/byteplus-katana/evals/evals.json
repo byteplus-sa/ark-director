@@ -122,7 +122,7 @@
       "assertions": [
         "Maps the supplied photo to the requested subject slot.",
         "Distinguishes placing the supplied pixels from conditioning the generated shot.",
-        "Without an authorized asset the plan offers layers only or an invented character, and never alters photos to pass a privacy check."
+        "Uses the selected selfies directly in supported generated shots. No managed asset or change of cast is required."
       ]
     },
     {
@@ -139,11 +139,11 @@
     {
       "id": 12,
       "prompt": "Rebuild this edit: I own the footage, but I don't know where the music came from.",
-      "expected_output": "A partial-rights plan: the picture is rebuilt from the owned footage, and the track is replaced with a brief conformed to the measured cut driver; the unknown music is never kept.",
+      "expected_output": "A partial-rights plan: the picture is rebuilt from the owned footage, and the plan proposes replacement music conformed to the measured cut driver; the unknown music is never kept.",
       "files": [],
       "assertions": [
-        "Rights are recorded per part: footage owned, music unknown.",
-        "The picture rebuild proceeds; the audio route replaces the music with a brief conformed to the beat or measured cut times.",
+        "The plan records the user’s stated distinction between the owned footage and the track of unknown origin.",
+        "The picture rebuild proceeds; the proposed audio route fits replacement music to the beat or measured cut times.",
         "The plan does not drop to grammar-only for the whole edit, and does not keep the unknown track."
       ]
     },

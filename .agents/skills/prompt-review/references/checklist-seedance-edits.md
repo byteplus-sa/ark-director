@@ -215,8 +215,8 @@ unresolved and blocks execution; prompt-only text can still be reviewed.
    is MAJOR. Studio, artist or franchise names, or frames from copyrighted
    productions, are CRITICAL.
 
-4. **Identity anchors.** Anchors, when used, are Virtual Portraits designed in
-   the target medium and mapped to a source subject by observable descriptor.
+4. **Identity anchors.** Use a selected reference in a supported role, match its look to the target
+   medium, and map it to the source subject by observable descriptor.
    A photoreal anchor under a drawn or crafted style is MAJOR.
 
 5. **Cadence and text.** Stepped styles state that beat poses still land.

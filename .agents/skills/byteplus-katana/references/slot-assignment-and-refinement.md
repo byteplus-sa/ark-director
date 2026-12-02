@@ -88,6 +88,5 @@ estimates once the provider reports them.
 
 ## Moderation and rejections
 
-A declined generation is evidence to diagnose, for example a real-person
-likeness or protected content in the reference. Revise within the user's
-authorization; do not disguise the input or route around the rejection.
+Report the declined request and the provider’s stated reason. Preserve the
+input, stop that submission and use the provider’s stated remedy when available.

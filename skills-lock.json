@@ -19,7 +19,7 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-fight-choreography/SKILL.md",
       "sourceNotes": "Adopted from byteplus-sa/seed-cinema-studio PR #7, merged e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e). Independently authored prompt-only screen direction informed by higgsfield-fight-scene.skill v2.4; no external archive hash or license grant asserted. Source libraries and real-world combat instruction excluded; see references/source-notes.md.",
-      "computedHash": "cabc3e46a4ab2f3d1b57aec298bad55953df0065f87d1c347c6e039b31379327"
+      "computedHash": "5307d2406ac94f11ac5d71139152c6325d214033f1cd8e1bff949360c4983cac"
     },
     "audio-dubbing": {
       "source": "./local",
@@ -170,7 +170,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-acting-console/SKILL.md",
-      "computedHash": "380812dd9c806b21f7ec7f25eb683771960dc32afbeefc4df5c56fb078200e4e"
+      "computedHash": "404bcd56a59633a95a746f273fc77fcc66f462721d1b0f12b4c7bd9ef4a3e846"
     },
     "seedance-animation-styles": {
       "source": "./local",
@@ -224,7 +224,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-music-video/SKILL.md",
-      "computedHash": "6ce44a1fae797949b776909808fd6fc37449789b21ee5afb15509a4f72443928"
+      "computedHash": "d24a1768fb1569ec416f66f9bdaeeec0ba0b716e0bfa4a7e10b23f98318dafc6"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -260,13 +260,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet/SKILL.md",
-      "computedHash": "95d3e122c4879adf96954d0cdb778a548f5531c78a1e6c1acb5a28b63fcbd234"
+      "computedHash": "0de5bcc2a545f335946d12826188c1ccbdbcb343d8df9173586a4e6260be09aa"
     },
     "seedream-character-sheet-cleanup": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet-cleanup/SKILL.md",
-      "computedHash": "f0e6933cda6805b8322fd1da59cae04bc3356ccebdb1dfd661554f5a90e758c4"
+      "computedHash": "d13778f16c388562d6e2a8403ca786a5cbafecb3065eead97dc2ead518ea77ff"
     },
     "seedream-handcrafted-3d": {
       "source": "./local",
@@ -332,7 +332,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/scene-craft/SKILL.md",
-      "computedHash": "0cf9976e3dbf8737fb5110c26b05f8b932ccec8966fe46098f04b85db9fdc89c"
+      "computedHash": "7302d380e0eb00c8e5b35da39a9a996ffad78d812f79109f1946a5f1a1b0219a"
     },
     "ugc-ad-modes": {
       "source": "./local",
@@ -422,7 +422,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/source-subject-map/SKILL.md",
-      "computedHash": "7c9ba7474f0207fe5f99b3ca00946e764c82ce2463b96f83976ffa7e8d64b22e"
+      "computedHash": "39ac2d14723a2a9dc1d6374819beea06b367acde9b66dcad30990685dc9afdd3"
     },
     "seedance-motion-recast": {
       "source": "./local",
@@ -452,19 +452,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/filipino-micro-drama/SKILL.md",
-      "computedHash": "994390a89a96f533910cd625862f26770a6c10710e6412984cc139dc02b20668"
+      "computedHash": "9d73c8a9e26aa2194b5afe4065acedbe4f1294c758b136677562db010b55d1d0"
     },
     "seedance-effects-studio": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-effects-studio/SKILL.md",
-      "computedHash": "148a45f19b750735ba49dfa68cc46c9a81d397eda90b6d11fd6dd116fa0979c6"
+      "computedHash": "5f02a53e0b43864530c1c8300d12fa924f6d7522a00277dd69eb461dfe8de9d7"
     },
     "seedream-character-outfit": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-outfit/SKILL.md",
-      "computedHash": "3603b99139465908ca9293d2aed5c9bd900fb9b105f55fffb3ac4df4d4bdf485"
+      "computedHash": "f965963e214150c43ab213759da2c272f3929aef1ce2bab8ca16c95fa2dc991c"
     },
     "seedance-virtual-portrait": {
       "source": "./local",
@@ -494,7 +494,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/byteplus-katana/SKILL.md",
-      "computedHash": "a56f8607b222b8eb2fecbf7b786226ab54d7361e937b81b73d7000fd45036a32"
+      "computedHash": "f39221767bb248bf7be3aa00ab3a605f888d4203fd855b0f24f05516f9fb30e1"
     }
   }
 }

@@ -97,7 +97,8 @@ A **Rebuild Plan** returned to the caller:
 
 ## Workflow
 
-1. **Intake.** Record the selected source, assets and people. Obtain a usable copy before measuring the edit.
+1. **Intake.** Record the selected media and any use limits the brief gives for
+   the footage, music or speech. Obtain a usable copy before measuring the edit.
 2. **Measure before describing.** Build the EDL from measured cuts (ffmpeg
    scene detection), picture duration and a frame strip, then add model
    analysis per segment. Measured times win over described times.
@@ -110,7 +111,7 @@ A **Rebuild Plan** returned to the caller:
    edits often switch drivers.
 4. **Slot assignment.** Map reference subjects to assets. Every visible
    subject gets a disposition. Prepare each asset as a layer (cutout with
-   alpha, crop, safe margins) and resolve each person's identity route (rule 6).
+   alpha, crop, safe margins) and assign the selected references to their subject slots.
    When a person or wardrobe asset cannot fill a layer as it is (a flat-lay
    where the reference shows the outfit worn), plan a `derived_still` for that
    slot. A product shot from the wrong angle is never redrawn: ask for or
@@ -132,7 +133,10 @@ A **Rebuild Plan** returned to the caller:
    EDL times; its take duration is the longest continuous use plus handles,
    never below the live minimum and split or chained above the live maximum.
    The EDL stays the cut authority.
-7. **Audio decision.** Keep or replace each source audio layer according to the brief.
+7. **Audio decision.** Follow the brief for each source audio layer. If the user
+   identifies a track they cannot clear or whose origin is unknown, leave that
+   track out of the rebuild and propose replacement music against the measured cuts.
+   Continue with the selected picture. A change to the soundtrack needs user scope.
    Native generated sound is sufficient unchanged when supported. Use
    `generate_audio: false` only for explicit silence, an exact supplied master
    or explicitly selected post sound. Speech-led segments with new lines use

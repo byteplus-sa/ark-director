@@ -379,7 +379,7 @@ On success save each modality locally: Elements under elements/, shot outputs be
 
 Reference cache identity includes content SHA-256 and storage namespace/account scope. Re-presign expired URLs, reauthenticate unavailable credentials, and re-upload only when content changed or the recorded remote object is missing. Never store secrets or signed URLs as durable identity.
 
-Provider moderation errors remain moderation_rejected with original error evidence. Do not label them false positives solely from the error. Legitimate creative revisions or provider escalation stay within authorization and record the exact delta. Cancel/delete/cleanup of provider tasks requires explicit scope; completion alone does not authorize deletion.
+For reference-input errors, follow the [provider error guidance](video-to-video-inputs.md#provider-rejections). Provider moderation errors remain moderation_rejected with original error evidence. Do not label them false positives solely from the error. Legitimate creative revisions or provider escalation stay within authorization and record the exact delta. Cancel/delete/cleanup of provider tasks requires explicit scope; completion alone does not authorize deletion.
 
 ## Generation and review defaults
 

@@ -41,8 +41,8 @@ Do not invoke this skill when:
 
 ## Core Rule
 
-For Seedance-facing character sheets, keep exactly one readable face on the
-sheet: the close-up panel.
+When the selected layout calls for one readable face, keep it in the close-up
+panel.
 
 The front full-body panel should preserve:
 - pose
@@ -210,8 +210,8 @@ panel explicitly: list the panels left to right, state "headless" or "face
 present" for each, and name by position which panel (if any) still has a face.
 ```
 
-Re-run this verification after every re-edit so a second-face sheet never
-reaches Seedance.
+After each requested cleanup, verify that the edited sheet matches the
+selected layout.
 
 ## Workflow Pairing
 
