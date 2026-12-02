@@ -16,6 +16,66 @@ EXPECTED_FILES = {
 
 
 class SeedAudio15PromptTests(unittest.TestCase):
+    def pronunciation_guidance(self):
+        guide = (BUNDLE / "references/sound-writing-guide.md").read_text()
+        heading = "### Targeted pronunciation"
+        self.assertIn(heading, guide)
+        section = guide.split(heading, 1)[1].split("\n## ", 1)[0]
+        return " ".join(section.split())
+
+    def test_mispronunciation_route_requires_a_text_prompt_operation(self):
+        text = (BUNDLE / "SKILL.md").read_text()
+        self.assertIn("For a reported mispronunciation", text)
+        self.assertIn(
+            "references/sound-writing-guide.md#targeted-pronunciation", text
+        )
+        self.assertIn("when the selected operation accepts a text prompt", text)
+        self.pronunciation_guidance()
+
+    def test_pronunciation_cues_preserve_words_speakers_and_regional_variety(self):
+        guidance = self.pronunciation_guidance()
+        for requirement in (
+            "Keep the speaker, exact spoken line",
+            "requested language or regional variety",
+            "affected word",
+            "supplied pronunciation or an approved reference identified for that word",
+            "outside the spoken quote, including any phonetic spelling",
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, guidance)
+
+    def test_unclear_pronunciation_needs_confirmation_and_listening_evidence(self):
+        guidance = self.pronunciation_guidance()
+        for requirement in (
+            "When the intended pronunciation is unclear, keep the line intact",
+            "flag the word for confirmation",
+            "any supplied timestamp",
+            "reviewer fluent in the intended variety",
+            "An automated transcript can flag wording differences",
+            "Confirm the sound or stress by listening",
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, guidance)
+
+    def test_brand_review_does_not_require_phonetic_rewriting_of_dialogue(self):
+        references = ROOT / ".agents/skills/prompt-review/references"
+        checklist = references / "checklist-audio-dialogue.md"
+        if not checklist.exists():
+            checklist = references / "review-checklists.md"
+        section = checklist.read_text().split("### Brand-name pronunciation", 1)[1]
+        section = " ".join(section.split("\n---", 1)[0].split())
+        for requirement in (
+            "exact spoken line",
+            "Seed Audio 1.5 text-prompt operations",
+            "outside the spoken quote",
+            "Do not require respelling inside dialogue",
+            "Changing spoken spelling requires explicit authorization",
+            "not by transcript alone",
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, section)
+        self.assertNotIn("has its phonetic respelling written *inside*", section)
+
     def test_complete_prompt_only_bundle_is_installed(self):
         actual = {
             str(path.relative_to(BUNDLE))
