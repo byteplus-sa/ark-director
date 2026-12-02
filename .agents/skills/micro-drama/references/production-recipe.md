@@ -5,7 +5,7 @@ delivery. These are working practices, not provider guarantees.
 
 Default review mode uses minimal inline preflight and short actual output
 sanity records, without full checklist reports. Strict review uses the detailed
-gates below. Identity, locked dialogue, rights, generation consent, honest listening and
+gates below. Identity, locked dialogue, generation scope, honest listening and
 hash-bound selections remain required in either mode.
 
 ## Canon

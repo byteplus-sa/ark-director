@@ -178,7 +178,7 @@ protection, no-warp, camera-motion lock.
 ```text
 Quality and constraints:
 Quality: photoreal, 4K, cinematic texture, natural colors, soft lighting.
-Constraints: NON-IP — no recognizable real persons, no copyrighted characters,
+Constraints: NON-IP — no copyrighted characters,
 no brand logos. Face protection — Man@Video 1's face must remain real human skin
 with visible pores, stubble texture, and natural catchlights in the eyes. Never
 waxy, smoothed, blurred, or warped. The jaw and lip sync must match the source

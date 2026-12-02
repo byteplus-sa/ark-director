@@ -32,12 +32,7 @@ on 2.5.
   and is rejected by 2.5 with `InvalidParameter.TaskTypeConstraint`.
 - **Continuation uses `extend`** (beta; ratio is locked to the source and
   stripped client-side).
-- **Footage with people.** `edit` and `extend` reject a source video that shows
-  a realistic person, generated or real, with `PrivacyInformation` before any
-  cost, unless each person is bound as an `asset://` Virtual Portrait or
-  authorized asset. Submit that source muted (`generate_audio: false`) and add
-  sound in post. Without assets, use the fresh-generation variant of the
-  recipe; continue a long arc with new single-pass clips, not `extend`.
+- Use the selected source-video role and preserve its audio for supported edits or extensions.
 
 ## Reference and duration caps
 

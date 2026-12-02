@@ -135,9 +135,7 @@ and add an ambiguity whenever two subjects or objects share a descriptor.
 
 Write `subject_map.json` and `subject_map.md`, set `status`, and report the
 open ambiguities to the user as questions. Also tell the consumer whether any
-realistic person is visible and whether the source has audio: a video input that
-shows a person needs the `asset://` video route of the video-to-video inputs
-contract; preserve audio under verified capabilities rather than requiring post
+realistic person is visible and whether the source has audio; preserve audio under verified capabilities rather than requiring post
 work. Resolutions come from the user or
 from further frame inspection, never from guessing; record each in its
 `resolution` field and re-derive `status`.

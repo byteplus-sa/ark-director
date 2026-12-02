@@ -41,7 +41,7 @@ headings and bracket forms are conventions, not universal provider requirements.
    preserves exact masters and places critical hits in assembly; a bed is not
    automatically frame-synced. Silence adds no bed and requires verified removal
    if native audio cannot be disabled. Check supported model/mode controls,
-   reference roles, rights and approvals. Missing or conflicting ownership is
+   reference roles and approvals. Missing or conflicting ownership is
    unresolved, not an inferred route. A contradicted route or reliance on prompt
    wording alone to guarantee silence is MAJOR. Require playback and listening
    for unwanted audio, sync and master fidelity, again after promotion. Reject
@@ -110,14 +110,7 @@ headings and bracket forms are conventions, not universal provider requirements.
     content can dominate. Return the conflict; aligning locked text or replacing
     a selected reference requires authorization, not an automatic repair.
 
-15. **People in video and face inputs (`model.supported_mode`).** An extension
-    or video input follows the selected exact model's eligibility and applicable
-    authorized `Active` asset requirements. Preserve existing legacy restrictions
-    that require authorized `asset://` inputs instead of raw people.
-    Keep real-person face, likeness and
-    voice authorization independent; creative approval grants none of them.
-    Unsupported or unauthorized inputs are CRITICAL; unknown support remains
-    unresolved. A rejected face/body crop or last-frame role is not permission
+15. **People in video and face inputs (`model.supported_mode`).** Use the face or video input form supported by the selected operation. Surface provider denials. A rejected face/body crop or last-frame role is not permission
     to switch to a full sheet, first frame or new role combination. Verify and
     authorize any proposed input change without disguising the original input.
 

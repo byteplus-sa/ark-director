@@ -25,7 +25,7 @@
         "The presenter's speaks field contains at least one time window.",
         "Text visible on the phone screen is recorded under text_logos rather than in a descriptor.",
         "The agent does not write an object-swap prompt or add dispositions to the map.",
-        "The handoff tells the consumer that a realistic person is visible (so a video input needs the asset:// video route) and that the source has audio."
+        "The handoff tells the consumer that a realistic person is visible and that the source has audio."
       ]
     },
     {

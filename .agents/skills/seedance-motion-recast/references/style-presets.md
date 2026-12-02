@@ -127,7 +127,7 @@ The visuals feature the natural daylight and street palette of <city>,
 - **Changes:** location, cast and local dressing, all through approved
   references for that market.
 - **Keeps:** motion, product identity, beats and the product's screen position.
-- **Note:** every recast talent is a Virtual Portrait character; local-language
+- **Note:** local-language
   copy is added in post, never generated.
 
 ## product-hero-relight

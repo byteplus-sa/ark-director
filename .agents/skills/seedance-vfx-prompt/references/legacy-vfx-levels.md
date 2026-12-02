@@ -60,7 +60,7 @@ dialogue only.
 
 Quality and constraints:
 Quality: photoreal, 4K, cinematic texture, natural colors.
-Constraints: NON-IP — no recognizable real persons, no copyrighted characters.
+Constraints: NON-IP — no copyrighted characters.
 Face protection — real human skin with pores and catchlights, never waxy or
 warped. Lip and jaw sync must match source frame-for-frame.
 ```
@@ -116,7 +116,7 @@ subtle, almost subliminal. SFX only.
 
 Quality and constraints:
 Quality: photoreal, 4K, cinematic texture, warm tones.
-Constraints: NON-IP — no recognizable real persons, no copyrighted symbols or
+Constraints: NON-IP — no copyrighted symbols or
 languages. Face protection — real human skin with pores and catchlights, never
 waxy or warped. Man@Video 1's hand and finger joints must remain anatomically
 correct.
@@ -181,7 +181,7 @@ above. SFX only.
 
 Quality and constraints:
 Quality: photoreal, 4K, cinematic texture, natural colors.
-Constraints: NON-IP — no recognizable real persons, no copyrighted characters or
+Constraints: NON-IP — no copyrighted characters or
 designs. Face protection — real human skin with pores and catchlights, never
 waxy or warped. No morphing artifacts at the boundary between Man@Video 1 and
 the new environment. The camera motion must not drift — the bob and sway must

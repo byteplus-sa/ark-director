@@ -31,7 +31,7 @@ Unknown support blocks execution, not prompt-only writing.
 | Interactive editing, assembly and final render of a production | HyperFrames Studio; `studio_project.py render` is the only authority for final files and writes the hash-bound render record; post work made elsewhere is placed in Studio and rendered. Skills stay local; no `hyperframes skills` installs; `publish`, `cloud`, `lambda`, `cloudrun` and other account commands only on explicit request |
 | Ad-hoc media comparison, also an optional look at a Studio project's elements, audio or candidate takes (never a gate) | `showcase-html --quick`; `media-review` only for an explicitly requested OS player or unavailable browser |
 | Mermaid system/process diagram | `design-doc-mermaid` when available; cinematic blocking requests use `blocking-map` |
-| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify rights and the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
+| Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Reference soundtrack analysis | Native audio input or capable local audio model first; available audio-understanding tools such as `ark-mcp` `seed_audio_understand`, or documented human listening, when needed. MCP or local ASR/separation may assist; neither is mandatory or a substitute for soundscape perception. Honor explicit offline constraints; record tool provenance and leave only unsupported claims unresolved |
 
 Deterministic HTML/CSS/SVG is a production route, not a provider fallback. In
@@ -78,5 +78,4 @@ One or two camera moves is a simplicity heuristic, not a cap on requested or
 delegated choreography; a held camera remains valid. Clarify genuine
 simultaneous contradictions, not mere differences between scoped treatments.
 Source-preserving edits and conform change only authorized `may_change` axes,
-including any palette changes. Delegation supplies no rights, consent,
-generation approval or verified capabilities.
+including any palette changes. Delegation supplies no generation approval or verified capabilities.

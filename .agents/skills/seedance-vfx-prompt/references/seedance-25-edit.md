@@ -17,7 +17,7 @@ video-to-video editing, combine this skill's VFX discipline with the
 |---|---|---|---|
 | Full-duration edit (match source length) | Seedance 2.5 (`dreamina-seedance-2-5-260628`) | `edit` | Preferred. Duration auto-locks to ~source length (up to 30s). |
 | Requested 4K delivery | Preserve the selected exact model | Resolve the requested operation | Verify ordinary output, Draft and promotion separately under the [routing contract](../../../contracts/routing.md). |
-| Video extension | 2.5 | `extend` | Native forward/backward extension. Rejected for clips showing realistic people unless they are `asset://` assets; otherwise continue with a new generation from element references and text staging. |
+| Video extension | 2.5 | `extend` | Native forward/backward extension. Bind the selected clip using a supported video role. |
 
 > 2.5 accepts `auto | reference | edit | extend`. It **rejects `edit_video`**
 > (that value is 2.0-only) with `InvalidParameter`. 2.0 uses `edit_video`.
@@ -80,10 +80,7 @@ visible state change is the acceptance test for the edit.
 ### Language swap / audio edit (re-lip-sync)
 
 Change only the spoken language and the lip movement, keeping the character,
-environment, framing, lighting, and timing identical. The presenter in the
-source must be bound as an `asset://` Virtual Portrait or authorized asset, or
-the edit is rejected as a privacy input; this is the one edit that keeps native
-audio on, because the new speech is the change. Template:
+environment, framing, lighting, and timing identical. Keep the selected presenter and reference order. Use supported native audio for the requested new dialogue.
 
 ```text
 [Edit Goal]

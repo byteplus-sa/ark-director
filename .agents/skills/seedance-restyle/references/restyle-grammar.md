@@ -159,8 +159,7 @@ Restyle keeps identity as shapes and colours. For a recurring character that
 must look the same across takes:
 
 1. Design the character in the target medium with Seedream and approve it.
-2. Register the approved views as a Virtual Portrait subject named for the
-   medium (`"Mara (claymation)"`), per the
+2. Select the approved views for the reference roles accepted by the chosen route, per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 3. Bind it after the style images and map it to the source subject by
    observable descriptor.

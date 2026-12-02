@@ -55,7 +55,7 @@ class CompilerCreativeFreedomTests(unittest.TestCase):
         for path in [COMPILER / "references/audio-performance-camera.md", self.review()]:
             with self.subTest(path=path):
                 text = self.text(path)
-                for concept in ["supported", "rights", "listening", "promot", "unresolved"]:
+                for concept in ["supported", "listening", "promot", "unresolved"]:
                     self.assertIn(concept, text)
 
     def test_registry_summaries_preserve_audio_ownership_and_hidden_counts(self):
@@ -65,7 +65,7 @@ class CompilerCreativeFreedomTests(unittest.TestCase):
             "audio.native_route": (
                 ["preflight", "narrative_video"],
                 ["ownership", "wordless", "silence", "master", "supported",
-                 "rights", "listening", "unwanted", "unresolved"],
+                 "listening", "unwanted", "unresolved"],
             ),
             "prompt.exact_counts": (
                 ["narrative_video", "editing"],

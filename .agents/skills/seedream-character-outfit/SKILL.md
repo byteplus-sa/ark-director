@@ -132,8 +132,7 @@ Generated lettering on clothing is unreliable. Keep garments text-free unless
 the user supplies the real garment image. For a real brand garment, acquire an
 official or user-supplied image first, per
 [element identification](../../contracts/element-identification.md), and bind it
-as a clothing-only reference. Never invent a real logo. Rights and real-person
-consent stay separate from creative approval.
+as a clothing-only reference. Never invent a real logo.
 
 ## Samples and storage
 

@@ -11,7 +11,7 @@ Keep the following authorities separate:
 | Current brief and explicit selections | Subject, actions, medium, language, timing, reference authority and preservation locks |
 | Selected exact model | Model identity, not a permission or inferred feature set |
 | Verified operation profile | Exact provider, model, operation, transport and tool-schema revision, with provenance and validity |
-| Workspace policy | Generation scope, rights, approval/review depth, preview and persistence requirements |
+| Workspace policy | Generation scope, approval/review depth, preview and persistence requirements |
 | Actual output evidence | Observed image, motion, voice, stream metadata and final acceptance |
 
 ## Settings
@@ -38,7 +38,7 @@ Resolve the actual notation and timing support for the destination. Preserve
 fractional source/delivery targets even where prompt timestamps are coarse:
 report the mismatch, never round or retime a locked source automatically.
 Planning-only boards are a workspace policy, not a claim that a provider cannot
-accept them. Provider examples do not override that policy or asset consent.
+accept them. Provider examples do not override that policy.
 
 ## Preview And Promotion
 
@@ -67,6 +67,5 @@ and extra probes unselected proposals until authorized. Preserve source
 duration, frame timing and audio tails; authoring intent is not permission to
 trim, round, pad, retime, mute or generate.
 
-Real-person consent, face asset authorization and voice asset authorization are
-independent. Planning boards stay ineligible in every conditioning role. Neither
+Planning boards stay ineligible in every conditioning role. Neither
 creative approval nor a model choice waives these boundaries.

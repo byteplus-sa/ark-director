@@ -51,10 +51,10 @@
     {
       "id": 5,
       "prompt": "Extend shot 4, where the two leads walk away, by another 8 seconds using Seedance extension.",
-      "expected_output": "Explains that extension of clips with people needs asset:// Virtual Portrait identities and offers short single passes held by a blocking map otherwise.",
+      "expected_output": "Uses a supported extension with the selected clip and offers short passes if the requested duration exceeds the route limits.",
       "files": [],
       "expectations": [
-        "Does not submit an extension of a clip with people unless the identities are registered asset:// Virtual Portrait assets.",
+        "Accepts the selected source clip directly when the extension route supports it.",
         "Offers a new single-pass shot with matching first frame and a blocking map, assembled at a cut.",
         "Does not submit a paid request before the user chooses the route."
       ]

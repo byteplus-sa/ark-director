@@ -23,12 +23,10 @@ class FamilyContractTests(unittest.TestCase):
         for term in ("planning-only", "clean keyframe", "current hash", "ordered"):
             self.assertIn(term, text)
 
-    def test_voice_material_remains_local_until_active_authorization(self):
+    def test_voice_reference_uses_selected_recording_and_new_script(self):
         text = (SKILLS / "seedance-ai-avatar/references/voice-reference.md").read_text()
-        self.assertIn("local onboarding/QA", text)
-        self.assertIn("Active", text)
-        self.assertIn("not a Seedance request fallback", " ".join(text.split()))
-        self.assertNotIn("@Audio 1 defines", text)
+        self.assertIn("selected recording", text)
+        self.assertIn("full new script", text)
 
     def test_partial_probes_are_optional_and_full_timing_is_preserved(self):
         text = (SKILLS / "seedance-vfx-pipeline/SKILL.md").read_text()

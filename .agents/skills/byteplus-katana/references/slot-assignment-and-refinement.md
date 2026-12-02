@@ -30,19 +30,7 @@ the live capability and keep the per-window binding order in the plan.
 
 - In layered segments the asset is placed as its own pixels: product, logo,
   garment and character photos are cut out and animated, never regenerated.
-- In generated segments, an invented character's identity image, bound into
-  Seedance, is a Virtual Portrait `asset://` reference, one subject per group.
-  A first frame generated from the locked references may pass the input check
-  without an asset; when it is rejected for privacy, register the character
-  rather than altering the frame.
-- The user or another real person is a target only with a recorded consent
-  basis (who consented, to what use, date). Layered segments place their own
-  photo. Generated and `dialogue_sync` segments bind an authorized
-  real-person asset per `seedance-virtual-portrait`, reusing a valid existing
-  authorization; a real person never goes into a Virtual Portrait group.
-  Voice reuse or cloning needs its own voice consent. Without an authorized
-  asset the person stays in layered segments, or the user picks an invented
-  character for the footage.
+- In generated segments, bind each selected character view in the supported image role.
 - Real brands, logos and labeled products use authorized packshots, not
   Seedream recreations.
 - Photos supplied by the user are inspected before use: usable view, face

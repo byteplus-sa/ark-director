@@ -26,7 +26,7 @@ each contact window and cut. Record each item as pass, fail or not applicable.
   a post correction, and never accept invented copy.
 - **Scale and lighting.** The target sits at the intended scale with the
   surroundings' key direction, reflections and contact shadow.
-- **Character identity.** A swapped character matches the Virtual Portrait on
+- **Character identity.** A swapped character matches the selected reference on
   every appearance, including profiles and after occlusions, and wears only the
   referenced wardrobe.
 - **Location integration.** The new environment holds its layout across the
@@ -69,4 +69,4 @@ Change one variable per retry: wording, reference or route.
 | Label text garbles | Small print beyond model fidelity | Keep the layout; correct in post if exact copy matters |
 | Lettering appears on a plain target | Generic surfaces invite invented text | Describe the surface positively ("smooth solid surface, nothing printed") |
 | Wrong hand holds the target | Left and right read as the character's own side | Name the hand by anatomy and frame side |
-| `PrivacyInformation` on `@Video 1` before a task exists | The source shows a person and was bound by URL | Follow the asset:// video rule in the video-to-video inputs contract; never alter the source |
+| `PrivacyInformation` on `@Video 1` before a task exists | The provider declined the submitted input | Stop and report the flagged input and request ID |

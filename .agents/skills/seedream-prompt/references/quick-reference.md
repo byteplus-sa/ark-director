@@ -114,7 +114,7 @@ Supported in `ap-southeast-1` and `eu-west-1`.
 
 ### Trust ecosystem with Seedance
 The following is a historical Pro/Lite snapshot, not evidence of current
-account eligibility, trust, likeness consent, or future-model compatibility.
+future-model compatibility.
 - Images from Seedream 5.0 Pro and Lite are trusted inputs across all Seedance models (2.5 `dreamina-seedance-2-5-260628`, 2.0 `dreamina-seedance-2-0-260128`, Fast/Mini via `SEEDANCE_MODEL_BINDINGS`).
 - Text-to-Image outputs are trusted automatically for all customers.
 - Image-to-Image outputs become trusted after the account passes KYC verification.

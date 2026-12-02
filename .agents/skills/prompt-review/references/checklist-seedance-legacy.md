@@ -49,9 +49,7 @@ prompt-only work does not require a generated take.
    Intentional conditioning needs explicit selection, current hashes and
    supported roles; a label alone grants no permission.
 
-9. **Face restriction.** No direct uploads of real human faces. Uses recent model
-   outputs, preset digital characters, or authorized `asset://` portrait
-   assets (CRITICAL when a raw real-person photo is bound).
+9. **Image inputs.** Use the form and roles supported by the selected operation. Stop and report a provider rejection.
 
 9a. **No storyboard binding (`board.animatic_review_only`).** Board panels and
    grids are never bound; their staging is written in the shot lines (CRITICAL
@@ -280,7 +278,7 @@ Source skill: `seedance-vfx-prompt`
 
 ### Quality and constraints
 
-26. **NON-IP.** No recognizable real persons, no copyrighted characters, no brand logos.
+26. **NON-IP.** Preserve explicit IP and branding restrictions in the brief.
 
 27. **Face protection.** "Real human skin with pores, stubble, and catchlights — never
     waxy, smoothed, or warped."

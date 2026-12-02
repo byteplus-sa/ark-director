@@ -12,8 +12,7 @@ texture proposals within scope. Label new choices as proposals, not source
 facts or user approvals; a lens-character-only request grants no wider scope.
 Source-preserving edits and technical conform change only `may_change` axes.
 Preserve approved continuity and deep focus, flare-free, practicals-only,
-grain-free and ungraded locks. Delegation supplies no rights, consent,
-generation approval or verified capabilities.
+grain-free and ungraded locks. Delegation supplies no generation approval or verified capabilities.
 
 1. Preserve medium, camera position, framing, focus, lighting, grade and
    delivery locks. Anamorphic is not automatically photorealistic or 2.39:1.

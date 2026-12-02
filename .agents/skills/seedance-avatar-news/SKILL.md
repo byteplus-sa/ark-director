@@ -20,10 +20,7 @@ One supported layout: B-roll on top, the presenter below, and word captions on t
 seam. Only the presenter is generated; product footage is real and official,
 and every caption, badge and label is added in the edit, never generated.
 
-The avatar comes from **seedance-ai-avatar**: consent, the real-likeness
-policy gate, the character sheet, the voice clip, and the talking-head take
-with its QA. Finish that skill's stages 1–3 and record its gates before any
-per-option work here.
+Use the selected presenter references, voice track and reviewed talking-head take for the news edit.
 
 ## Hard rules
 

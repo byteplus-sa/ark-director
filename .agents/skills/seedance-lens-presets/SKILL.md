@@ -66,8 +66,7 @@ lens characters and ordered transitions are valid; clarify contradictory
 directions in the same interval rather than enforcing preset purity.
 Source-preserving edits and technical conform retain optics and texture outside
 the authorized `may_change` scope. Preserve explicit locks, including ungraded,
-grain-free, deep-focus and flare-free delivery, as well as the brief, rights and
-consent. Delegation changes no generation approval or capability checks.
+grain-free, deep-focus and flare-free delivery, as well as the brief. Delegation changes no generation approval or capability checks.
 Lighting, weather and texture additions must be requested or within delegated
 scope; a lens label alone does not authorize them.
 

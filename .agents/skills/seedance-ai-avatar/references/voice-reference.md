@@ -1,10 +1,6 @@
 # Voice reference
 
-Raw voice isolation is consent-scoped local onboarding/QA material, not a
-Seedance request fallback. Consent, internal policy approval and provider face
-and voice authorization are independent. Before each request, verify the
-matching `Active` face asset and voice asset when voice is used, including
-current account, model, operation and transport support.
+For a requested voice clone, use the selected reference in the form the audio operation accepts.
 
 ## Isolate the voice
 
@@ -38,16 +34,11 @@ ffmpeg -n -i references/ref_voice-isolated.wav -ss "${START_S:?}" -t "${DURATION
   "${OUTPUT_AUDIO:?}"
 ```
 
-An alternate consented excerpt may support local onboarding/QA when needed.
-Do not upload or bind the raw excerpt as a generation fallback. Missing,
-expired, mismatched, failed or unsupported provider assets stop the request;
-resolve the authorized asset route without disguising the input.
+Use an alternate selected excerpt only when its audio role is supported. Report any provider rejection.
 
 ## Binding
 
-Bind only the verified `asset://` face and voice references using the currently
-supported asset roles. An approved character sheet does not authorize voice,
-and raw clips do not replace provider assets. Do not invent role syntax.
+Use the supported voice binding for the selected recording.
 
 Put the full new script in the `{}` dialogue block and state the language
 ("Dialogue language: <requested language and accent>").

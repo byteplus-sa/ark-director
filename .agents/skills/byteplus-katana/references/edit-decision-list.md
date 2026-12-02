@@ -37,9 +37,6 @@ Correct model boundaries to the measured cuts and record every correction.
     "fps": 30,
     "aspect_ratio": "9:16",
     "has_audio": true,
-    "rights": {"footage": "owned | permitted | unknown",
-               "music": "owned | permitted | unknown | none",
-               "speech": "owned | permitted | unknown | none"},
     "cut_driver": "beat | speech | action | none | mixed"
   },
   "segments": [

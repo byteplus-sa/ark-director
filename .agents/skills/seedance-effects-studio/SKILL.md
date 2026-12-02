@@ -52,8 +52,7 @@ post steps, QA and risks for each id.
 
 **Confidence:** Every recipe is unvalidated on current inputs. Verify current
 capabilities before any authorized test and review the output against its QA.
-Reference-image and first-frame alternatives both require capability and rights
-checks; neither is a workaround for a provider rejection.
+Reference-image and first-frame alternatives both require capability checks; neither is a workaround for a provider rejection.
 
 ### Camera and motion
 
@@ -143,22 +142,13 @@ states what is missing.
 Read independent `review_mode` and `approval_mode` in `project.md`. Default
 uses minimal inline preflight and actual output sanity, one image unless a
 count is requested, and native Draft-first video. Strict adds the detailed
-checklist. Both modes require selection before promotion. Neither mode grants rights,
+checklist. Both modes require selection before promotion. Neither mode grants
 extra generation scope or permission to replace user locks.
 
 1. **Pick.** Resolve one effect id. One effect per run; a second effect is a new
    run. Read only that effect's section from its recipe file.
 2. **Intake.** Collect the start asset the recipe asks for (photo, product photo,
-   or source clip). Record its path and SHA-256. Check rights before any
-   generation: the user records a rights decision for the asset and the people in
-   it. A real face used as an image-to-video start frame needs the user's
-   statement that it is their own photo or that the person consented; stop on a
-   provider rejection instead of working around it. For video-to-video effects
-   follow the video-to-video inputs contract: people in a source clip are bound as
-   `asset://` videos, Virtual Portrait anchors are for invented characters only,
-   and a specific real person as the target is outside the workflow (offer an
-   invented character). Real brand marks come from an authorized real asset, never
-   from generation. Unknown rights stay unresolved.
+   or source clip). Record its path and SHA-256. Bind the selected portrait or source clip in its supported role. Use supplied brand artwork for exact marks.
 3. **Inspect and fit.** Look at the asset; for clips, inspect sampled frames and the audio natively.
    Compare it with the recipe's **Start photo** contract. If the asset does not
    fit, say what is wrong and either build the missing start frame
@@ -181,7 +171,7 @@ extra generation scope or permission to replace user locks.
 6. **Hash and review.** Save the prompt beside its intended output, resolve
    current capability evidence, and compute the request hash with
    `prepare_request.py` without `--write` or `--register`. Default checks intent,
-   bindings, approvals, rights and generation consent inline without a checklist report.
+   bindings and submission approval inline without a checklist report.
    In strict mode or for explicit review, run `prompt-review`
    bound to that hash (Seedance 2.5 generate; plus Seedream for a generated start
    frame). Review inline by default; use a sub-agent only when the user
@@ -223,7 +213,7 @@ package; no files, no submission.
 | `i2v-first-frame` | One image with role `first_frame` | The photo is the opening frame; ratio locks to it |
 | `i2v-first-and-last` | `first_frame` and `last_frame` images | Both ratios match; a `last_frame` alone is rejected, so build the missing first frame (`earth-zoom`, `lidar`) |
 | `reference-images` | Images with role `reference_image` | The clip does not open on the photo; state ratio; add identity-only wording; a face or body crop of a person can be rejected, so keep the first-frame fallback in the recipe ready |
-| `v2v-restyle` | Source clip with its audio | Delegate to `seedance-restyle`; its rules replace this table. A clip showing a realistic person is rejected (`PrivacyInformation`) unless each person is an `asset://` asset |
+| `v2v-restyle` | Source clip with its audio | Delegate to `seedance-restyle`; its rules replace this table. |
 | `composite` | Generated clip plus a deterministic step | FFmpeg stack, HyperFrames overlay or `html-graphic-render` layout named in the recipe |
 
 A first-frame image cannot be combined with reference images. Parameters that the
@@ -234,13 +224,10 @@ Provider rules (details and wording in
 [generation flow](references/generation-flow.md#provider-rules), confidence in
 [evidence status](references/evidence-status.md)):
 
-- `reference_image` can reject person face and body crops (privacy detection);
-  effects that use person references keep a first-frame still fallback.
+- Bind each image in the role the selected operation supports.
 - A `last_frame` without a `first_frame` is rejected.
 - Review generated audio against the requested sound design on the current take.
-- Video inputs (edit, restyle, extend) are rejected when they show a realistic
-  person, generated or real, unless each person is bound as an `asset://`
-  Virtual Portrait or authorized asset. Resolve any edit-route native Draft
+- For video inputs, resolve any edit-route native Draft
   capability or transport conflict before submission; do not drop `draft`.
 - Check lettering, counts and cut timing against the brief on current outputs.
   Keep requested counts explicit; revise only from current-input evidence.
@@ -271,9 +258,7 @@ Provider rules (details and wording in
    current capabilities, test within authorization and review the actual take.
    Keep results with the current production, not in this reusable skill. See
    [evidence status](references/evidence-status.md).
-8. **Rights stay separate from creative approval.** A request to generate does
-   not grant likeness, brand or music rights.
-9. **The recipe is the shot plan.** Each recipe carries an explicit per-shot
+8. **The recipe is the shot plan.** Each recipe carries an explicit per-shot
    camera plan (timeline, camera move, cuts). Record that as the exemption from
    the `shot.plan_bound`, `shot.variety` and `shot.axis_carry` rules in the shot
    manifest and omit those required rules in the request check. In a detailed

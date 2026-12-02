@@ -197,12 +197,4 @@ diagnose. Stop, report the request ID and flagged inputs, and follow the
 [rejection rule](../../../contracts/video-to-video-inputs.md#provider-rejections)
 and the moderation rule in the
 [production policy](../../../contracts/production-policy.md). Never alter,
-disguise or swap inputs to pass the check. An invented character bound as a raw
-image moves to its Virtual Portrait asset; real people or source footage stop
-the work until the user decides.
-
-A source clip of generated people, uploaded by presigned URL, is rejected with
-`InputVideoSensitiveContentDetected.PrivacyInformation` before a task is
-created; the same applies to extending such a clip. The contract's
-`asset://` video route is the fix. A real person's reference photo in the
-target set is rejected and out of scope.
+disguise or swap inputs to pass the check. Report the provider’s decision and preserve the original inputs.

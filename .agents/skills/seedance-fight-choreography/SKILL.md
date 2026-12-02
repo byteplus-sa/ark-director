@@ -26,7 +26,7 @@ it does not supply a new winner, emotional arc or compulsory fighting style.
 - Treat physical stunt execution as outside scope. Apparent contact and
   falls in this plan are not rehearsal instructions or safety certification.
   Live performance needs qualified stunt supervision.
-- The caller owns authorization, canon, reference selection, rights and
+- The caller owns authorization, canon, reference selection and
   likeness handling, generation, request registration, draft tracking, prompt
   review, media inspection and approval. This skill grants none of them.
   For new Seedance 2.5 requests, the caller must use native Draft mode with
@@ -58,7 +58,6 @@ Do not ingest books, videos or new source libraries as part of this leaf.
    custom, mixed or explicitly no named style. If none was supplied, record
    `style_selection: unspecified`; describe only the supplied action without
    importing JKD or Wing Chun. Ask when recognizability materially matters.
-   A style choice never authorizes a real person's likeness or voice.
 3. **Establish state.** Map stable actor IDs to supplied identities. Record
    world marks, camera-relative positions, facing, posture, visible limbs,
    movement paths and prop ownership. Include silent actors and extras.

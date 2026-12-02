@@ -83,7 +83,7 @@ Input:
 - A brief: subject type, scene, mood, audio intent, and whether bars are wanted
   at the default of about 12 percent.
 - Approved identity references with hashes (a character sheet, or real product
-  photos) and their rights status from the caller.
+  photos) from the caller.
 - Duration and resolution from the caller; they belong in request parameters,
   not in prompt text. The ratio is 16:9.
 

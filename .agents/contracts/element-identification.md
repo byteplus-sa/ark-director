@@ -118,8 +118,8 @@ Inspiration-only footage stays on the inspection path. Translate observations
 into original direction without binding the source or its frames. Route an
 authorized adaptation or remake to `template-factory`: direct source-video
 reference by default, storyboard only on explicit request. Before dependent
-assets, verify rights, selection and the complete simultaneous input combination.
-Unknown rights do not authorize source conditioning or a silent mode switch.
+assets, verify selection and the complete simultaneous input combination.
+Use footage supplied for inspection only as a planning reference.
 
 Source footage defines only its selected timing, motion or staging role, not
 automatic canon. Brand acquisition still governs locked logos and packshots.

@@ -5,21 +5,21 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "54b1b41d18d76cae9b2c60001d31694a053ca5943f008606ee54defd6b17ac2a"
+      "computedHash": "2e9567796403e4688dd4f01af77d9376923704204e6424673bc42389f546b1d4"
     },
     "acting-direction": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/acting-direction/SKILL.md",
       "sourceNotes": "Adopted from byteplus-sa/seed-cinema-studio PR #7, merged e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e). Local prompt-only adaptation of workspace acting analysis and higgsfield-acting-skill.skill, which attributes shared-direction to Tigran. No external archive hash or license grant is asserted; no downloaded source library is bundled.",
-      "computedHash": "fbd8899b65b8b5769a0a0cfd4401ce12bbd25d4eaa2b5b2869f9b05178638530"
+      "computedHash": "6f4140bf618b1341eb29705704a86c3b8c5d93c5b88caca55caf1e1797b04958"
     },
     "seedance-fight-choreography": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-fight-choreography/SKILL.md",
       "sourceNotes": "Adopted from byteplus-sa/seed-cinema-studio PR #7, merged e302ab982bc6714597983733d371e6bbbff0248c (approved head 99c92cd5371ccd43e75d0a508aeb8a488e554a8e). Independently authored prompt-only screen direction informed by higgsfield-fight-scene.skill v2.4; no external archive hash or license grant asserted. Source libraries and real-world combat instruction excluded; see references/source-notes.md.",
-      "computedHash": "60b51a0d53329d4f8673cd058eb543ce09ae9e8b33e8f96dacdeb43d772f36eb"
+      "computedHash": "cabc3e46a4ab2f3d1b57aec298bad55953df0065f87d1c347c6e039b31379327"
     },
     "audio-dubbing": {
       "source": "./local",
@@ -91,7 +91,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "d1d57b25e38730e16bc8e2585145100fc50b80376fab67d6a21462422dfc4b93"
+      "computedHash": "25aa06ce61bf82a96c1eed96b94f4825a45c504f81865e725683be3ee4e95574"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -121,7 +121,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "10b31b0fd4353d56cb9748c7dc4403a5dd91444e60c1a76e36b19e8157f9a0ea"
+      "computedHash": "b8e474d9ee8e0d7c9229d2020bdaefa3977cc8678621e974bdd2bbab4ca942cf"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -145,7 +145,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "7ab035ec28f51975eb4fb6feef0a6992b86f7664df729c54b4c733a89ae6dce9"
+      "computedHash": "d4aca9c1430bcd56ce848cdbb6b509cc8db54c2274b5b95bfcd0f69e5f649c78"
     },
     "seed-audio-commercial": {
       "source": "./local",
@@ -194,7 +194,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-frame-break/SKILL.md",
-      "computedHash": "8d7326df7311a590619e1c960822187c9fc086956c00ee5370a8459a00f855b8"
+      "computedHash": "c5583914424da2254b058004c106a022c8c78817d81bcaf85d4163925225af15"
     },
     "seedance-graybox-world": {
       "source": "./local",
@@ -206,13 +206,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lens-presets/SKILL.md",
-      "computedHash": "fed839be78ab37ac91ad145df564afd1aaf5548a4621cf6d55480ce9644b4bc4"
+      "computedHash": "e3555b21c7c273a4e14eeecefb649592f5a1b8816534ac916ba064923c41e2fd"
     },
     "seedance-lighting-presets": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lighting-presets/SKILL.md",
-      "computedHash": "bee50fde2b8c358e1ac0d80e53e93aecd9c5011dedda94af7a1f9438d8b56a4c"
+      "computedHash": "4a95b2e75bbb2225dcf46b76a276ef872a39962c75c5d3a9840e2e31589728b9"
     },
     "seedance-motion-design": {
       "source": "./local",
@@ -224,7 +224,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-music-video/SKILL.md",
-      "computedHash": "af3e7140365d4d4b39ffd9e996ed87aae6c8ff15af0399c0892a29b0f798c77f"
+      "computedHash": "6ce44a1fae797949b776909808fd6fc37449789b21ee5afb15509a4f72443928"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -242,19 +242,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-restoration/SKILL.md",
-      "computedHash": "0e5ae050db985be51dd9cf2bc79cf7352896dfeb8e843300f9d00fcb4f629e50"
+      "computedHash": "ed2a9e59b7b81afee4b1398822a5ae8d25f06878f75a153023fd477f29ac0805"
     },
     "seedance-vfx-pipeline": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-vfx-pipeline/SKILL.md",
-      "computedHash": "cb6195e839d0175adcf91ec216f9f20fc7b2d77a06a5164d6818982309f4851b"
+      "computedHash": "77d031558a1750cd3a2538f419ed3c9daa8fe7951c1f70d64b5f2b1884b64297"
     },
     "seedance-vfx-prompt": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-vfx-prompt/SKILL.md",
-      "computedHash": "77923b9fe8db46cc35242c1004b28a1be697f9981fda259a3c552dfd193c9478"
+      "computedHash": "e861ba88fd662fa97f9f4c42265cfdc290423a836a93a2a3afc518c719251a35"
     },
     "seedream-character-sheet": {
       "source": "./local",
@@ -320,13 +320,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "5f114dd2e8b03d5a70aa5bd17e4465fa7d2f6c66f2107a38c2423bf9e1c74791"
+      "computedHash": "f8254537d17f6bcf8e3985adbd02088f843e8d74ce7e3a60a48a0439f861420e"
     },
     "blocking-map": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/blocking-map/SKILL.md",
-      "computedHash": "8fc2e11551ab46b0dc55e4319d19f7a41f464b050770a82198ae544054013396"
+      "computedHash": "fc89bfeceed06caea5f42f52f11aa99041f51b2c9f9ca2f254238f9f1ac13f44"
     },
     "scene-craft": {
       "source": "./local",
@@ -404,43 +404,43 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/ugc-motion-presets/SKILL.md",
-      "computedHash": "0e7ccf5604974462eae0fbaab823273e6f576f1dd7b3adf14743eb3a099ed07f"
+      "computedHash": "1a1d1cf16bd182fbc47603d43a5bdf441f64c65066eb0890028c19e051eb3266"
     },
     "seedance-ai-avatar": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-ai-avatar/SKILL.md",
-      "computedHash": "b256244d0988b5fc4f259410c7ad34555623b60adc98ff5b6cd8a0bb9e7ef253"
+      "computedHash": "717a507d6e7493e8d803e488013ef1f48c524d973e3dd38c4ce79f3a292743b0"
     },
     "seedance-avatar-news": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-avatar-news/SKILL.md",
-      "computedHash": "b8aadd5fc23a3251479fbd449970b7f3d9f503f561c9c20d4d0998ab166f3321"
+      "computedHash": "e52e54cf9325b65d793e4632cfa33e0caad110304ee8ed880c9ef92fdf0f19ad"
     },
     "source-subject-map": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/source-subject-map/SKILL.md",
-      "computedHash": "3927607e8e255ebfad72721a1d8228218830b0ab6f3e22c1d6ed9896ceb89c0f"
+      "computedHash": "7c9ba7474f0207fe5f99b3ca00946e764c82ce2463b96f83976ffa7e8d64b22e"
     },
     "seedance-motion-recast": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-motion-recast/SKILL.md",
-      "computedHash": "52697240b9cb52a3d897977d7630c2668905ecae02ef16e9d79d5acc1e227fcc"
+      "computedHash": "4705c821a000525d0b9ff641d25a1ce8b15300488fb8002305e6527b23ab2c2a"
     },
     "seedance-object-swap": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
-      "computedHash": "99f89d709f6523288bdcdcabfad345178f81fd84dab940cdce71688dadca2ba1"
+      "computedHash": "e7150b35d50122817449f7c653a375cf41dfe10af6f8ce157641a980c45456c3"
     },
     "seedance-restyle": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-restyle/SKILL.md",
-      "computedHash": "d454ddde05409a0657f9daa55eb418dcd753b8c629fab4e884c39ff6f99f95b0"
+      "computedHash": "b80fcf3726a8c5533949de2a91258461f06d468cbff0b48846a3e96e42d3e201"
     },
     "micro-drama": {
       "source": "./local",
@@ -458,19 +458,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-effects-studio/SKILL.md",
-      "computedHash": "327b11b8c0a0f1fdbeb9b4a719896065b6c202f92e1bbd10e9dcd7c2349a2b9e"
+      "computedHash": "148a45f19b750735ba49dfa68cc46c9a81d397eda90b6d11fd6dd116fa0979c6"
     },
     "seedream-character-outfit": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-outfit/SKILL.md",
-      "computedHash": "65f41c2f5352f28361e57b3a42208aa18c1984c3481aea5e828399f3be420811"
+      "computedHash": "3603b99139465908ca9293d2aed5c9bd900fb9b105f55fffb3ac4df4d4bdf485"
     },
     "seedance-virtual-portrait": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-virtual-portrait/SKILL.md",
-      "computedHash": "f5564376d5cf72ba0dd682f748c2107f7100558a6b7398767bb4e0c788177741"
+      "computedHash": "555c34cc8a9841945fe94b855bb02e0ae09c3b41f7fd5b72ec9368b692c33fa8"
     },
     "seedream-woodblock-poster": {
       "source": "./local",
@@ -482,7 +482,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/omnihuman-prompt-20/SKILL.md",
-      "computedHash": "fe7d559ea925d2cf0ae82aaa174ffda1fdc1d9fd7afca58ef1eb1c83d27ec83d"
+      "computedHash": "2a3c67633213aee660e9a106435a5b957e44aa22e5b7b7643e95d18e37375d1d"
     },
     "update": {
       "source": "./local",
@@ -494,7 +494,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/byteplus-katana/SKILL.md",
-      "computedHash": "943aaf00277fb3076d74dfd468dcfb710401a0f275525503f82c37cc03a7df55"
+      "computedHash": "a56f8607b222b8eb2fecbf7b786226ab54d7361e937b81b73d7000fd45036a32"
     }
   }
 }

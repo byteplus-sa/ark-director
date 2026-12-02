@@ -38,7 +38,7 @@ approval request when existing user instructions authorize the same action.
 Projects and generation do not require a budget, spending cap, cost estimate,
 or financial approval step. Do not invent monetary or generated-seconds
 ceilings. Record costs when known without blocking on missing estimates.
-Continue to respect explicit user instructions, provider limits, rights,
+Continue to respect explicit user instructions, provider limits,
 creative approvals, and duplicate-submission protection.
 
 ## Operational contracts
@@ -266,7 +266,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   Record tool provenance; claims remain unresolved when no permitted route
   can verify them. See
   [Routing](.agents/contracts/routing.md).
-- Elements define identity; selected, rights-cleared source footage may supply
+- Elements define identity; selected source footage may supply
   timing, motion or staging in an authorized direct-reference adaptation after
   exact-role and complete input-combination checks. Storyboards
   are planning and review artifacts whose staging is written into prompt text.
@@ -305,7 +305,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
 - Preserve exact canonical descriptors where applicable. Prefer positive,
   observable direction; necessary edit-scope exclusions are allowed.
 - In default review mode, check intent, capabilities, hashes, bindings, canonical
-  approvals, rights and generation consent inline without loading the full prompt-review
+  approvals and generation scope inline without loading the full prompt-review
   checklist or producing a mandatory report. In strict mode or on explicit
   prompt-review request, run prompt-review for generation-bound prompts. Use
   a sub-agent only when the user explicitly requests sub-agent prompt review for
@@ -372,8 +372,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   `approve_for_me` or an explicit user decision in `ask_for_approval` approves a
   variant only after required QA passes. Use the same mode for picture, audio,
   and final local master locks. Preserve other variants and prior history unless
-  explicitly changed. Rights and real-person consent remain separate from a
-  creative selection; neither mode grants them by inference.
+  explicitly changed. Respect the use limits in the brief.
 - Default review mode generates one image unless the user requests a count.
   Strict generative-image selection sets contain three stochastic samples with
   identical prompt, references and effective parameters except supported seed
@@ -396,18 +395,7 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
 - Moderation rejection is evidence to diagnose, not proof of a false positive.
   Revisions remain legitimate and authorized; task cleanup requires explicit
   scope rather than being inferred from provider completion.
-- [Template Factory Direct Uploads](.agents/contracts/video-to-video-inputs.md#template-factory-direct-uploads)
-  default to direct image/video references, including real people, with recorded
-  consent, rights, current account entitlement and provider support. No automatic
-  ACR registration or liveness onboarding is required. Unsupported or unknown
-  permissions remain pending; provider rejection stops the affected route,
-  never authorizes disguising an input or automatically starting an asset workflow.
-- In explicitly selected Advanced Creation Rights or Virtual Portrait workflows,
-  reuse completed onboarding and valid `Active` assets without repeating
-  onboarding steps, bind `asset://` references per `seedance-virtual-portrait`,
-  and keep real people out of AIGC Virtual Portrait groups. Without valid
-  authorization, offer an invented Virtual Portrait or preset digital character
-  only as a separately scoped alternative. Assets do not affect output moderation.
+- For real-person generation, follow the [reference input contract](.agents/contracts/video-to-video-inputs.md).
 
 ## Local production state and naming
 

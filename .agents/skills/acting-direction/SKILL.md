@@ -118,5 +118,4 @@ Adapted from the existing workspace acting analysis and the user-supplied
 `higgsfield-acting-skill.skill`, whose entrypoint attributes the method to
 Tigran. No source-specific production examples or downloaded source library
 are bundled here. New examples are hypothetical, not approved canon.
-Model-independent direction does not establish model capability, rights to a
-performer's likeness or voice, or permission to submit paid requests.
+Model-independent direction does not establish model capability, or permission to submit paid requests.

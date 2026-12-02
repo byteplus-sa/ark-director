@@ -83,15 +83,14 @@ Never bind a storyboard grid, contact sheet or board panel as a Seedance
 reference: panel numbers, corner labels and the sketch or watercolour look can
 leak into the video. Translate the board's staging into prompt
 text and bind approved element references (characters, locations, props, locked
-screens). An authorized direct-reference adaptation may also bind selected,
-rights-cleared source footage under the source-footage contract, never boards.
+screens). An authorized direct-reference adaptation may also bind selected
+source footage under the source-footage contract, never boards.
 Audit every take with frame samples plus top-left corner crops before
 selection.
 
 ## 5. People in video inputs
 
-For a selected Template Factory adaptation, use the rights, consent,
-entitlement and compatible input checks in the [video-input contract](../../../contracts/video-to-video-inputs.md).
+For a selected Template Factory adaptation, use the reference roles and input limits in the [video-input contract](../../../contracts/video-to-video-inputs.md).
 Other person-bearing edit and extension routes use their verified provider
 conditions. Use registered assets when the selected workflow requires them.
 A supported series of source-consistent short passes is an option when a

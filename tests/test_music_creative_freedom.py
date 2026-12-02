@@ -103,7 +103,7 @@ class MusicCreativeFreedomPolicyTests(unittest.TestCase):
 
     def test_authorization_audio_and_timing_checks_remain(self):
         text = normalized(SKILL / "SKILL.md")
-        for term in ("written consent", "master", "verbatim", "unresolved",
+        for term in ("master", "verbatim", "unresolved",
                      "raw", "timing", "verify", "lip-sync", "supported"):
             self.assertIn(term, text)
         self.assertRegex(text, r"(?:preserve|retain).{0,100}master")
