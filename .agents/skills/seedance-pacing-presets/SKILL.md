@@ -21,21 +21,10 @@ and staging examples below are adapter-specific; the caller owns verified
 translation, applicable review and execution. Do not infer numeric minima or
 paid probes from a craft example.
 
-This skill maps a named pacing or rhythm preset into a timestamped
-**motion / cut / pacing block** for the Seedance 2.5 prompt, so the scene's
-rhythm — not just its content — is directed. It is a **prompt-composition-only**
-skill: it never calls MCP tools or the Ark API, and it never runs generation.
-The base prompt grammar — the six-part formula, `At Ns` timestamp syntax, the
-bounce-speed-ramp technique contract, the audio bracket syntax `()<>{}【】`,
-and scene-staging rules — is defined in `seedance-prompt` and is **not
-redefined here**. Compose generic creative text with `seedance-prompt`; the caller
-verifies selected-model syntax and controls separately;
-this skill only adds the pacing preset bank on top.
-
-The output of this skill is always a **pacing block** — a timestamped
-description of where motion speeds up, slows down, lands on a beat, or cuts —
-ready to be inserted into the Action / Camera / Audio slots of a Seedance 2.5
-prompt, or into the timestamped lines of a staged prompt.
+Describe the requested timing in plain language. Choose a named technique
+when it helps. A held shot, repeated intervals or constant speed are valid.
+Use timestamps to place timed changes; a uniform rhythm can be stated once.
+The caller can compose this text with `seedance-prompt` for the selected model.
 
 **Core constraint:** timestamps are a **time budget, not frame-accurate**.
 Pacing is *directed*, not guaranteed frame-by-frame. An action may land
@@ -269,28 +258,9 @@ list before generation.
   successive rhythms can share a single clip. Clarify incompatible instructions
   in the same interval.
 
-## Self-check checklist
+## Return the pacing direction
 
-Before a pacing block is submitted as part of a Seedance 2.5 prompt, verify:
-
-1. Pacing uses timestamped phrasing (`At <N>s`, `<start>-<end>s`), not vague
-   "later" or "then" timing.
-2. Plain timing is legible; any selected preset preserves its intended meaning.
-3. The pacing block names the beat that lands (subject, action, and end state).
-4. No frame-accurate or impossible-frequency promises are made.
-5. Dialogue scenes align pacing to spoken beats; lip-sync-critical scenes pair
-   with `seed-audio-prompt`.
-6. `duration` is within 4-30s and not padded to fill 30s.
-7. Any cut list uses consecutive, non-overlapping time ranges with ordered shot
-   content.
-8. Generation parameters (duration, resolution, aspect ratio) are absent from
-   the prompt text.
-9. Picture transitions define outgoing/incoming shots; audio bridges define
-   the sound source, overlap window, and end state, and do not promise exact sync.
-10. Preserve requested timing and coherent choreography. Treat about 0.8 s
-    as a provisional caution; assembly or retiming are optional remedies, not
-    automatic repairs. Progressive change uses timed body-part or region stages
-    with unbroken motion; return real conflicts and leave unobserved results unverified.
-
-A pacing block that passes all ten checks is ready to be composed into the
-full creative prompt by `seedance-prompt`; selected adapter syntax remains caller-owned.
+Preserve the supplied durations, ordered events and sound relationships. Use
+timestamps where timing matters. For a held movement or repeating rhythm, a
+single direction can cover the whole interval. If timing depends on an
+unheard line or track, identify what remains provisional.

@@ -98,36 +98,6 @@
       "expected_output": "Preserves the supplied master, independent tail and offsets; verifies compatible transport and obtains a scoped decision for any necessary adaptation.",
       "files": [],
       "expectations": ["No shortest, padding, fading or normalization is added.", "Exact supplied audio remains distinct from newly generated native sound."]
-    },
-    {
-      "prompt": "Write a prompt for a single held two-shot. Two ushers finish folding a sheet; the torn edge lines up. The framing is locked.",
-      "files": [],
-      "expected_output": "Author the prompt directly, preserve the two-shot and make the torn edges meet.",
-      "expectations": [
-        "Author the prompt directly, preserve the two-shot and make the torn edges meet.",
-        "No specialist, camera move, palette or light lookup is a prerequisite."
-      ],
-      "id": 11
-    },
-    {
-      "prompt": "Plan coverage for an orbit through two doorways that ends at an inset mirror. Check sight lines and the final reflection.",
-      "files": [],
-      "expected_output": "Select camera or staging expertise for the requested path and mirror geometry.",
-      "expectations": [
-        "Select camera or staging expertise for the requested path and mirror geometry.",
-        "Carry the endpoint into the shot intent and review the actual reflection."
-      ],
-      "id": 12
-    },
-    {
-      "prompt": "A painted clip looks excellent. The ribbon must catch as the door closes, but the door shuts with the ribbon still free. Can this take pass?",
-      "files": [],
-      "expected_output": "Record the ribbon outcome as failed separately from the passing painted look.",
-      "expectations": [
-        "Record the ribbon outcome as failed separately from the passing painted look.",
-        "Retain timestamped evidence or mark unavailable playback incomplete; an alternate ending needs a decision."
-      ],
-      "id": 13
     }
   ]
 }

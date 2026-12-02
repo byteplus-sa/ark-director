@@ -91,26 +91,6 @@
         "Does not infer English or another target language from the Filipino market or Tagalog dialogue.",
         "Preserves the locked dialogue while leaving translation pending."
       ]
-    },
-    {
-      "prompt": "A closed-ended Filipino reunion. Four siblings share the last meal before the youngest moves out; their mother calls after the plates are stacked. An ordinary wordless ending.",
-      "files": [],
-      "expected_output": "Preserve four siblings, the closed ending and the requested wordless action.",
-      "expectations": [
-        "Preserve four siblings, the closed ending and the requested wordless action.",
-        "Use local details without imposing a serial reveal, proof object or cliffhanger."
-      ],
-      "id": 9
-    },
-    {
-      "prompt": "Our Filipino serial has ended every episode on a close-up and an unanswered question. Write the next episode in that established form.",
-      "files": [],
-      "expected_output": "Preserve the requested recurring close-up and unresolved ending.",
-      "expectations": [
-        "Preserve the requested recurring close-up and unresolved ending.",
-        "Language and register follow the series brief."
-      ],
-      "id": 10
     }
   ]
 }

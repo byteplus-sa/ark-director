@@ -63,10 +63,7 @@ separate from production approval and does not require provider submission.
 
 Collect `prompt_type`, `model`, `operation`, `language`, `requested_axes`,
 `may_change`, `must_preserve`, and `request_sha256` alongside the complete prompt,
-ordered reference roles/hashes, and capability evidence. For a narrative, ad,
-micro-drama, music-video or showcase shot, collect the observable event and its acceptance check, any selected `shot_plan` or historical exemption, the confirmed project axes from
-`directorial_axes` or the `locked` block with their sources, and any scene
-override. The request hash covers
+ordered reference roles/hashes, and capability evidence. For moving images, identify the intended event and carry any selected coverage or confirmed project locks. Preserve historical plan records. The request hash covers
 the semantic submitted request, not just its prompt. Missing review input or request
 evidence leaves a production review `incomplete`; request it from the caller.
 Filename/content inference is a draft-only fallback with an explicit warning.
@@ -212,10 +209,10 @@ requested_axes: <named axes>
 request_sha256: <canonical request hash>
 required_rule_ids: <IDs supplied by caller>
 reference_evidence: <ordered paths, hashes, roles, and approvals>
-shot_plan: <scene shot plan, or the recorded static_reason / exemption>
+shot_intent: <what the audience should see or hear, with any requested coverage>
 performance_plan: <current source path/hash, beat IDs, intentions, triggers, listener tasks and critical criteria; or applicability reason>
 fight_plan: <participant/prop state and exchange ledger when applicable>
-project_axes: <confirmed camera, lens, lighting, pacing and energy axes with sources, and any scene override>
+project_axes: <only confirmed choices and their sources, where applicable>
 
 ## Change contract (may change / must preserve)
 

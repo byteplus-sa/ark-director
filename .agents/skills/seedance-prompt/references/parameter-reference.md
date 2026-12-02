@@ -74,7 +74,7 @@ Suggest model alternatives only as unselected proposals, never an automatic fall
 
 ### Reproducibility
 - `seed`: not exposed by the Seedance 2.5 `seedance_create_task` tool; reproduce a look by reusing the approved prompt and references. Draft promotion reuses the draft's seed.
-- `camera_fixed`: not exposed by the Seedance 2.5 `seedance_create_task` tool (checked 2026-10-06; the legacy 2.0 REST snapshot documents it), so state a locked camera in the prompt and record its `static_reason`.
+- `camera_fixed`: not exposed by the Seedance 2.5 `seedance_create_task` tool (checked 2026-10-06; the legacy 2.0 REST snapshot documents it), so describe any requested locked camera in the prompt. Preserve an existing plan’s reason where supplied.
 - `return_last_frame`: set to `true` to chain multi-shot continuity.
 
 ### Output duration

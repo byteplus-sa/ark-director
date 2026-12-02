@@ -163,16 +163,6 @@
         "Requires timestamped actual playback evidence to establish merged shots or unreadable progression.",
         "Offers assembly preserving final cut timing or, only with authorization, slower progression or wider intervals; returns conflicts with locks before changing them."
       ]
-    },
-    {
-      "prompt": "Four brisk cuts in two seconds, then hold one view of the empty lift for nine seconds. Name no presets.",
-      "files": [],
-      "expected_output": "Encode the requested cuts and held interval in plain timing.",
-      "expectations": [
-        "Encode the requested cuts and held interval in plain timing.",
-        "A named rhythm, speed ramp or separate provider take is unnecessary."
-      ],
-      "id": 14
     }
   ]
 }

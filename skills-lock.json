@@ -145,7 +145,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "3540962952d11335be93bf7ca7ef51baacc6bb34b4f1900280b7bbf8325ac781"
+      "computedHash": "7ab035ec28f51975eb4fb6feef0a6992b86f7664df729c54b4c733a89ae6dce9"
     },
     "seed-audio-commercial": {
       "source": "./local",
@@ -218,7 +218,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-motion-design/SKILL.md",
-      "computedHash": "17675bef0e0ea30c854c58d8e58ce8e3d8d06a48ef50ce83acee5cf16e6f5842"
+      "computedHash": "1d467b6506c952103d59710ad3d0b65f436806343be307247fa33d7c1abf163f"
     },
     "seedance-music-video": {
       "source": "./local",
@@ -230,7 +230,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pacing-presets/SKILL.md",
-      "computedHash": "0bf435c703c1afa4f72eb4ff394f89fccce654d0f83161e0c618148ab4acd589"
+      "computedHash": "ac054b154c40bd1aa3ba7ac953b0dffc27c4914e4e0917fa6bfbb582ec2e1617"
     },
     "seedance-prompt-25-filipino": {
       "source": "./local",

@@ -13,21 +13,10 @@ mode selection and caller responsibilities.
 
 ## Shots or stages
 
-A clip that cuts is staged by **shot**: each shot is one camera setup with its
-own size, angle, move and light. A continuous take may use optional **stages**
-(see [Scene staging](scene-action.md#scene-staging)). A shot or stage may carry
-readable ordered actions, reveals or a sustained state; it is not a single-event
-container. State the camera path or hold for the continuous take.
-
-| Clip | Stage by | The camera fact lives |
-|---|---|---|
-| Several cuts, one scene | Shot | On every shot line |
-| One continuous take | Stage | In the take's camera path, ordered by space and event |
-| A held reaction or a static-by-design format | Single shot | In one stated hold with its reason recorded |
-
-For an ordinary shot, state the event, source locks and what the audience must
-see or hear. Include camera, lens and lighting choices when they serve the brief.
-A sustained observation can work without additional axes.
+Write each shot around the event or sustained state the audience must see or hear.
+For a continuous take, optional [stages](scene-action.md#scene-staging) can order
+ordered actions within the frame. Preserve requested holds, paths and source locks.
+Include optics and light only where they matter to the brief.
 
 ## Building a spot from sequences
 
@@ -36,8 +25,7 @@ equal durations or repeated holds are not evidence of flatness.
 
 - Short multi-shot sequences are an optional pattern; there is no fixed
   shots-per-generation cadence, mandatory turn or `wow` image count.
-- Each shot carries its coherent action, lens intent, movement or stillness
-  and motivated light. Use depth layers only where useful.
+- A shot can sustain one observation or carry several related actions.
 - A memorable still may help, but cannot replace an effective sequence.
   Split overloaded requests for feasibility while preserving source intent;
   generation boundaries need not become editorial cuts.
@@ -50,24 +38,11 @@ Presets refine timing and holds; they do not create energy on their own.
 
 ## Per-shot template
 
-State the subjects, shared scene and brief-derived treatment once, then one
-line per shot. Scope look transitions to their intended shots or intervals;
-preserve locked palettes and unchanged looks.
-
-```text
-<Subjects with reference bindings and the shared scene, stated once.>
-The visuals feature <brief-derived treatment, with any scoped look transitions>.
-
-Shot 1 (0-3 s): <size>, <angle>; <camera move with subject, start and end>.
-<Subject> <critical action, ordered events or sustained state>. Light: <source, key side
-relative to the lens, quality, colour temperature when it matters>.
-Shot 2 (3-6 s): <size>, <angle>; <camera move>. <Subject> <action>. Light:
-<source, key side, quality>.
-Shot 3 (6-10 s): <size>, <angle>; <static hold, or camera move>. <Subject>
-<action>. Light: <source, key side, quality>.
-
-Audio includes <dialogue, ambience, sound effects or music>.
-```
+State shared subjects, relevant reference bindings and the setting once.
+For example, a locked two-shot can read “They fold the sheet together.
+The two torn edges meet.” An explicit rack focus adds its starting and ending
+sharp planes. For a sequence, put each shot’s action and any selected treatment
+on its own line. Keep any locked palette. Scope brief-derived look transitions to the intended interval.
 
 Rules:
 
@@ -95,8 +70,7 @@ Rules:
 
 ## Carrying a shot plan
 
-When a shot plan exists for the scene, copy each shot's size, angle, move and
-light facts into its shot line without softening them. If the prompt cannot hold
+When a shot plan exists, carry its selected framing, moves and light facts into the corresponding shot. If the prompt cannot hold
 a planned fact, report the conflict to the plan owner instead of dropping it. A
 confirmed project axis appears in the shot lines or carries a scene override.
 Storyboard grids and blockout images are planning aids; the plan's facts go in

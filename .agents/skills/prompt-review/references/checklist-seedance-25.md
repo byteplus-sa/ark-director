@@ -55,8 +55,7 @@ headings and bracket forms are conventions, not universal provider requirements.
 ## Formula
 
 4. **Subject + Action present.** The prompt contains at minimum a clear subject
-   and a primary action or event. These are the only grammar-required parts;
-   camera and light are craft-required for narrative shots (Shot plan items).
+   and a primary action or event. Review camera and light when the brief supplies or needs them.
 
 5. **Flexible formula.** Subject + Action/Event + optional Scene/Environment,
    Visual Style, Camera Movement/Cut and Audio. Order and headings serve
