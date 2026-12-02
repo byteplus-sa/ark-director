@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Transform existing footage with scoped video edits"
+  default_prompt: "Use $seed-genjutsu to select mode and scope. Character swaps, restyle and motion transfer default to Seedream 5.5 visual preparation. Restyle/motion use actual frame plus optional refs, then original video plus refs and selected generated image. Writing-only returns two prompts with pending scene; execution requires authorization."

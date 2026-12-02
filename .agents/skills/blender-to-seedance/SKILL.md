@@ -8,7 +8,7 @@ description: >
   master and the prompt only dresses the world (characters, locations, materials,
   style). Composes the blender-* skills (build), seedance-prompt blockout
   grammar (prompt), ark-mcp (submit/poll/download), and
-  seedance-vfx-pipeline's save/manifest pattern. This is an orchestrator skill:
+  seed-genjutsu's save/manifest pattern. This is an orchestrator skill:
   it delegates the build to the blender-* skills, the grammar to
   seedance-prompt, submission to ark-mcp, and stage review to the
   project's Studio project. Use whenever the user wants to
@@ -60,7 +60,7 @@ Do **not** use when:
 
 - The gray *is* the final look → `seedance-graybox-world`.
 - It's a plain T2V/I2V shot with no 3D preplan → `seedance-prompt`.
-- The source is already finished footage needing a VFX edit → `seedance-vfx-pipeline`.
+- The source is already finished footage needing a VFX edit → `seed-genjutsu` (execution mode).
 
 ## Steps
 

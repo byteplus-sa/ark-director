@@ -18,6 +18,8 @@ Unknown support blocks execution, not prompt-only writing.
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
 | Prompt composition only | Relevant independent prompt skill; no asset-generation or production-lock ceremony for a writing-only task |
+| Single-character source-video swap | `seed-genjutsu` with default-on [Seedream 5.5 scene preparation](../skills/seed-genjutsu/references/scene-image.md); explicit off wins. Prompt-only returns two blocks/pending scene; production prechecks both combinations, selects the still and rebinds video within authorization |
+| Restyle or motion transfer from source video | `seed-genjutsu` with default-on [visual preparation](../skills/seed-genjutsu/references/visual-reference.md): frame plus optional supplied refs to Seedream, then original video plus supplied refs and selected still to Seedance. Explicit off wins; both complete combinations are checked before dependent assets |
 | Multi-scene production | `film-production`; declared orchestrators route specialist work |
 | Scene writing or structural feedback | `scene-craft`; preserve supplied writing and explicitly select the craft framework |
 | Character intentions, listening and performance beats | `acting-direction`; source-bound performance plan before shot design |

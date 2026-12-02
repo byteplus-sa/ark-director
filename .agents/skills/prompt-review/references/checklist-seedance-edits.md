@@ -6,7 +6,7 @@ work, plus the shared video-to-video input items. Apply the universal items in
 
 ## Seedance 2.5 edit (video-to-video)
 
-Source skills: `seedance-prompt` (editing) + `seedance-vfx-prompt` (2.5 section).
+Source skills: `seedance-prompt` (editing) + `seed-genjutsu` (vfx-edit mode) (2.5 section).
 
 Apply the universal items first, then this section. Mark N/A any item
 whose feature is absent (no references → skip material mapping).
@@ -22,8 +22,9 @@ whose feature is absent (no references → skip material mapping).
    present iff references are used: each `@Image N` mapped to one target, and
    the image's unowned content excluded ("Do not use its background/people").
    Exempt what the target class owns: a character reference owns its person, a
-   location reference owns its background. Single-person sheets directed to
-   use the close-up panel only.
+   location reference owns its background. An enabled character scene still
+   owns scene appearance only, not identity, motion or camera. Use selected
+   individual character views rather than conditioning on sheets or boards.
 4. `[Edit Scope]` states what changes and, for what must not change, a positive
    "exactly one <subject>, in open view at <position>" count.
 5. `[Content to Preserve]` lists identity/motion/timing/camera/lighting to keep.
@@ -63,7 +64,7 @@ whose feature is absent (no references → skip material mapping).
 
 ### Object swap (only when one named element is replaced)
 
-Source skill: `seedance-object-swap`. Review audio items against the actual
+Source skill: `seed-genjutsu` (object-swap mode). Review audio items against the actual
 sound requirements and verified capability; do not impose a silent/post route.
 
 16. **Residual original (`swap.residual_original`).** The original object is
@@ -79,34 +80,49 @@ sound requirements and verified capability; do not impose a silent/post route.
     duration, path and speed changes. Missing either is MAJOR.
 
 18. **Contact and preservation.** Each grip, mouth contact, occlusion and
-    set-down window is listed with its approximate time; hands, faces,
-    accessories and mouth movement stay under `[Content to Preserve]`. Swapping
+    set-down window is listed with its approximate time; unmodified hands,
+    faces, accessories and source mouth performance stay under preservation
+    locks. Character swaps replace identity/build/wardrobe, not the performance;
+    retain source clothes only when explicitly requested. Swapping
     several people or the whole cast belongs to the recast section below.
 
 19. **Video-to-video inputs.** Apply the shared items under
     [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
 
+20. **Character scene preparation.** Character-class swaps default on; explicit
+    off removes the stage without an invented dependency. Review the separate
+    image-stage bindings (Image1 character, Image2 actual source frame) and
+    video-stage bindings (Video1 original, Image1 identity, Image2 selected scene).
+    Count every image in the supported simultaneous video combination before
+    dependent generation. Missing support stays unresolved, not an implicit off.
+    Prompt-only work may retain pending lineage and scene slots without execution.
+    Actual scene selection checks target anatomy, clothing exceptions, scale,
+    contacts and occlusions. Source motion, camera and timing override the still;
+    identity overrides scene appearance. Changed inputs invalidate dependent
+    reviews and selections. No SAM, first-frame substitution or source mutation.
+
 ---
 
 ## Seedance 2.5 recast (motion transfer)
 
-Source skill: `seedance-motion-recast`.
+Source skill: `seed-genjutsu` (motion-recast mode).
 
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
 framing changes, cuts and timing, and rebuilds cast, wardrobe, product,
-location and style from references. Mark N/A any item whose feature is absent
-and record why.
+location and style from approved target references or text/canon, honoring
+named source-clothing locks. Mark N/A any item whose feature is absent and
+record why.
 
 ### Motion authority
 
 1. **Motion excludes appearance (`recast.motion_authority`).** The prompt limits
    `@Video 1` to motion, pose sequence, screen positions, camera path, framing,
    cuts and timing, and assigns faces, hair, wardrobe, products, location,
-   palette and style to the references. A motion video with no appearance
-   exclusion reproduces the source look; that is CRITICAL. The operation and
-   task type match the recorded mode decision and capability evidence
-   (`model.supported_mode`).
+   palette and style to approved target references or text/canon, except for
+   named source-clothing locks. A motion video with no appearance exclusion
+   reproduces the source look; that is CRITICAL. The operation and task type
+   match the recorded mode decision and capability evidence (`model.supported_mode`).
 
 2. **Inherit, don't restate.** Only the inherited attributes are named; the
    prompt does not re-describe every source action, which conflicts with the
@@ -115,24 +131,33 @@ and record why.
 ### Subjects and mapping
 
 3. **Every subject has a disposition (`recast.subject_disposition`).** Each
-   visible source subject is listed exactly once as mapped (to a reference),
-   removed, or background extra, and the list agrees with the source
-   inspection or subject map per cut. An unlisted subject, or an unresolved
-   ambiguity carried into the prompt, is CRITICAL.
+   visible source subject is listed exactly once as mapped (to an approved
+   referenced target or approved text-defined incidental target), removed, or
+   background extra, and the list agrees with the source inspection or subject
+   map per cut. Missing required canon remains unresolved and blocks execution;
+   an approved incidental text target alone does not require an image.
+   An unlisted subject, or an unresolved ambiguity carried into the prompt,
+   is CRITICAL.
 
 4. **Unambiguous mapping (`recast.mapping_unambiguous`).** Each mapped subject
    is identified by observable descriptors (screen position, clothing, action)
-   and bound to one `@Image N`, e.g. "the person on the left in the red jacket
-   → @Image 2". Blanket wording ("replace everyone", "the people", "@Images 1–4
-   are the cast") or one reference serving two subjects is CRITICAL. Several
-   views of one subject state that the output contains only one of them
-   (`references.ordered_bindings`).
+   and bound to one approved target: selected identity views with explicit
+   `@Image N` roles, or approved text/canon when there is no supplied target image.
+   Blanket wording ("replace everyone", "the people", "@Images 1–4 are the cast")
+   or one identity reference serving two subjects is CRITICAL. Several views
+   of one subject state that the output contains only one of them
+   (`references.ordered_bindings`). A style or location reference does not
+   implicitly define identity. The generated full-scene still supplies
+   appearance only for the mapped cast; it is not an identity reference and
+   cannot replace explicit target mappings or required canon.
 
 ### Guards
 
 5. **Accessory bleed and extra people (`recast.guards`).** Each target wears
-   only the wardrobe and accessories in its reference; source glasses,
-   jewellery, hats and bags are named where they must not carry over. The
+   only the wardrobe and accessories in its approved target references or
+   text/canon, except for named source-clothing locks. Those locks change
+   outfit only, not target identity or anatomy. Source glasses, jewellery,
+   hats and bags are named where they must not carry over. The
    person count per cut is stated, background extras are given as a count or
    density, and no additional people appear. Missing either guard is MAJOR.
 
@@ -176,11 +201,24 @@ V2. **Reference roles (`v2v.virtual_portrait_identity` for library assets).**
 V3. **Provider response.** Stop and report a rejected request. Preserve its
     input and request ID. Never modify or re-route the input to bypass the block.
 
+V4. **Restyle/motion visual preparation.** Apply
+    [visual-reference.md](../../seed-genjutsu/references/visual-reference.md)
+    when enabled: full source frame Image1, optional supplied Image2+ in the
+    still stage; original video, supplied Image1..N and selected scene ImageN+1
+    in the video stage (Image1 if no supplied refs). Missing user images are
+    not off; approved text defines the look without inventing targets/canon.
+    Check both complete combinations, frame lineage and actual still selection.
+    Prompt-only uses two blocks/pending evidence; default-on is not permission.
+    Explicit off/words-only/no-image-generation removes the still dependency.
+    Scene appearance never becomes first_frame, identity source, mask or motion
+    authority; source/target locks win. Changes invalidate dependent reviews
+    and native Draft promotion. Character binding order stays separate.
+
 ---
 
 ## Seedance 2.5 restyle
 
-Source skill: `seedance-restyle`.
+Source skill: `seed-genjutsu` (restyle mode).
 
 Apply the universal items, the [Seedance 2.5 reference items](checklist-seedance-25.md#references) and,
 for the edit route, Seedance 2.5 edit items 1, 2, 4 and 5. Edit item 3 is
@@ -208,8 +246,10 @@ unresolved and blocks execution; prompt-only text can still be reviewed.
    partial or conflicting style block is MAJOR.
 
 3. **Style-only reference (`restyle.style_reference_only`).** Style and
-   same-place environment imagery are optional; a words-only full-frame restyle
-   is valid. Review each selected style image only when present. Each style image
+   same-place environment imagery are optional. An explicitly words-only
+   full-frame restyle is valid on the off branch. Default full-scene preparation
+   is a distinct appearance role, not a style donor or environment-only plate.
+   Review each selected style image only when present. Each style image
    supplies only medium, palette, line, texture and light quality and excludes
    its subjects, layout and characters. A style image without that exclusion
    is MAJOR. Studio, artist or franchise names, or frames from copyrighted

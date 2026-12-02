@@ -85,14 +85,29 @@ def timing_contract_errors(document: object) -> list[str]:
 
 class SourceTimingContractsTests(unittest.TestCase):
     def documents(self) -> list[Path]:
-        paths = [SKILLS / "seedance-motion-recast" / "SKILL.md"]
+        paths = [SKILLS / "seed-genjutsu/references/motion-recast.md"]
         if ROOT.name in {"ark-director", "seed-marketing-studio"}:
             paths.append(SKILLS / "seedance-restoration" / "SKILL.md")
         if ROOT.name == "ark-director":
             paths.append(
-                SKILLS / "seedance-vfx-pipeline" / "references" / "recast-and-variants.md"
+                SKILLS / "seed-genjutsu" / "references" / "recast-and-variants.md"
             )
         return paths
+
+    def evaluation_sources(self) -> list[tuple[Path, str]]:
+        sources = []
+        for path in self.documents():
+            if path.name == "SKILL.md":
+                sources.append((path.parent / "evals/evals.json", ""))
+            elif path.stem == "motion-recast":
+                sources.append((path.parents[1] / "evals/evals.json", "motion-recast-"))
+        return sources
+
+    def test_recast_evaluations_remain_checked_after_owner_move(self) -> None:
+        self.assertIn(
+            (SKILLS / "seed-genjutsu/evals/evals.json", "motion-recast-"),
+            self.evaluation_sources(),
+        )
 
     def test_shipped_instructions_cover_all_timing_and_approval_branches(self) -> None:
         for path in self.documents():
@@ -162,18 +177,17 @@ class SourceTimingContractsTests(unittest.TestCase):
         self.assertTrue(timing_contract_errors(document + "\n## Source timing\n"))
 
     def test_evals_cover_fractional_tails_approval_and_failure_paths(self) -> None:
-        for path in self.documents():
-            if path.name != "SKILL.md":
-                continue
-            eval_path = path.parent / "evals" / "evals.json"
+        for eval_path, prefix in self.evaluation_sources():
             data = json.loads(eval_path.read_text())
-            self.assertEqual(data["skill_name"], path.parent.name)
+            skill = eval_path.parents[1].name
+            self.assertEqual(data["skill_name"], skill)
             cases = {case["id"]: case for case in data["evals"]}
             self.assertEqual(len(cases), len(data["evals"]))
             for case_id, clauses in EVAL_CLAUSES.items():
-                with self.subTest(skill=path.parent.name, case=case_id):
-                    self.assertIn(case_id, cases)
-                    case = cases[case_id]
+                identifier = f"{prefix}{case_id}" if prefix else case_id
+                with self.subTest(skill=skill, case=identifier):
+                    self.assertIn(identifier, cases)
+                    case = cases[identifier]
                     self.assertTrue(case["prompt"].strip())
                     self.assertEqual(case["files"], [])
                     assertions = " ".join(" ".join(case["assertions"]).lower().split())
@@ -183,16 +197,16 @@ class SourceTimingContractsTests(unittest.TestCase):
                     self.assertTrue(case["expected_output"].strip())
 
     def test_legacy_evals_no_longer_reward_destructive_recipes(self) -> None:
-        for path in self.documents():
-            if path.name != "SKILL.md":
-                continue
-            data = json.loads((path.parent / "evals" / "evals.json").read_text())
+        for eval_path, prefix in self.evaluation_sources():
+            data = json.loads(eval_path.read_text())
             for case in data["evals"]:
+                if prefix and not str(case["id"]).startswith(prefix):
+                    continue
                 text = " ".join(
                     (case["expected_output"] + " " + " ".join(case["assertions"])).lower().split()
                 )
                 for pattern in UNSAFE_RECIPES:
-                    with self.subTest(skill=path.parent.name, case=case["id"], pattern=pattern):
+                    with self.subTest(skill=eval_path.parents[1].name, case=case["id"], pattern=pattern):
                         self.assertNotRegex(text, pattern)
 
 

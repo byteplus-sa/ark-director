@@ -102,7 +102,7 @@ class PromptContractResourceTests(unittest.TestCase):
             ROOT / '.agents/contracts/performance-direction.md',
         ]
         for name in ('film-production', 'micro-drama', 'byteplus-katana',
-                     'seedance-vfx-pipeline', 'seedance-vfx-prompt',
+                     'seed-genjutsu',
                      'seedance-effects-studio', 'scene-board-sheet',
                      'seedream-storyboard', 'brief-intake',
                      'seed-audio-commercial', 'seed-audio-prompt',

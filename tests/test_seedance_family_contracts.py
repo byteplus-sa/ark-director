@@ -29,17 +29,17 @@ class FamilyContractTests(unittest.TestCase):
         self.assertIn("full new script", text)
 
     def test_partial_probes_are_optional_and_full_timing_is_preserved(self):
-        text = (SKILLS / "seedance-vfx-pipeline/SKILL.md").read_text()
+        text = (SKILLS / "seed-genjutsu/references/execution.md").read_text()
         self.assertNotIn("a 480p key-beat probe before each final", text)
         self.assertIn("explicit span and generation-scope approval", text)
-        reference = (SKILLS / "seedance-vfx-pipeline/references/recast-and-variants.md").read_text()
+        reference = (SKILLS / "seed-genjutsu/references/recast-and-variants.md").read_text()
         for term in ("fractional", "final word", "audio tail", "optional"):
             self.assertIn(term, reference)
         self.assertIn("words-only", reference)
 
     def test_restyle_route_and_image_budget_allow_words_only_requests(self):
         reference = (
-            SKILLS / "seedance-vfx-pipeline/references/recast-and-variants.md"
+            SKILLS / "seed-genjutsu/references/recast-and-variants.md"
         ).read_text()
         restyle_route = next(
             line for line in reference.splitlines() if line.startswith("| Restyle |")
@@ -84,10 +84,10 @@ class FamilyContractTests(unittest.TestCase):
                 19: ("5.125", "5.600", "tail", "approval"),
                 20: ("shorter", "offsets", "unchanged", "approval"),
             },
-            "seedance-vfx-pipeline": {
-                5: ("strict", "words-only", "same place", "fractional", "denied"),
-                6: ("unresolved", "no probe", "unknown", "prompt-only"),
-                7: ("optional", "environment", "selected", "photographic"),
+            "seed-genjutsu": {
+                "execution-5": ("strict", "words-only", "same place", "fractional", "denied"),
+                "execution-6": ("unresolved", "no probe", "unknown", "prompt-only"),
+                "execution-7": ("optional", "environment", "selected", "photographic"),
             },
         }
         for name, cases in cases_by_skill.items():
@@ -106,7 +106,7 @@ class FamilyContractTests(unittest.TestCase):
 
     def test_authored_evals_include_failure_and_scope_cases(self):
         for name in ("film-production", "template-factory", "seedance-motion-design",
-                     "seedance-ai-avatar", "seedance-vfx-pipeline"):
+                     "seedance-ai-avatar", "seed-genjutsu"):
             with self.subTest(skill=name):
                 document = json.loads((SKILLS / name / "evals/evals.json").read_text())
                 cases = document["evals"]

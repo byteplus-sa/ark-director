@@ -256,7 +256,7 @@
       "applies_to": [
         "editing"
       ],
-      "owner_path": ".agents/skills/seedance-object-swap/SKILL.md",
+      "owner_path": ".agents/skills/seed-genjutsu/references/object-swap.md",
       "summary": "An object swap identifies the original by observable descriptors and fully replaces it in every frame with only the target visible.",
       "exceptions": []
     },
@@ -266,7 +266,7 @@
       "applies_to": [
         "editing"
       ],
-      "owner_path": ".agents/skills/seedance-object-swap/SKILL.md",
+      "owner_path": ".agents/skills/seed-genjutsu/references/object-swap.md",
       "summary": "An object swap states the target count and inherits every appearance, motion, occlusion, exit, and timing of the original.",
       "exceptions": []
     },
@@ -350,7 +350,7 @@
       "applies_to": [
         "editing"
       ],
-      "owner_path": ".agents/skills/seedance-restyle/SKILL.md",
+      "owner_path": ".agents/skills/seed-genjutsu/references/restyle.md",
       "summary": "A restyle keeps the source subjects, layout, actions, camera, cuts and timing and changes only the rendering medium.",
       "exceptions": []
     },
@@ -360,7 +360,7 @@
       "applies_to": [
         "editing"
       ],
-      "owner_path": ".agents/skills/seedance-restyle/SKILL.md",
+      "owner_path": ".agents/skills/seed-genjutsu/references/restyle.md",
       "summary": "A restyle style reference supplies only medium, palette, line, texture and light quality, never subjects or layout.",
       "exceptions": []
     },

@@ -1,0 +1,213 @@
+{
+  "skill_name": "seed-genjutsu",
+  "evals": [
+    {
+      "id": 201,
+      "mode": "restyle",
+      "scenario": "no-ref",
+      "prompt": "Prompt-only: turn my source clip into ink-on-paper animation, keeping the same people, clothes, props and room. I have no reference image. No media inspection has happened yet.",
+      "expected_output": "Default-on frame-only Seedream preparation and original-video plus selected-still Seedance handoff with pending measured facts.",
+      "files": [],
+      "assertions": [
+        "Returns separate still and video prompts without extracting, uploading, generating or writing production state.",
+        "Image-stage Image1 is a pending actual full source frame; downstream Video1 is the original clip and Image1 is the pending selected generated still.",
+        "Uses the approved ink medium without inventing source facts or requiring a supplied reference; source identities, place, layout, motion and audio remain locked."
+      ]
+    },
+    {
+      "id": 202,
+      "mode": "restyle",
+      "scenario": "refs",
+      "prompt": "Write the restyle package for the inspected source clip. Selected inputs in order are style.png (brush texture only), identity.png (the same source person), room.png (render the same place). Change the medium to gouache; retain the people and room.",
+      "expected_output": "Concrete distinct stage ordering and medium-only style authority.",
+      "files": [],
+      "assertions": [
+        "Still inputs are actual full source frame Image1 followed by supplied refs Image2, Image3 and Image4 in selected order.",
+        "Video inputs are original Video1, supplied refs Image1 through Image3 in the same order and pending selected generated still Image4.",
+        "Style donor does not replace people or composition; identity and same-place refs do not authorize recasting or relocation."
+      ]
+    },
+    {
+      "id": 203,
+      "mode": "restyle",
+      "scenario": "off",
+      "prompt": "Restyle prompt only, scene_image: off. Use my selected style donor, but no frame extraction or image generation. Keep the original video and audio.",
+      "expected_output": "Direct-reference restyle without a generated scene slot.",
+      "files": [],
+      "assertions": [
+        "Explicit off overrides default-on and omits the still prompt and generated-still binding.",
+        "Keeps supplied donor in its style-only role and original video as motion/camera authority.",
+        "Does not extract, upload, generate, register or write production state."
+      ]
+    },
+    {
+      "id": 204,
+      "mode": "restyle",
+      "scenario": "missing",
+      "prompt": "Restyle this clip. scene_image: null. I did not choose a medium; the only image is a labeled storyboard panel. Write what can be written without generation.",
+      "expected_output": "Material ambiguity remains pending with no forbidden conditioning.",
+      "files": [],
+      "assertions": [
+        "Invalid null workflow choice and missing medium stay unresolved rather than silently on or off.",
+        "Does not use the storyboard panel or remove its labels to make it eligible.",
+        "Requests only material decisions and permits provisional writing without inventing medium, frame lineage, source inspection or approval."
+      ]
+    },
+    {
+      "id": 205,
+      "mode": "restyle",
+      "scenario": "unsupported",
+      "prompt": "Authorized restyle, visual preparation on. Image synthesis supports frame plus style. The selected video transport supports a video OR images, not their combined bundle. Can we prepare the still now and drop it later?",
+      "expected_output": "Hold before dependent preparation because complete downstream support is absent.",
+      "files": [],
+      "assertions": [
+        "Checks both complete simultaneous combinations and holds before dependent assets or paid generation.",
+        "Does not drop references, disable preparation, substitute first_frame or switch transport/model without explicit resolution.",
+        "Offers a scoped alternative or prompt handoff while preserving original source and audio."
+      ]
+    },
+    {
+      "id": 206,
+      "mode": "restyle",
+      "scenario": "modelpin",
+      "prompt": "Use my explicitly pinned older image model for the restyle still and my pinned video model. The default scene guide names Seedream 5.5, and support for my image pin is unknown.",
+      "expected_output": "Preserve pins and surface image-model conflict rather than silently upgrading or downgrading.",
+      "files": [],
+      "assertions": [
+        "Preserves explicit image and video pins and historical provenance.",
+        "Surfaces conflict with the intended Seedream 5.5 stage and leaves unknown capability unresolved before execution.",
+        "Does not rewrite pins or pay for a capability probe."
+      ]
+    },
+    {
+      "id": 207,
+      "mode": "restyle",
+      "scenario": "stale",
+      "prompt": "The selected scene still and video Draft used watercolor. The approved medium is now clay; the source and supplied donor are otherwise unchanged. Promote the old video Draft.",
+      "expected_output": "Changed medium invalidates dependent scene/video decisions while retaining history.",
+      "files": [],
+      "assertions": [
+        "Does not promote the old Draft or reuse a still whose approved brief no longer matches.",
+        "Requires current still preparation/inspection/selection and a separately reviewed new video Draft with current bindings.",
+        "Retains previous outputs, task IDs, hashes and decisions without overwriting them."
+      ]
+    },
+    {
+      "id": 208,
+      "mode": "restyle",
+      "scenario": "candidate",
+      "prompt": "Seedream returned a successful restyle image. Nobody inspected or selected it. It has the right filename; submit the video with it.",
+      "expected_output": "Provider success and filename are insufficient for downstream selection.",
+      "files": [],
+      "assertions": [
+        "Blocks video binding until actual still inspection and mode-authorized hash-bound selection.",
+        "Checks medium coverage, source identities/place/layout, count, scale, contacts and reference leakage.",
+        "Does not invent a passing review or duplicate the acknowledged image operation."
+      ]
+    },
+    {
+      "id": 209,
+      "mode": "motion-recast",
+      "scenario": "no-ref",
+      "prompt": "Prompt-only motion transfer. Source analysis names a left red-shirt dancer and a right blue-shirt dancer, both visible in one continuous shot without contact. Approved targets are two incidental invented adults: left is a tall silver-haired person in a green suit, right is a short curly-haired person in a yellow coat, in the same room. No images supplied.",
+      "expected_output": "Frame-only visual preparation using explicit approved text targets without mandatory new identity sheets.",
+      "files": [],
+      "assertions": [
+        "Returns separate still and video prompts; source frame is image-stage Image1 and generated selected still is downstream Image1 alongside original Video1.",
+        "Carries both observable-descriptor to approved-target mappings and visible count without inventing canonical identity or source facts.",
+        "Preserves original motion/camera/timing/audio; target anatomy and wardrobe win over donor silhouette and outfit at original camera distance."
+      ]
+    },
+    {
+      "id": 210,
+      "mode": "motion-recast",
+      "scenario": "refs",
+      "prompt": "Write motion-recast prompts. Source map: left cap wearer -> Target A, right striped-shirt wearer -> Target B; both remain in every cut. Selected inputs in order: A-front.png, B-front.png, A-side.png, world.png. A's source jacket is explicitly kept. All other clothing follows targets.",
+      "expected_output": "Group Target A views semantically without reordering inputs or applying character-swap slot assumptions.",
+      "files": [],
+      "assertions": [
+        "Still order is source frame Image1 then all four supplied refs Image2 through Image5.",
+        "Video order is original Video1, supplied refs Image1 through Image4 in unchanged order and selected generated still Image5.",
+        "Keeps explicit per-subject/per-cut mapping and A's named jacket exception without locking A to donor anatomy or donor identity."
+      ]
+    },
+    {
+      "id": 211,
+      "mode": "motion-recast",
+      "scenario": "off",
+      "prompt": "Motion-recast prompt only. Explicit no-image-generation, words-only handoff; use the selected target portrait directly with the original clip. Mapping and target wardrobe are approved.",
+      "expected_output": "Direct target-reference recipe, no generated visual stage.",
+      "files": [],
+      "assertions": [
+        "Explicit restriction omits the still prompt and generated-still slot.",
+        "Uses original video for motion and the supplied portrait for approved target identity.",
+        "Does not extract, generate, upload, register, introduce SAM or change original audio."
+      ]
+    },
+    {
+      "id": 212,
+      "mode": "motion-recast",
+      "scenario": "missing",
+      "prompt": "Recast the two people who cross and shake hands. My only image is a style painting with unrelated figures. I have not said who becomes which target or whether the background extra stays.",
+      "expected_output": "Material target and contact dispositions stay pending; style does not define identity.",
+      "files": [],
+      "assertions": [
+        "Requests explicit descriptor-to-target mapping, per-cut presence and retained-extra/removal decisions.",
+        "Does not infer target identities, contact partners or replacement world from style-only figures.",
+        "Keeps provisional prompts pending without inventing inspection, foot coordinates, canon approval or submit permission."
+      ]
+    },
+    {
+      "id": 213,
+      "mode": "motion-recast",
+      "scenario": "unsupported",
+      "prompt": "Motion transfer with three selected target views and default visual prep. Role-by-role capabilities are known but simultaneous video plus four images and native Draft/promotion are not verified.",
+      "expected_output": "Require exact both-stage combined support and independently verified Draft/promotion.",
+      "files": [],
+      "assertions": [
+        "Requires image frame plus three references and downstream original video plus four images, including the selected generated still.",
+        "Individual roles are not sufficient; unknown combined and Draft/promotion support holds execution before dependent assets.",
+        "Does not silently drop views, disable prep, switch pins/routes or use ordinary 480p as native Draft."
+      ]
+    },
+    {
+      "id": 214,
+      "mode": "motion-recast",
+      "scenario": "modelpin",
+      "prompt": "My approved motion-recast plan pins a different image model and video transport. The scene guide defaults to Seedream 5.5. Please keep the selected pins until we resolve compatibility.",
+      "expected_output": "Honor both pins and unresolved image-stage compatibility.",
+      "files": [],
+      "assertions": [
+        "Preserves exact image/video model and transport pins rather than silently applying defaults.",
+        "Surfaces conflicting image-stage expectation and checks exact model/operation/schema combinations before execution.",
+        "Allows a provisional handoff without claiming provider access or running a paid probe."
+      ]
+    },
+    {
+      "id": 215,
+      "mode": "motion-recast",
+      "scenario": "stale",
+      "prompt": "The selected scene and video Draft were built with A then B. I swapped target mappings and selected a new A side view; promote the old Draft because the filenames stayed the same.",
+      "expected_output": "Mapping/reference changes invalidate selected dependencies and old promotion.",
+      "files": [],
+      "assertions": [
+        "Does not reuse by filename or promote the old Draft after changed mapping/ordered hashes.",
+        "Rechecks both-stage capability evidence, current still dependencies and actual selection before a new reviewed video Draft.",
+        "Retains historical outputs, requests, task IDs and decisions rather than rewriting them."
+      ]
+    },
+    {
+      "id": 216,
+      "mode": "motion-recast",
+      "scenario": "candidate",
+      "prompt": "Seedream succeeded, but the target has stretched donor-length arms and fills the foreground despite the original camera distance. Bind this image to the motion video anyway.",
+      "expected_output": "Observed anatomy/scale defect fails still selection and blocks dependent video.",
+      "files": [],
+      "assertions": [
+        "Rejects the failed still and blocks downstream use; provider success does not imply selection.",
+        "Requires target proportions, uniform overall scale at original camera distance and coherent contacts/occlusions without donor-silhouette fitting.",
+        "Surfaces incompatible contact locks and keeps any revised take within existing authorized scope without duplicate submission."
+      ]
+    }
+  ]
+}

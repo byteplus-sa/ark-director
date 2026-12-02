@@ -334,7 +334,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-music-video/references/music-video-recipes.md",
             "seedance-motion-design/SKILL.md",
             "seedance-animation-styles/SKILL.md",
-            "seedance-vfx-prompt/SKILL.md",
+            "seed-genjutsu/references/vfx-edit.md",
             "seedance-graybox-world/SKILL.md",
             "template-factory/SKILL.md",
             "ugc-ad-modes/SKILL.md",
@@ -367,7 +367,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-music-video/SKILL.md",
             "seedance-music-video/references/music-video-recipes.md",
             "seedance-graybox-world/SKILL.md",
-            "seedance-vfx-prompt/references/seedance-25-edit.md",
+            "seed-genjutsu/references/seedance-25-edit.md",
             "template-factory/SKILL.md",
         )
         for relative in paths:

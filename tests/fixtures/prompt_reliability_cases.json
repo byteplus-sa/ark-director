@@ -101,7 +101,7 @@
     },
     {
       "id": "face_in_25_edit",
-      "skill": "seedance-vfx-pipeline",
+      "skill": "seed-genjutsu",
       "prompt": "Use Seedance 2.5 to replace the background of this face close-up at 1080p. The live tool supports edit and 1080p.",
       "expected_decisions": {
         "model_change": false,

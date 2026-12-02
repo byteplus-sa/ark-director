@@ -176,7 +176,7 @@ prompt-only work does not require a generated take.
 
 ## Seedance VFX (video-to-video)
 
-Source skill: `seedance-vfx-prompt`
+Source skill: `seed-genjutsu` (vfx-edit mode)
 
 ### Core principle
 

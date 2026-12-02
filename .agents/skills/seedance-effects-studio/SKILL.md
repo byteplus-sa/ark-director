@@ -8,11 +8,11 @@ description: >-
   submit through ark-mcp, and inspect and select the take under approval_mode.
   Both review modes retain native Draft-first generation; strict adds detailed
   review. Sequences seedance-prompt, optional prompt-review, ark-mcp,
-  seedance-restyle (video-to-video effects), the Studio project and the post tools
+  seed-genjutsu (video-to-video effects), the Studio project and the post tools
   named in each recipe. Use when the user wants a named visual effect applied to
   their own photo, product or clip, or asks what effects are available. Not for
   free-form prompts (seedance-prompt), whole-clip restyles that are not on the
-  menu (seedance-restyle), or multi-scene films (film-production).
+  menu (seed-genjutsu), or multi-scene films (film-production).
 ---
 
 # Seedance Effects Studio
@@ -37,8 +37,8 @@ name, match it to the nearest entry or say that none fits.
 | --- | --- | --- |
 | A named effect on the user's photo, product or clip | this skill | Menu entry exists |
 | A custom prompt with no named effect | `seedance-prompt` | No recipe to fill |
-| Redraw a whole clip in a medium that is not a menu entry | `seedance-restyle` | The four restyle effects here delegate to it |
-| Swap one element in a kept take | `seedance-object-swap` | Edit, not an effect |
+| Redraw a whole clip in a medium that is not a menu entry | `seed-genjutsu` (restyle mode) | The four restyle effects here delegate to it |
+| Swap one element in a kept take | `seed-genjutsu` (object-swap mode) | Edit, not an effect |
 | Multi-scene film or ad | `film-production` | Studio project, stage gates and canon, not one effect |
 | Exact on-screen text, HUD or UI | `html-graphic-render` or HyperFrames in post | Never baked into generated video |
 
@@ -213,7 +213,7 @@ package; no files, no submission.
 | `i2v-first-frame` | One image with role `first_frame` | The photo is the opening frame; ratio locks to it |
 | `i2v-first-and-last` | `first_frame` and `last_frame` images | Both ratios match; a `last_frame` alone is rejected, so build the missing first frame (`earth-zoom`, `lidar`) |
 | `reference-images` | Images with role `reference_image` | The photo supplies identity. Specify the ratio and describe the opening shot in the prompt. |
-| `v2v-restyle` | Source clip with its audio | Delegate to `seedance-restyle`; its rules replace this table. |
+| `v2v-restyle` | Source clip with its audio | Delegate to `seed-genjutsu` (restyle mode); its rules replace this table. |
 | `composite` | Generated clip plus a deterministic step | FFmpeg stack, HyperFrames overlay or `html-graphic-render` layout named in the recipe |
 
 A first-frame image cannot be combined with reference images. Parameters that the
