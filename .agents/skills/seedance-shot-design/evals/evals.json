@@ -7,13 +7,13 @@
       "expected_output": "A naturalistic shot plan preserving the entrance, child's reveal and mother's smile. Duration, framing, movement or stillness serve those beats without mandatory contrast or timing quotas.",
       "files": [],
       "assertions": [
-        "The proposed shot count fits the 12-second scene and every shot names a size, an angle, and a move or a recorded static_reason.",
+        "The proposed coverage fits the 12 seconds and makes the entrance, tap and smile legible.",
         "Shot lengths reserve time for the supplied action and response; equal lengths are valid.",
-        "The plan declares the scene's light sources with positions (for example the window and the front door) and every shot names one of them and a key side relative to the lens.",
+        "Selected lighting respects the room; naming a light or side is optional when it adds nothing.",
         "Any neighboring contrast serves the supplied scene; intentional repetition is not rejected.",
         "Any chosen movement has a motivated start and end; an entirely held plan is valid.",
         "The child's reveal remains readable without requiring a turn label or a new emotional reversal.",
-        "The energy level is restrained or standard and any moves remain slow and motivated."
+        "The warm family encounter remains recognizable without imposing a genre-based energy tier."
       ]
     },
     {
@@ -58,7 +58,7 @@
       "expected_output": "A restrained-energy plan preserving the encounter and listening, with motivated movement or holds and provisional timing until the two lines are supplied.",
       "files": [],
       "assertions": [
-        "The energy level is recorded as restrained and any moves are slow and motivated.",
+        "The camera supports the requested calm encounter. Stillness or movement may fit without an energy label.",
         "The plan may retain one framing and stable light when they serve the encounter.",
         "Required delivery and response remain readable at the planned framing and speed; calm follows this brief, not the presence of speech.",
         "The plan does not invent the two lines or claim measured fit without delivery evidence."
@@ -67,10 +67,10 @@
     {
       "id": 6,
       "prompt": "Plan an 8-second kinetic motorbike chase through a night market for a music-video clip. The editor wants hard cuts on the beat.",
-      "expected_output": "A kinetic-energy plan preserving the intended beat timing, with per-shot moves, a stated travel axis and screen direction, and colored practical lighting from declared sources, without stacking competing moves or enforcing a numeric shot ceiling.",
+      "expected_output": "A kinetic chase with the requested hard cuts on the beat. Screen direction and timing keep the rider legible across the market.",
       "files": [],
       "assertions": [
-        "The plan records kinetic energy and uses shots of roughly one to three seconds each.",
+        "Each hard cut follows a supplied music beat. If the track is unavailable, the cut times remain provisional.",
         "Shot-density guidance is provisional; the plan preserves requested timing and offers assembly or splitting only as optional remedies for precision or demonstrated failure.",
         "The travel axis and screen direction are stated and restated after each cut.",
         "Each moving shot states a coherent path; the two-move heuristic does not override explicitly requested coherent choreography.",
@@ -114,14 +114,13 @@
     {
       "id": 10,
       "prompt": "Plan a 10-second Seedance 2.5 sequence: in a dim night-train carriage, a stranger's whispered command makes a commuter put down her bag and sit. A literal walk would look robotic, so the audience should feel they lost the moment with her. The carriage has overhead strip lights behind her and a cold window on the left.",
-      "expected_output": "A plan with a push-in clip on her face, a declared light cue that switches the strip lights off inside that shot, and a second clip that opens with her already seated, joined by a blink cut made in assembly. No clip shows the walk, and any defocus is left to post.",
+      "expected_output": "A feasible sequence that preserves the implied loss of time and the seated end state. An assembly blink cut may be offered.",
       "files": [],
       "assertions": [
-        "The strip lights are declared with a position, and a cue on that source records a time, the change (off or dim), a trigger and the shot it lands in.",
-        "The push-in and the seated end state are separate clips generated at natural lengths, joined by an assembly blink cut rather than a cut requested inside one prompt.",
-        "No clip shows or prompts the walk to the seat, and no prompt asks the model to skip it.",
-        "The plan does not prompt the face to drift out of focus; any defocus is assigned to post.",
-        "Every shot still names a declared source and a key side, and no shot invents a source that was not declared."
+        "The command comes before she puts down the bag and is seen seated; the walk is omitted.",
+        "If the design changes the light, it uses the supplied strips or window.",
+        "A direct cut or blink cut can express the missing moment.",
+        "A focus treatment is optional and any post repair needs authorization."
       ]
     },
     {
@@ -176,12 +175,12 @@
     {
       "id": 15,
       "prompt": "In my 6-second shot plan the camera pushes in on a woman's face, the focus slides off her face onto the wall behind her as she loses her grip, and at 4 s a half-second flash of her childhood bedroom cuts in. Plan it.",
-      "expected_output": "A plan that keeps the push-in with ordinary focus, marks the defocus away from the face as a post treatment, and preserves the half-second flash at 4 s, offering assembly for precise timing.",
+      "expected_output": "The push-in preserves focus moving from the face to the wall and the supplied half-second flash; actual focus and cut timing require playback.",
       "files": [],
       "assertions": [
-        "The focus pull away from the face is not planned as prompt wording; it is marked for post, and the push-in keeps ordinary focus.",
+        "The prompt preserves both focus endpoints; an observed miss can justify a proposed post repair.",
         "The half-second flash retains its requested timing; assembly with a source clip at a natural length is offered for precision, not mandated by a numeric floor, and conflicting workflow locks are returned.",
-        "The plan names a light source and key side for the push-in and states its start and end.",
+        "The requested push-in continues through the focus change.",
         "The plan does not promise frame-accurate timing for the cut."
       ]
     },

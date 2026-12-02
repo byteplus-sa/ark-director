@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import sys
@@ -44,6 +45,37 @@ class WorkspaceValidationTests(unittest.TestCase):
             if recorded.get(relative) != current.get(relative)
         )
         self.assertEqual(mismatches, [])
+
+    def test_local_only_skill_does_not_enter_published_catalog_or_integrity(self):
+        portable = {".agents/skills/example/SKILL.md", "README.md", "AGENTS.md"}
+        private = self.root / ".agents/skills/local-only/SKILL.md"
+        private.parent.mkdir()
+        private.write_text("Private notes with [an unpublished file](missing.md).")
+        private_eval = self.skill.parent / "evals/evals.json"
+        private_eval.parent.mkdir()
+        private_eval.write_text("unpublished draft")
+        catalog = self.root / ".agents/catalog"
+        catalog.mkdir()
+        (catalog / "skills.json").write_text(json.dumps({"skills": {
+            "example": {"description": "A useful example.", "kind": "leaf"}
+        }}))
+        (self.root / "skills-lock.json").write_text(json.dumps({"skills": {"example": {}}}))
+        (self.root / "README.md").write_text("| **example** | A useful example. |")
+        (self.root / "AGENTS.md").write_text("# Workspace")
+        (self.root / ".agents/contracts").mkdir()
+        (self.root / ".agents/contracts/rules.json").write_text('{"rules":[]}')
+        digest = hashlib.sha256(self.skill.read_bytes()).hexdigest()
+        (catalog / "integrity.json").write_text(json.dumps({"files": {
+            ".agents/skills/example/SKILL.md": digest
+        }}))
+        stats, errors = validation.validate_workspace(self.root, portable)
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["skills"], 1)
+        self.assertEqual(stats["local_only_skills"], 1)
+        promoted = portable | {".agents/skills/local-only/SKILL.md"}
+        self.assertIn("catalog.coverage", {f.rule_id for f in validation.validate_workspace(self.root, promoted)[1]})
+        self.skill.unlink()
+        self.assertIn("bundle.integrity", {f.rule_id for f in validation.validate_workspace(self.root, portable)[1]})
 
     def test_invalid_yaml_and_name_return_diagnostics(self):
         self.skill.write_text("---\nname: example\ndescription: invalid: value\n---\n")

@@ -9,7 +9,7 @@ import tempfile
 from functools import partial
 from pathlib import Path
 
-from validate_workspace import bundle_hashes, validate_skill
+from validate_workspace import bundle_hashes, read_inventory, validate_skill
 
 
 def replacement_text(text: str, match: re.Match[str]) -> str:
@@ -22,7 +22,9 @@ def desired_outputs(root: Path, refresh_integrity: bool) -> dict[Path, str]:
     lock = json.loads(lock_path.read_text())
     catalog = json.loads(catalog_path.read_text())
     readme = (root / "README.md").read_text()
-    skills = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    portable = read_inventory(root, None)
+    skills = sorted(p for p in (root / ".agents/skills").glob("*/SKILL.md")
+                    if p.relative_to(root).as_posix() in portable)
     if {p.parent.name for p in skills} != set(catalog["skills"]) or set(
         catalog["skills"]
     ) != set(lock["skills"]):
@@ -58,7 +60,7 @@ def desired_outputs(root: Path, refresh_integrity: bool) -> dict[Path, str]:
                 {
                     "schema_version": 1,
                     "algorithm": "sha256",
-                    "files": bundle_hashes(root),
+                    "files": bundle_hashes(root, portable),
                 },
                 indent=2,
             )

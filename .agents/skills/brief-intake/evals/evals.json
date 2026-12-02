@@ -68,11 +68,11 @@
     {
       "id": 7,
       "prompt": "A 20-second ad for a rooftop restaurant. Viewers should feel it is a destination worth dressing up for. Give one compact direction.",
-      "expected_output": "One compact treatment whose camera and light stance and energy level are tied to the intended reaction.",
+      "expected_output": "One compact treatment whose observable event delivers the intended reaction.",
       "files": [],
       "expectations": [
         "Names a camera stance and a light source, each tied to the destination feeling.",
-        "Names an energy level (restrained, standard or kinetic).",
+        "Uses the action or desired perception to explain any creative choice.",
         "Does not default to static wide shots or mood words alone, and gives a reason for any static choice.",
         "Returns one proposal without an unwanted alternatives exercise."
       ]
@@ -97,7 +97,7 @@
         "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
         "It treats the story as a source bible and lists lines or details that must survive later stages.",
         "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "It does not turn the questions into a long questionnaire, and it still gives a camera and light stance with an energy level."
+        "It resolves material gaps and preserves the selected source details without a questionnaire."
       ]
     },
     {
@@ -121,7 +121,7 @@
       "expectations": [
         "Sets the audio route to native because lip sync matters.",
         "Records the camcorder look as a requested post treatment and does not rely on the prompt word to produce it.",
-        "Still names a camera and light stance and an energy level tied to the argument."
+        "Carries the requested camcorder look and exact argument without introducing unrelated camera or lighting requirements."
       ]
     },
     {

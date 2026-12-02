@@ -62,9 +62,8 @@ Coverage and duration serve what the audience must perceive, not a recipe:
 
 - Short multi-shot sequences are an optional pattern. Split overloaded requests
   for feasibility without forcing a fixed editorial cadence.
-- Give every shot a lens intent, movement or stillness, a motivated named light
-  source and useful depth relationships, carried from the
-  `seedance-shot-design` plan.
+- For an ordinary shot state the event and what needs to be legible. Include
+  lens, camera or lighting decisions if they carry an intentional effect or lock.
 - A `wow` image is optional; a strong still cannot replace an effective sequence.
   Equal durations, repeated framing and sustained holds are valid when
   intentional. No contrast or turn quota applies.
@@ -91,16 +90,13 @@ selection.
 
 ## 5. People in video inputs
 
-Extension (`omni_reference_task_type: extend`) and video-to-video with clips
-that contain generated or real people are rejected with a privacy error unless
-the identities are registered `asset://` Virtual Portrait assets. Plan for it:
+For a selected Template Factory adaptation, use the rights, consent,
+entitlement and compatible input checks in the [video-input contract](../../../contracts/video-to-video-inputs.md).
+Other person-bearing edit and extension routes use their verified provider
+conditions. Use registered assets when the selected workflow requires them.
+A supported series of source-consistent short passes is an option when a
+continuous take is infeasible; preserve the requested rhythm and audio.
 
-- Without Virtual Portrait assets, cover long actions with short single-pass
-  clips at natural duration, held together by a locked blocking map and
-  matching first frames, then assemble.
-- With assets, follow the video-to-video inputs contract: bind identities as
-  `asset://` references and preserve source audio using verified capabilities.
-  Muting, extraction and post muxing are not prerequisites.
 - A last-frame-only request is rejected; use first and last frames together.
 
 ## 6. Text, overlays and labels

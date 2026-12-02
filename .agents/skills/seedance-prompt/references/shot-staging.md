@@ -25,10 +25,9 @@ container. State the camera path or hold for the continuous take.
 | One continuous take | Stage | In the take's camera path, ordered by space and event |
 | A held reaction or a static-by-design format | Single shot | In one stated hold with its reason recorded |
 
-The six-part formula requires only Subject and Action to be valid. A narrative
-shot is not finished at that minimum: its Camera and light source are craft
-requirements, and a missing camera line leaves the model free to pick the
-flattest default.
+For an ordinary shot, state the event, source locks and what the audience must
+see or hear. Include camera, lens and lighting choices when they serve the brief.
+A sustained observation can work without additional axes.
 
 ## Building a spot from sequences
 
@@ -81,7 +80,7 @@ Rules:
    timing and start/end states; return competing directions rather than
    dropping a move by count. Check the clip's total duration and required
    readability without enforcing a numeric shot ceiling.
-3. Name the scene's light sources once, then give each shot a source and a key
+3. When light is an intentional control, name its sources and relevant key
    side. A cut may retain or change the viewed side of a source; only a stated
    event adds a source. Never introduce an undeclared source for variety.
 4. Describe an action once, in the shot where it happens. Do not repeat it in the
@@ -103,10 +102,9 @@ confirmed project axis appears in the shot lines or carries a scene override.
 Storyboard grids and blockout images are planning aids; the plan's facts go in
 the prompt text.
 
-When no plan exists and the shot is not static by design, write the plan first
-or return the prompt as a draft with the missing camera and light decisions
-labelled. Do not pad the Camera slot with unrequested competing presets; fill it
-from the plan or the user's request.
+When no plan exists, author the shot directly from the brief. Choose specific
+coverage for an actual readability problem, a creative proposal or a named
+treatment. Omit unused preset slots.
 
 ### Visual style composition
 
@@ -185,8 +183,7 @@ button. Light: street daylight at the door, cooler lobby fill at the end.
 
 Before submitting a cutting clip, confirm:
 
-1. Every shot line carries size, angle, a move or a recorded static hold, and a
-   light fact from a declared source, matching the shot plan.
+1. Each shot makes its event, relevant source locks and any chosen coverage readable.
 2. The shot count and lengths fit the duration and required readability; a single shot
    across a long clip is a recorded one-take or hold choice.
 3. Every spoken line fits inside its shot with the speech budget above.

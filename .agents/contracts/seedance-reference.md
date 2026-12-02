@@ -7,7 +7,7 @@ they are prompt-composition only and never call the API themselves.
 
 | Axis | Skill | Notes |
 |---|---|---|
-| Shot plan: coverage, per-shot camera, lens intent and light | `seedance-shot-design` | Derives duration and coverage from intended perception; contrast, angle range, equal timing and sustained holds are choices, not quotas. The preset skills below resolve each decision into canonical wording |
+| Shot plan: coverage, per-shot camera, lens intent and light | `seedance-shot-design` | Derives duration and coverage from intended perception; contrast, angle range, equal timing and sustained holds are choices, not quotas. Use a matching specialist when precision matters |
 | Camera movement & camera styles | `seedance-camera-presets` | Named or custom paths, compatible components and ordered style transitions; move simplicity is a heuristic, not a cap on requested or delegated choreography |
 | Lens / focal length / aperture / sensor | `seedance-lens-presets` | Always pairs numeric optics with the visible result; resolve requested 4K against current model capabilities |
 | Lighting | `seedance-lighting-presets` | Causal lighting presets; emit both the Seedream `Lighting:` recipe (elements) and the Seedance visual-style phrase so image + video share one lighting intent |
@@ -22,7 +22,7 @@ they are prompt-composition only and never call the API themselves.
 | Music video | `seedance-music-video` | Song-first Seedance prompts: format (performance/narrative/conceptual/lyric/visualizer/hybrid), song-section map, beat/cut-density contract, audio-first lip-sync, and a brief-led treatment with optional genre ingredients |
 | Original music / vocal master, audio-first track | `seed-audio-prompt`, `seed-audio-commercial` | Seed Audio prompt structure (T2A/TA2A) and commercial full-soundscape composition for an original music or vocal master |
 | Production design: sets, props and locations with an emotional function | `seedream-location-asset`, `seedream-prop-asset` | The element manifest's optional `emotional_function` (see element identification) turns a feeling into visible design: fit, scale, height, pattern, age; a counterpoint location states a world rule |
-| Editorial structure: intercut, ellipsis, inserts | `seedance-pacing-presets`, `seedance-shot-design` | Blink cuts, intercuts and vision flashes are assembly-only cuts: each side is generated at a natural length and cut in post; the scene's shot plan records them. A defocus that leaves the subject soft is also a post effect |
+| Editorial structure: intercut, ellipsis, inserts | `seedance-pacing-presets`, `seedance-shot-design` | Blink cuts, intercuts and vision flashes are assembly-only cuts: each side is generated at a natural length and cut in post; the scene's shot plan records them. Preserve the requested focus shift and inspect the result before proposing an authorized post repair |
 | Sonic motif and voice treatment | `seed-audio-prompt` | A recurring sound for a power or ordeal (layered voice, abrasive drone, solo vocal) with one curve keyed to the scene's beats |
 | Storyboard, full multi-scene production | `seedream-storyboard`, `scene-board-sheet`, `film-production` | Boards are planning and review artifacts, never Seedance references (`board.animatic_review_only`): their staging goes into prompt text. Scene boards run at L1, L2 (default) or L3 per scene, repair failed panels by editing, and assemble into a sheet and animatic; `film-production` orchestrates across scenes |
 
@@ -46,28 +46,18 @@ Review applicable `acting.plan_bound` and `fight.readable_exchange` checks.
 Take and assembly review inspect critical responses in actual playback and
 listening; camera fidelity alone does not establish acting quality.
 
-Narrative, ad, micro-drama, music-video and showcase shots get a shot plan by
-default: size, angle, camera move, lens intent and light source per shot, from
-`seedance-shot-design`. Resolve each planned choice through the matching preset
-skill, or load a preset directly when the user names a concrete axis ("dolly in
-on her face", "teal and orange grade", "Rage at medium intensity", "bullet-time
-slow-mo"). A user-confirmed lock always wins; the plan fills the gaps.
+Use the general prompt writer directly for an ordinary shot. Record what happens,
+which source facts or decisions are locked and how the viewer will recognize the
+outcome. Plain-language timing and framing are enough. A sustained two-shot
+needs no lookup. Select shot design for requested coverage, difficult spatial
+relationships or an observed failure. A named compound camera path may need a
+camera specialist. Creative delegation also allows the agent to propose a useful
+technique. A user-confirmed lock always wins.
 
-A preset adds control (timing, holds, a named variant), not the effect itself:
-plain wording already produces a light going off or a lunge, and a timed light
-cue on a declared source is honoured closely. Load a preset when the plan or
-the user names that axis; do not stack presets to make a flat clip dynamic.
-For flat acting, inspect the scene, performance plan, submitted prompt, actual
-take and edit before diagnosing the cause. More camera movement cannot replace
-missing pursuit or listening. Preserve quiet held shots when they carry the
-intended performance; a move is not a compulsory repair.
-
-A static camera or an unchanging light is a choice that carries a recorded
-reason (`static_reason`); the allowed values and the exempt formats are in
-`seedance-shot-design`. A confirmed project camera, lens, lighting, pacing or
-energy axis, recorded in `directorial_axes` or the `locked` block, must appear in
-the shot prompts, or the scene records an override with its reason. A
-`proposed`, `defaulted` or `agent_confirmed` choice is not a user lock.
+Apply camera, optics, lighting or pacing tools only where a specific control
+helps. Diagnose flat acting from the intended pursuit, actual performance and
+edit. Record confirmed choices in the shot or document an authorized override.
+Preserve historical plans and their `static_reason` records.
 
 The production design, editorial and sonic motif axes do not live in the shot
 line alone. Production design reaches the element sheets and the prompt's scene

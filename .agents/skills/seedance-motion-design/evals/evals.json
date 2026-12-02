@@ -56,7 +56,20 @@
       "prompt": "Use these approved storyboard panels as first and last frames for an exact branded UI reveal. One separately authored clean keyframe is selected but its hash and role combination are not verified.",
       "expected_output": "Rejects storyboard panels, crops, grids and animatics as conditioning. Keeps the clean keyframe unresolved until explicit selection, current hash and supported ordered role combination are verified. Exact UI, copy and logo stay deterministic finishing layers.",
       "files": [],
-      "expectations": ["Board approval never makes a board a generation reference.", "A clean keyframe is not automatically eligible."]
+      "expectations": [
+        "Board approval never makes a board a generation reference.",
+        "A clean keyframe is not automatically eligible."
+      ]
+    },
+    {
+      "prompt": "A wordless museum tide exhibit moves two paper strips at the same steady speed. Their marks align once.",
+      "files": [],
+      "expected_output": "Preserve the identical constant speeds and show the single alignment.",
+      "expectations": [
+        "Preserve the identical constant speeds and show the single alignment.",
+        "No product claim, CTA, stagger or speed contrast is inserted."
+      ],
+      "id": 6
     }
   ]
 }

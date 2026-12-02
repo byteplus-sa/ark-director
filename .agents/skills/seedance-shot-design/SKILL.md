@@ -1,18 +1,6 @@
 ---
 name: seedance-shot-design
-description: >-
-  Design the shot plan for a Seedance scene before any prompt is written: shot
-  count and duration, the job of each shot, size, framing (single, two-shot,
-  group, over-the-shoulder, over-the-hip, point of view, insert), angle, camera
-  move, lens intent, named light sources and key side, the contrast between
-  neighboring shots, and a variety check (V1-V10) at a chosen energy level
-  (restrained, standard, kinetic). Use for narrative, ad, micro-drama,
-  music-video and showcase clips when camera and light are not already locked,
-  when a scene reads flat or static, or when the user asks for a shot list,
-  coverage, shot framing, or more dynamic camera work and lighting. Returns a
-  shot plan record and the per-shot facts a Seedance 2.5 prompt carries. Not
-  for static assets, source-preserving edits (object swap, restyle, recast), or
-  task submission.
+description: Design requested shot coverage or resolve complex blocking, camera, lens, focus and light relationships for Seedance. Use for a shot list, a named camera path or a diagnosed readability problem. Keep plain-language direction and existing source locks.
 ---
 
 # Seedance Shot Design
@@ -38,9 +26,9 @@ movement cannot substitute for acting intent.
 | Cause | What the plan does instead |
 | --- | --- |
 | One setup for the whole clip | Check what the audience must perceive; retain the setup when it carries that evidence, change coverage only where needed (V1) |
-| No camera-move statement, so the model holds a neutral frame | Every shot states its move with a start and an end, or records a `static_reason` (V3, V6) |
+| No camera-move statement, so the model holds a neutral frame | Preserve a held frame or describe the path and endpoints when motion matters (V3, V6) |
 | Soft, hedged words ("gentle", "subtle", "slight") without intent | Specify the intended speed and visible result; gentle motion and stable light remain valid choices |
-| Camera, lens and light presets used only when the user names them | The plan assigns them by default at the chosen energy level; a user lock still wins |
+| An action or relationship cannot be read | Choose the framing, timing or other specific control that exposes the missing evidence |
 
 ### Cinematic sequence bar
 
@@ -68,14 +56,13 @@ requests for feasibility without forcing a cut at every generation boundary.
 | Generic creative text; caller-owned verified adapter syntax | `seedance-prompt` |
 
 These are prose pointers for the calling agent. This skill decides *which*
-choices a shot needs; the preset skills decide *how* each one is worded.
+choices a shot needs. Word them directly or use a specialist for a specific control.
 
 ## When a plan is not needed
 
-Record an exemption instead of a plan. The exemption reason is the plan. An
-agent cannot choose an exemption to avoid the work: a `proposed`, `defaulted`
-or `agent_confirmed` axis is not a user lock. A user lock fixes only what it
-names; the plan still fills the rest.
+Ordinary shots can go directly to the prompt writer with their event, source
+locks and visible or audible success condition. Existing exemption values
+remain readable when working with a historical plan:
 
 | `static_reason` | Applies to |
 | --- | --- |
@@ -117,20 +104,11 @@ framing or timing locks instead of silently changing them.
 1. **Read locks and axes.** A `user_confirmed` camera or light choice is an
    input, not a suggestion. A confirmed project axis must reach the shots, and
    the plan records where. Fill only the gaps.
-2. **Choose the energy level** from the intended reaction and format, never
-   from genre alone.
-
-   | Level | Fits | Typical shot length | Camera | Light |
-   | --- | --- | --- | --- | --- |
-   | Restrained | Naturalistic, documentary, brand-safe realism, quiet drama | 3-10 s | Slow motivated push, drift or pan; holds as contrast | Motivated window or practical light; soft contrast between shots |
-   | Standard | Most narrative, ad and micro-drama work (default) | 2-6 s | One clear motivated move in about half the shots; one signature move | A named key side per shot; one contrast beat such as backlight or a practical |
-   | Kinetic | Action, sport, chase, music video, high-energy ad | 1-3 s | Tracking, whip, handheld, crash zoom, orbit or FPV per beat | Hard contrast, rim or backlight, flicker, colored practicals |
-
-   These are optional planning examples, not motion ratios or minimum variety.
-   Restrained work may remain entirely held. Choose kinetic when the brief
-   supports it, including spoken dialogue. Assess actor energy, camera energy
-   and edit rhythm separately; required delivery, lips when relevant, and
-   performance must retain readability at the planned framing and speed.
+2. **Separate the choices that affect perception.** Acting, camera movement
+   and editorial rhythm can have different energies. A held two-shot may carry
+   fast dialogue. An explicitly requested traveling move may need endpoints,
+   actor positions and the moment their paths cross. Choose any relevant
+   control in ordinary language and preserve explicitly chosen presets.
 3. **Give every beat a job:** establish, reveal, emphasize, connect, escalate,
    hold or release. A shot with no job is cut or merged into its neighbor.
 4. **Set the shot count and lengths** from the beats. About 7 shots per clip
@@ -150,14 +128,11 @@ framing or timing locks instead of silently changing them.
    in the final 3 s is a provisional caution, not an artistic gate; preserve
    the approved ending and required readability. For a spot of
    about 15 s or more, consider the conditional sequence pattern above.
-5. **Declare the scene's light sources** with world positions, the event that
-   switches each on, and any in-scene cue that switches it off, dims it or makes
-   it flicker. Then give every shot a source, a key side relative to the
-   lens, a quality and a contrast. Assign each shot a size, a framing (who is
-   featured and how the subjects relate, per [framing](references/framing.md)),
-   an angle, a move with start and end, a lens intent as a visible result, and
-   depth layers when useful. Dialogue coverage follows the intended interaction,
-   not a low-energy default; keep required speech and performance readable.
+5. **Describe the chosen controls.** For a light cue, identify the source, its
+   world position, trigger and the change the viewer must see. For a camera
+   path, identify the subjects, relevant endpoints and timing. Add lens intent,
+   depth layers or a [framing](references/framing.md) choice when they make
+   the event readable. A held two-shot can be the entire treatment.
    Preserve an attention shift's requested focus plane and endpoints. Historical
    face-sharp bias is a scoped uncertainty, not permission to replace a locked
    focus pull with staging, a move, a cut or unauthorized post work.
@@ -187,7 +162,7 @@ timing; do not insert a turn, cut, move or light change to satisfy a count.
 | V1 Neighbor contrast | Consider changes in size, angle, move or key side only when they reveal or emphasize intended information. Repeated framing and unchanged light are valid; record their purpose without a minimum contrast count. |
 | V2 Angle range | Choose eye level, low, high, overhead, first-person or over-the-shoulder for the intended viewpoint. An all-eye-level scene is valid; no angle quota applies. |
 | V3 Motivated motion or stillness | Derive motion from the confirmed script, medium and directing intent. Motion ratios are optional planning aids, not quotas. A whole clip or scene may remain held with a recorded rationale; repeated stillness is valid when intentional. Do not insert a move, cut or light change merely to satisfy a count. |
-| V4 Light named | Every shot names a declared source and a key side. "Cinematic lighting" and "soft fill" without a source and a side are not light facts. |
+| V4 Light named | Where light is a chosen control, name its source and relevant direction. "Cinematic lighting" and "soft fill" without a source and a side are not light facts. |
 | V5 Turn emphasized | If the scene contains a turn, emphasize it through readable performance and motivated coverage. Contrast and a different shot length are options, not requirements to manufacture a turn. |
 | V6 Move budget | One primary move and at most one secondary is a planning heuristic. Preserve explicitly requested coherent choreography with subjects, paths, start/end states and readable timing; resolve competing moves rather than rejecting by count alone. Step 4's shot-density guidance is also provisional, not a clip-level cap. |
 | V7 Readable performance | A move never stands in for a cue that cannot be read at that size; match shot size to the cues the beat needs. |
@@ -208,7 +183,7 @@ views, or request an approved extra view before Stage 6.
 
 ## Evidence and limits
 
-A recorded plan (or exemption) is a workspace requirement under the
+For a selected plan, the workspace reviews the applicable parts under the
 `shot.plan_bound`, `shot.variety` and `shot.axis_carry` rules. The V1-V10
 thresholds are craft heuristics and optional artistic technique, drawn from
 common failure shapes: equal-length wide, medium, two-shot, wide ladders with
@@ -226,12 +201,10 @@ final render.
 
 Before returning a plan, confirm:
 
-1. Every shot has a job, duration, size, angle, move (or `static_reason`), lens
-   intent, source and key side, a framing in multi-character scenes, and
-   a turn is identified only when the scene contains one.
-2. V1 through V10 serve the intent or carry a recorded reason.
+1. Each shot has an observable purpose. Coverage includes the axes needed to see or hear its intended evidence.
+2. Apply V1 through V10 where useful to the requested treatment.
 3. Locks and confirmed axes are carried, not overwritten.
-4. The shot count and lengths fit the duration, the energy level and any
+4. The shot count and lengths fit the duration, intended rhythm and any
    dialogue.
 5. No shot stacks competing moves, and no shot invents a light source or an
    undeclared light cue.

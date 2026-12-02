@@ -56,6 +56,11 @@ PROMOTION_PARAMETERS = frozenset(
 )
 
 
+def file_sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def is_board_artifact(path: str) -> bool:
     normalized = path.replace("\\", "/")
     return bool(
@@ -305,7 +310,7 @@ def candidate_review_findings(
         )
     try:
         subject = contained_path(root, subject_path)
-        if hashlib.sha256(subject.read_bytes()).hexdigest() != subject_sha256:
+        if file_sha256(subject) != subject_sha256:
             findings.append(
                 Finding(
                     "approval.selected_hash", "Selected artifact changed", subject_path
@@ -346,7 +351,7 @@ def decision_findings(
     subject_sha256 = decision.get("selected_sha256", decision.get("subject_sha256"))
     try:
         subject = contained_path(root, decision["subject_path"])
-        if hashlib.sha256(subject.read_bytes()).hexdigest() != subject_sha256:
+        if file_sha256(subject) != subject_sha256:
             findings.append(
                 Finding(
                     "approval.selected_hash",
@@ -383,7 +388,7 @@ def decision_findings(
     for path, digest in decision["upstream_sha256"].items():
         try:
             upstream = contained_path(root, path)
-            if hashlib.sha256(upstream.read_bytes()).hexdigest() != digest:
+            if file_sha256(upstream) != digest:
                 findings.append(
                     Finding("approval.upstream_hash", "Upstream artifact changed", path)
                 )
@@ -984,7 +989,7 @@ def reference_findings(
             )
         if board_flagged:
             findings.append(board_finding(path))
-        if hashlib.sha256(target.read_bytes()).hexdigest() != ref["sha256"]:
+        if file_sha256(target) != ref["sha256"]:
             findings.append(
                 Finding("references.current_hashes", "Reference content changed", path)
             )

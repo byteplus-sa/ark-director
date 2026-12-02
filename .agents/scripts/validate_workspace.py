@@ -158,21 +158,22 @@ def load_evaluations(path: Path) -> list[dict[str, Any]]:
     return cases
 
 
-def installed_files(root: Path) -> list[Path]:
+def published_bundle_files(root: Path, portable_files: set[str]) -> list[Path]:
     return sorted(
         path
         for path in (root / ".agents/skills").rglob("*")
-        if path.is_file()
-        and "__pycache__" not in path.parts
-        and path.name != ".DS_Store"
-        and path.suffix != ".pyc"
+        if path.relative_to(root).as_posix() in portable_files
+        and path.is_file()
+        and path.resolve().is_relative_to(root.resolve())
     )
 
 
-def bundle_hashes(root: Path) -> dict[str, str]:
+def bundle_hashes(root: Path, portable_files: set[str] | None = None) -> dict[str, str]:
+    if portable_files is None:
+        portable_files = read_inventory(root, None)
     return {
-        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in installed_files(root)
+        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in published_bundle_files(root, portable_files)
     }
 
 
@@ -194,7 +195,8 @@ def validate_workspace(
     root: Path, portable_files: set[str]
 ) -> tuple[dict[str, int], list[Finding]]:
     findings: list[Finding] = []
-    skills = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    installed = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    skills = [path for path in installed if path.relative_to(root).as_posix() in portable_files]
     lock = json.loads((root / "skills-lock.json").read_text())["skills"]
     catalog = json.loads((root / ".agents/catalog/skills.json").read_text())["skills"]
     known = {path.parent.name for path in skills}
@@ -220,14 +222,6 @@ def validate_workspace(
                     "lock.current_hash",
                     str(path),
                     "Local entry hash differs from reviewed lock",
-                )
-            )
-        if str(path.relative_to(root)) not in portable_files:
-            findings.append(
-                Finding(
-                    "catalog.portable",
-                    str(path),
-                    "Installed skill absent from tracked inventory",
                 )
             )
         if (
@@ -278,14 +272,14 @@ def validate_workspace(
                 )
             )
         eval_path = path.parent / "evals/evals.json"
-        if eval_path.exists():
+        if eval_path.relative_to(root).as_posix() in portable_files and eval_path.exists():
             try:
                 eval_count += len(load_evaluations(eval_path))
             except (ValueError, TypeError) as error:
                 findings.append(Finding("evals.shape", str(eval_path), str(error)))
     integrity_path = root / ".agents/catalog/integrity.json"
     recorded = json.loads(integrity_path.read_text())["files"]
-    current = bundle_hashes(root)
+    current = bundle_hashes(root, portable_files)
     for relative_path in sorted(set(recorded) | set(current)):
         if recorded.get(relative_path) != current.get(relative_path):
             findings.append(
@@ -299,7 +293,7 @@ def validate_workspace(
         root / "AGENTS.md",
         root / "README.md",
         *(root / ".agents/contracts").rglob("*.md"),
-        *(root / ".agents/skills").rglob("*.md"),
+        *(path for path in published_bundle_files(root, portable_files) if path.suffix == ".md"),
     ]
     findings.extend(validate_links(root, documents, portable_files))
     for schema_path in (root / ".agents/contracts/schemas").glob("*.json"):
@@ -328,6 +322,7 @@ def validate_workspace(
             )
     return {
         "skills": len(skills),
+        "local_only_skills": len(installed) - len(skills),
         "evaluation_cases": eval_count,
         "bundle_files": len(current),
     }, findings

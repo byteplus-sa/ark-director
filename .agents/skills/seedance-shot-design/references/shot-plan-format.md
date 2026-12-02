@@ -30,7 +30,7 @@ the scene's locations are approved, then revalidate it before shot generation.
 
 ## The plan record
 
-The example is a 12-second family-drama kitchen scene at standard energy.
+An ordinary shot can record its event, source locks and success check in prose. When an explicit coverage plan or scene-board tool needs a structured record, use the applicable fields below. This example illustrates a selected 12-second kitchen setup.
 
 ```yaml
 shot_plan:
@@ -108,7 +108,7 @@ shot_plan:
 | Field | Rule |
 | --- | --- |
 | `status` | `draft` until the scene's locations are approved, then `ready` after revalidation |
-| `energy` | restrained, standard or kinetic |
+| `energy` | Optional descriptor. Preserve historical restrained, standard or kinetic values. |
 | `axis_carry` | Where each confirmed project axis appears (camera, lens, lighting, pacing, energy), or the scene override and its reason |
 | `sources` | Every light source the scene uses, with a fixed world position and the event that switches it on |
 | `cues` | Optional, per source. Each cue has `at_s` (scene time), `change` (`on`, `off`, `dim` or `flicker`), `trigger` (the visible or story event) and, when it lands inside a shot, that shot's `id`. A shot's `light` describes the state at its start and names any cue inside it |
@@ -123,8 +123,8 @@ shot_plan:
 | `angle_reason` | Required for any angle other than eye level |
 | `move` | The primary move with subject, start and end, or `static hold` |
 | `move_reason` | What the move reveals or emphasizes |
-| `static_reason` | Required with a static hold; a value from the entrypoint table |
-| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. A focus pull away from a face is marked `post` rather than prompted |
+| `static_reason` | Optional reason or prior exemption; a held shot can be the entire brief |
+| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. Preserve requested focus endpoints; inspect actual playback and propose an authorized post repair only for an observed miss |
 | `depth_layers` | Recommended at standard and kinetic energy. A named foreground, the subject and a named background, each a visible thing in the declared location |
 | `wow` | Optional marker for a memorable image when useful; no count is required and sequence effectiveness matters more than a still |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |
@@ -152,10 +152,9 @@ The lighting preset skill words the cue for the prompt. The plan's job is to
 give every cue a time, a change and a trigger; an untimed "partway through" switch lands
 at an unplanned moment.
 
-A plan with `energy`, `sources`, performance-led `duration_s` values and
-`contrast_with_previous` for every shot after the first is complete enough for
-review. Record the rationale for sustained holds or repetition, and relevant
-performance/exchange beat IDs and critical readability needs in shot notes.
+An ordinary shot intent is complete when the event, relevant locks and success
+condition are clear. Add performance/exchange beat IDs and any material timing,
+staging, optics or light facts when detailed coverage is selected.
 A `turn` marker may identify an approved change; no marker count or new turn
 is required. A turn does not require different timing, camera or light.
 
@@ -187,8 +186,7 @@ in assembly, preserving critical responses when trimming a held frame.
 
 ## Carrying the plan into the prompt
 
-The prompt author copies each shot's camera and light facts into the shot line
-without softening them. The per-shot prompt block, the one-take variant and the
+The prompt author carries a selected plan’s camera and light facts into its shot lines. The per-shot prompt block, the one-take variant and the
 dialogue timing rules belong to the Seedance 2.5 prompt skill's shot-staging
 reference. If the prompt cannot hold a planned fact, the author reports the
 conflict to the plan owner instead of dropping it. A reviewer compares the plan

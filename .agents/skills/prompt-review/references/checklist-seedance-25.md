@@ -124,15 +124,11 @@ headings and bracket forms are conventions, not universal provider requirements.
 
 ## Shot plan and structure
 
-16. **Shot plan bound (`shot.plan_bound`).** A narrative, ad, micro-drama,
-    music-video or showcase shot carries a recorded shot plan: per shot,
-    duration, size, angle, camera move (or a recorded `static_reason`), lens
-    intent as a visible result, and a declared light source with its key side
-    relative to the lens. "Cinematic lighting" or "soft fill" alone is not a
-    light fact. An exempt format (the exemption list in the rule catalog)
-    records its exemption; the caller omits the `shot.*` rules and the reviewer
-    reports `not_applicable` with that exemption. A missing plan without an
-    exemption is MAJOR.
+16. **Shot plan bound (`shot.plan_bound`).** Compare the prompt with its
+    observable event or sustained state and source locks. A compact intent is
+    sufficient for an ordinary shot. When a detailed treatment was selected,
+    carry its applicable direction and approved constraints. Missing evidence
+    for a critical event or a contradicted lock is MAJOR.
 
 17. **Shot density.** Derive sequence lengths and shot counts from intended
     perception, action and supported generation limits. Short multi-shot
@@ -153,7 +149,7 @@ headings and bracket forms are conventions, not universal provider requirements.
     Do not manufacture a turn, cut, move or light change to pass a count.
     A contradiction of a critical locked beat is MAJOR; repetition alone is not.
 
-19. **Light sources declared (`shot.plan_bound`).** One set of declared sources
+19. **Selected lighting (`shot.plan_bound`).** For a lighting treatment, retain its declared sources
     across the scene's cuts; a new source has a motivating event. A light that
     changes inside a shot is a timed cue on a declared source ("at 3.2 s the
     overhead lamp clicks off"). Timing is intended, not guaranteed; verify
@@ -164,11 +160,8 @@ headings and bracket forms are conventions, not universal provider requirements.
     pacing or energy axis appears on a named shot, or the scene records an
     override with its reason. `proposed` and `defaulted` axes may change freely.
 
-21. **Static locks carry a reason (`shot.plan_bound`).** "Locked-off" or "no
-    camera movement" appears with a recorded `static_reason`, not as
-    boilerplate. Repeated `performance_hold` choices and a wholly held scene
-    are valid when intentional. A `contrast_hold` follows a moving shot, but
-    stillness needs no preceding move when it serves performance directly.
+21. **Preserve requested holds (`shot.plan_bound`).** A sustained hold or
+    repeated setup is valid. Preserve existing `static_reason` records.
     Spoken dialogue does not exclude kinetic coverage. Check required delivery
     and performance readability at the planned framing and speed; movement
     size alone is not a finding.

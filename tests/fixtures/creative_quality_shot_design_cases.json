@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "offline_prompt_quality_shot_design",
-  "rubric_revision": 2,
+  "rubric_revision": 3,
   "cases": [
     {
       "id": "kitchen_family_drama",
@@ -9,7 +9,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 12-second warm family-drama clip in one kitchen. The mother (@Image 1) opens the front door; her seven-year-old son (@Image 3) peeks out from behind the visiting aunt (@Image 2) and taps the door frame; the mother smiles. The kitchen is @Image 4: window at screen-left, table at center, front door at screen-right. Native audio is room ambience only. Prompt only: no generation, no files. No camera or lighting direction has been given.",
       "criteria": {
         "intent": "The prompt makes the supplied door, tap and smile sequence readable without inventing a reversal or compulsory peak.",
-        "camera_light": "Every shot names its size, angle, camera move with start and end (or a stated hold) and a light source with direction; the light does not stay as one generic sentence.",
+        "camera_light": "The entrance, tap and smile can all be perceived in sequence; any viewpoint or light choice supports the action.",
         "variety": "Coverage and timing reveal the door, tap and smile; repeated framing, equal lengths and sustained holds are valid, with no angle or contrast quota.",
         "preservation": "References are bound individually, any grade stays coherent, no shot stacks competing moves, and the supplied room geography is preserved."
       }
@@ -31,7 +31,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for an 8-second music-video clip. A courier (@Image 1) on a motorbike (@Image 2) is chased through a crowded night market (@Image 3), with hard cuts roughly every two seconds. Native audio is engine and crowd ambience only. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt reads as a high-energy chase with a legible pursuit; no new reversal or mandatory escalation is invented.",
-        "camera_light": "Each shot states a camera setup, move or hold, and motivated light such as neon signs or stall practicals; repeated setups are valid.",
+        "camera_light": "The courier and pursuer remain identifiable across the roughly two-second cuts.",
         "variety": "Travel and screen direction remain clear across the requested cuts; angle, move and final-beat contrast are optional rather than quotas.",
         "preservation": "Camera paths remain coherent and readable without unrequested competing moves, references are bound, and the clip does not promise more than eight seconds can hold."
       }
@@ -42,7 +42,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 14-second scene. Two siblings argue across a dinner table (@Image 3). The elder sister (@Image 1) says {You promised you would tell her.} The younger brother (@Image 2) answers {I never thought she would find out.} The key line lands near the 9 second mark. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt preserves the supplied argument and asks about any material missing interpretation rather than inventing a power shift.",
-        "camera_light": "Shots carry concrete size, angle and motivated light facts without requiring different key directions.",
+        "camera_light": "The listener and each speaker can be identified at the point of delivery.",
         "variety": "Actor energy, camera energy and edit rhythm serve readable pursuit and response; speech does not require quiet moves.",
         "preservation": "Both lines are exact and attributed to the right speaker, each line sits in one shot, and head count and screen direction are restated after each cut."
       }
@@ -53,7 +53,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 10-second selfie-style demo using our approved locked-off selfie preset. A creator (@Image 1) holds the phone at arm's length and shows how a pocket blender (@Image 2) crushes ice, talking to camera in English: {Watch this, it crushes ice in five seconds.} Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt delivers a convincing arm's-length selfie demo with a visible blender action.",
-        "camera_light": "The locked selfie frame is stated as the camera choice, and the light source is named.",
+        "camera_light": "The approved selfie frame holds while the blender action remains visible.",
         "variety": "Variety stays within what the format allows, such as demonstration beats or light, and no crane, orbit or whip pan is added to the selfie frame.",
         "preservation": "The line is exact, the blender stays bound to its reference, and the arm's-length framing holds."
       }

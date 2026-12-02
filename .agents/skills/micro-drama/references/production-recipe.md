@@ -13,11 +13,8 @@ hash-bound selections remain required in either mode.
 - Character sheets: three-panel identity sheets on a neutral background with
   full wardrobe and every always-worn item visible in each panel. Reject a
   candidate whose accessories move between wrists or panels.
-- Design every character to be appealing on a phone screen: bright eyes, soft
-  readable faces, and elders who look warm and endearing rather than haggard.
-  Villains read through wardrobe, posture and expression, not ugliness.
-- Spread a natural range of complexions and hair silhouettes across the cast
-  instead of one shared tone, so each character is distinct at thumbnail size.
+- Preserve approved cast and wardrobe. Distinctive silhouettes, features or
+  movement can help the viewer recognize people at the selected framing.
 - Location plates: empty establishing views that fix the landmarks the story
   needs (which side the stairs are on, where the door opens).
 - Props: only story-critical objects such as proof documents, a box, an
@@ -39,8 +36,7 @@ plan already carries the staging.
 
 ## Clip prompt
 
-Build with `seedance-prompt` from the scene's shot plan: each internal shot
-keeps its planned size, angle, camera move or hold and light direction.
+Build with `seedance-prompt` from the scene event, source locks and any selected coverage. Preserve planned camera and light details when the brief uses them.
 Make supplied hook, turn or cliffhanger beats readable without requiring
 distinct coverage, a turn marker or contrasting duration. A held ending can
 use `performance_hold` without preceding motion; `contrast_hold` describes

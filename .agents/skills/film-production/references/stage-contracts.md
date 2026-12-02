@@ -41,8 +41,7 @@ Every stage exit additionally requires:
    be skipped with `--reason`;
 2. the stage's inputs, outputs, prompts, bindings, review evidence and
    mode-authorized decisions or pending recommendations are in the manifests;
-3. the project has been opened in Studio for visual review after the latest
-   material edit;
+3. playable takes or a materially changed edit have been reviewed in Studio when available; an empty planning timeline needs no visual opening;
 4. `handoff.md` records the completed stage, current selections, operations
    still in flight with their registry IDs, open defects, and the next action.
 
@@ -118,28 +117,17 @@ trigger/registration/response ledger under
 [Performance direction](../../../contracts/performance-direction.md).
 For staged fights, include the `seedance-fight-choreography` state and exchange
 ledger. Reconcile their readability needs with shot design.
-For every narrative, ad, micro-drama, music-video or showcase scene it also
-requires a shot plan from `seedance-shot-design` in the scene file's
-`## Shot plan` section: per shot, duration, size, angle, camera move, lens
-intent and a named light source with key side, the energy level, and where each
-confirmed project axis appears. Derive coverage and lengths from intended
-perception, preserving equal timing, repetition and sustained holds when useful.
-Short multi-shot sequences are optional. About 0.8 s per shot is a provisional
-caution, not a provider limit or guaranteed merge threshold. Preserve requested timing;
-offer assembly for precision or demonstrated failure, returning conflicts with
-locked workflows rather than silently replacing them. A long action with
-people that would need extension is planned as short single passes held by a
-blocking map unless `asset://` Virtual Portrait identities are available. The plan is `draft` until the scene's locations
-are approved in Stage 3 and is revalidated before Stage 6. A scene that is exempt
-(user lock, static-by-design format, an explicit per-shot camera plan from another skill, plate
-for cutdown, source-preserving edit, extension continuation, or no video shot)
-records its `static_reason` instead. The `scene-breakdown` stage lists
-every scene/shot manifest (each shot becomes an outline frame in the Studio
-storyboard), its shot plan section, and its required production-input inventory.
+For an ordinary shot, write its observable event or sustained state, relevant
+source locks and decisive playback or listening check directly in the scene or
+shot record. A specialist plan is useful for requested coverage, a complex
+spatial or optical relationship, or an observed defect. Carry selected blocking,
+reference authority and critical timing into the prompt. Preserve existing
+exemptions, constraints, and source-preserving plans. Timing is provisional until
+playback. Preserve requested timing and return genuine conflicts with feasibility.
 
-Exit: every planned scene has observable action, a draft shot plan or a recorded
-exemption, and an inventory of required production inputs, with missing
-approvals recorded as unresolved.
+Exit: scene objectives, required inputs and unresolved dependencies are recorded.
+A ready shot can advance when its own dependencies pass. Mark unrelated scenes
+waiting on canon unresolved; retain the existing project stage-exit checks.
 
 ## 3. Canon and elements
 
@@ -240,7 +228,7 @@ plan and its `seedance-acting-console` encoding, with `acting.plan_bound` and
 applicable `fight.readable_exchange` checks. Missing material evidence leaves
 review incomplete. Preservation-only edits retain source acting.
 
-Entry: shot objective, the scene's revalidated shot plan (or recorded exemption), selected
+Entry: shot objective, the observable event and success check, plus any selected plan or existing exemption, selected
 video mode, approved inputs, reference roles, prompt snapshot target, duration,
 and any requested audio (if Stage 5 was completed) exist. Before submission,
 minimal inline preflight passes in default mode; strict mode requires the

@@ -107,8 +107,9 @@ unchanged. Unknown support blocks execution, not prompt-only writing.
 
 ## Skills and orchestration
 
-Ark MCP usage guidance comes from the global skill at
-`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Use the connected Seed MCP surface with `~/.agents/skills/seed-mcp/SKILL.md`
+when available. Hosted clients expose model discovery and provider operations directly. Legacy connections
+may use `~/.agents/skills/ark-mcp/SKILL.md`. Inspect the actual tools before dispatch.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
@@ -284,14 +285,12 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   agent switch to `ask_for_approval`, record a recommendation, and wait for the
   user to confirm in chat; there is no browser selection UI. Neither mode promotes an
   unreviewed candidate or overrides an explicit user lock.
-- Static assets use visible-design criteria. Narrative, ad, micro-drama,
-  music-video and showcase shots need action and intent, and a recorded shot
-  plan (per-shot duration, size, angle, camera move, lens intent and named light
-  source) unless exempt; a static camera or constant light carries a recorded
-  reason, and a confirmed project axis must reach the shot prompts. Audio uses
-  its requested sound arc. Do not apply narrative tactics to every static sheet
-  or ambience prompt. Deterministic HTML/CSS/SVG is a first-class static
-  production route, not merely a repair step.
+- Static assets use visible-design criteria. For ordinary video, author the shot with
+  `seedance-prompt` once its observable event, supplied locks and inputs are known.
+  Record what a viewer must see or hear, including a sustained state or silence.
+  Select shot design or a specialist for requested coverage, a difficult relationship
+  or an observed defect. Carry confirmed craft choices forward. The brief can leave
+  camera, lens, light, energy and edit rhythm open.
 - Lock exact copy/layout with a deterministic reference before video when
   typography, logos, UI, title cards, posters, product lineups, or simple
   geometry carry the design. Preserve editable source, local input/font hashes,

@@ -170,7 +170,7 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 | **film-production** | Orchestrates multi-scene, multi-modality production one stage at a time while keeping one HyperFrames Studio project synchronized for review and handoff. |
 | **seedance-effects-studio** | Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow. |
 | **template-factory** | Adapt authorized source footage directly by default or use an explicit storyboard; verify inputs before assets, preserve source evidence and review the requested result. |
-| **micro-drama** | Produce source-led vertical micro-drama episodes with an optional hook/reveal/cliffhanger template, element references, draft-first generation, dialogue QA, ungraded delivery with unchanged native audio and an optional showreel. |
+| **micro-drama** | Orchestrate brief-led episodic drama, including requested serial conventions, through reviewed shots and delivery. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **brief-intake** | Shape intent-led briefs and treatments; hand off brand-ad / footage inspiration for watchable-media analysis; preserve confirmed decisions. |
 | **prompt-review** | Detailed hash-bound prompt reviews for strict review_mode or explicit requests; routine default-mode preflight skips full checklist reports. |
@@ -192,7 +192,7 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 |---|---|
 | **seedance-prompt** | Compose Seedance prompts with 2.5-based conventions for any selected exact model, including reference-guided shots, source-preserving edits and extensions, with focused action, staging, audio, keyframe and repair guidance. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
-| **seedance-shot-design** | Plan per-shot coverage for Seedance scenes: shot count and jobs, size, framing, angle, camera move, lens intent and light per shot, with variety rules and an energy level. |
+| **seedance-shot-design** | Plan requested coverage, complex camera or focus relationships, or repairs to an observed readability problem. |
 | **seedance-camera-presets** | Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing. |
 | **seedance-frame-break** | Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |
 | **seedance-lens-presets** | Translate lens, focus and sensor intent into visible-result phrases, preserving locks and scoped uncertainty; post alternatives require authorization. |
@@ -274,7 +274,7 @@ The workspace ships with **82 skills** locally. Independent skills package creat
 
 ### MCP Integration
 
-Ark MCP usage guidance comes from the global skill at
+Use the connected Seed MCP skill and its offered model discovery and provider operations. Legacy Ark MCP guidance comes from the global skill at
 `~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it

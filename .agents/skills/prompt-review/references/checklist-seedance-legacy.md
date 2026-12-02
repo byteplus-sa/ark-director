@@ -71,10 +71,7 @@ prompt-only work does not require a generated take.
     actions, reveals or sustained states; no event-per-shot quota.
 
 12a. **Shot plan carried (`shot.plan_bound`, `shot.variety`, `shot.axis_carry`).**
-    The Seedance 2.5 shot-plan items (`shot.plan_bound`, `shot.variety`, `shot.axis_carry` in [the 2.5 checklist](checklist-seedance-25.md#shot-plan-and-structure)) apply to a 2.0 prompt: each shot line carries
-    its size, angle, camera move (or a recorded static reason) and a declared
-    light source with its key side. Intentional repeated framing, equal
-    durations and sustained holds are valid; no contrast, turn or wow quota.
+    The Seedance 2.5 shot-plan items (`shot.plan_bound`, `shot.variety`, `shot.axis_carry` in [the 2.5 checklist](checklist-seedance-25.md#shot-plan-and-structure)) apply to a 2.0 prompt. Check the observable event and locks and any selected coverage. Intentional repeated framing, equal durations and sustained holds are valid; no contrast, turn or wow quota.
 
 13. **Per-shot authority.** Each shot's subjects and relevant references remain
     unambiguous. Repeat critical invariants, not every token mechanically.

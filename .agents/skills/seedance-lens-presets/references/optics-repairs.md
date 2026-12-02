@@ -47,9 +47,7 @@ of every preset cue.
 Brief: a push-in on a character falling under a compelling voice, with the face
 drifting out of focus. The draft keeps the face sharp all the way in.
 
-Do not spend more tries on the wording: the model tends to keep the face sharp
-whatever the focus wording (focus fixed on the starting spot, focus locked on a
-sharp object behind the face, or the subject leaning through a fixed plane).
-Keep the sharp take and add a defocus ramp in post, or
-carry the loss of control with light and the edit. Do not stack extra blur or a
-second move in the prompt.
+In these previews the face stayed sharp across several wordings. Inspect the
+requested starting and ending sharp planes on the actual take. If it misses,
+offer a targeted retake or a post defocus ramp within the authorized scope.
+Changing the light or edit changes the treatment and needs a creative decision.

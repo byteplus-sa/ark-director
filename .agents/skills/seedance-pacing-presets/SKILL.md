@@ -62,11 +62,10 @@ from that skill.
 
 ## Preset bank
 
-When a speed ramp is requested, choose exactly **one** ramp per stage (or
-"auto") and, for multi-shot scenes, one montage pacing. Time treatments and
-named boundaries can be requested without adding a speed ramp. Do not stack
-multiple speed ramps in one block; combine a single ramp with a single pacing
-for montages.
+Write straightforward timing in plain language. Choose a named rhythm when
+requested or useful. One clip can rush through an opening interval and hold
+through the ending. Mark boundaries where motion, playback speed or cut
+rhythm changes, and keep locked timecodes intact.
 
 ### Speed ramps
 
@@ -161,7 +160,7 @@ cannot guarantee the required result; do not silently substitute assembly.
 
 ### Montage pacing
 
-For multi-shot scenes, pick one cut rhythm. Each row gives the intent and a
+For multi-shot scenes, describe the timing directly or choose rhythms by interval. Each row gives the intent and a
 canonical block describing the cut rhythm. Montage requires a shot list — see
 Edge cases.
 
@@ -174,8 +173,7 @@ Edge cases.
 
 ## Parameter schema
 
-Fill these knobs when composing a pacing block. At least one of `ramp`, `pacing`,
-`time_treatment`, or `transition` is required; everything else is optional.
+Fill these knobs when composing a pacing block. Plain cut timings or a held interval suffice. Add controls as relevant.
 
 | Parameter | Meaning | Rules |
 |---|---|---|
@@ -183,12 +181,12 @@ Fill these knobs when composing a pacing block. At least one of `ramp`, `pacing`
 | `time_treatment` | Time-lapse, Freeze Frame or Progressive Change | One per stage; specify visible progression, held pose or timed body-part stages, and the end state. |
 | `transition` | Named picture cut/transition or audio bridge | Use the same-skill reference; identify outgoing/incoming shots and the boundary time. J-cut/L-cut also name the sound source and overlap window. |
 | `assembly_cut` | Blink Cut, Intercut or Vision Flash | When assembly is selected, plan outside the prompt block in the same-skill reference; it does not count toward the required pacing knobs. Generate each side separately and preserve the requested edit timing. |
-| `pacing` | Montage cut rhythm from the bank | Required for multi-shot scenes; one per prompt: Chaotic, Dynamic, Calm, Single Shot. |
+| `pacing` | Montage cut rhythm from the bank | Optional. Describe timing freely or select Chaotic, Dynamic, Calm or Single Shot for a defined interval. |
 | `beat` | What lands on the beat (optional) | The action, moment, or object that must land at the timestamp. Name it explicitly so the model can place it. |
 | `duration` | Total clip length in seconds | Right-size to the scene's natural length, **4-30s** for 2.5. Do not pad to 30s. Pass to the generation interface, not the prompt. |
 | `cut_list` | Optional ordered shot timings | List of `N-M seconds: <shot description>` entries. Time ranges must be consecutive and non-overlapping. |
 | `audio_sync` | Align cuts to a Seed Audio master timeline | bool. When true, cut on the audio beats; with dialogue, generate Seed Audio first and align pacing to its actual timing (audio-first contract). |
-| `scene_type` | Single continuous take vs multi-shot montage | `single` for one unbroken shot (no cuts), `montage` for multiple cuts. Drives whether a `pacing` choice is required. |
+| `scene_type` | Single continuous take vs multi-shot montage | `single` for one unbroken shot (no cuts), `montage` for multiple cuts. Preserve requested transitions and holds in either form. |
 
 ## Output grammar
 
@@ -267,9 +265,9 @@ list before generation.
   timestamps to the actual audio timing.
 - **Generation parameters stay in the API.** Duration, resolution, aspect
   ratio, and watermark never go in the prompt.
-- **One ramp, one pacing.** Do not stack multiple speed ramps or montage
-  pacings in the same block; if the scene changes rhythm several times, split it
-  into stages or separate takes.
+- **Changing pace.** Identify each interval and its intended speed. Several
+  successive rhythms can share a single clip. Clarify incompatible instructions
+  in the same interval.
 
 ## Self-check checklist
 
@@ -277,7 +275,7 @@ Before a pacing block is submitted as part of a Seedance 2.5 prompt, verify:
 
 1. Pacing uses timestamped phrasing (`At <N>s`, `<start>-<end>s`), not vague
    "later" or "then" timing.
-2. The selected ramp, pacing, time treatment, or transition comes from its bank.
+2. Plain timing is legible; any selected preset preserves its intended meaning.
 3. The pacing block names the beat that lands (subject, action, and end state).
 4. No frame-accurate or impossible-frequency promises are made.
 5. Dialogue scenes align pacing to spoken beats; lip-sync-critical scenes pair

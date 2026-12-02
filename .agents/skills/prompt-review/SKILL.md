@@ -64,8 +64,7 @@ separate from production approval and does not require provider submission.
 Collect `prompt_type`, `model`, `operation`, `language`, `requested_axes`,
 `may_change`, `must_preserve`, and `request_sha256` alongside the complete prompt,
 ordered reference roles/hashes, and capability evidence. For a narrative, ad,
-micro-drama, music-video or showcase shot, also collect the scene's `shot_plan`
-(or its recorded `static_reason` / exemption), the confirmed project axes from
+micro-drama, music-video or showcase shot, collect the observable event and its acceptance check, any selected `shot_plan` or historical exemption, the confirmed project axes from
 `directorial_axes` or the `locked` block with their sources, and any scene
 override. The request hash covers
 the semantic submitted request, not just its prompt. Missing review input or request
@@ -400,7 +399,7 @@ Its source metadata is `references/rule-provenance.json`; bundle integrity
 validation detects unreviewed checklist changes.
 
 Check declared applicability before applying a heuristic: narrative shots need
-observable events and intent, and a recorded shot plan unless exempt
+observable events and intent, and any selected shot plan
 (`shot.plan_bound`, `shot.variety`, `shot.axis_carry`); static character sheets, location plates, UI,
 product references, music beds, SFX, and ambience do not need a story obstacle.
 Static assets need composition and visible-consistency checks. Prefer positive

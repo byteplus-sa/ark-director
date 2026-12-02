@@ -13,7 +13,7 @@ Unknown support blocks execution, not prompt-only writing.
 | Intent | Route |
 | --- | --- |
 | Platform administration, catalog, pricing, billing, interactive generation | Available Ark CLI skills and current CLI help |
-| In-agent durable generation | `ark-mcp` preferred; persist project-local media and request/task evidence |
+| In-agent durable generation | Connected Seed MCP tools, including hosted or legacy bindings; persist project-local media and request/task evidence |
 | MCP unavailable before submission | Equivalent Ark CLI transport if it supports the same required contract and authorized operation |
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
@@ -60,7 +60,7 @@ Credential names are BYTEPLUS_MODELARK_API_KEY and BYTEPLUS_SEED_AUDIO_API_KEY. 
 
 ## Operation names
 
-New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. The provider tool is identified by `model` and `transport`. Submit long-running work through `ark_job_submit`. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
+New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. The provider tool is identified by `model` and `transport`. For hosted Seed MCP, discover models with the offered `ark_list_models` binding and invoke the supported provider operation directly in the foreground. Resolve the submission and status tools (for example `seedance_create_task` and `gen_task_get`) on the same connected provider, using its advertised namespace. Use a legacy job wrapper only when the connected schema offers it. Preserve the historical transport label and exact model pin. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
 
 ## Directorial axes
 
@@ -69,7 +69,7 @@ For applicable character-performance work, first follow
 and actual-take acceptance. Static camera choices do not exempt acting;
 source-preserving edits inherit it. Static assets need no performance plan.
 
-Read [seedance-reference.md](seedance-reference.md) when composing a generation-bound shot. Plan the shots first with `seedance-shot-design` (per-shot camera, lens intent and light, with a recorded reason for any static camera or constant light), then load only the installed skills needed for requested axes or in-scope delegated proposals.
+Read [seedance-reference.md](seedance-reference.md) when composing a generation-bound shot. Draft the event and its acceptance check directly with `seedance-prompt`. Select shot design or a specialist for requested coverage, a complex relationship or an observed failure.
 
 Compose compatible source-motivated lighting, camera paths and custom looks
 within the same interval; ordered palette, light or camera changes name their
