@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,13 @@ BUNDLE = ROOT / ".agents/skills/seed-genjutsu"
 
 def guidance(relative):
     return " ".join((BUNDLE / relative).read_text().split())
+
+
+def recast_review_item(number):
+    checklist = (
+        ROOT / ".agents/skills/prompt-review/references/checklist-seedance-edits.md"
+    ).read_text().split("## Seedance 2.5 recast (motion transfer)\n", 1)[1]
+    return " ".join(re.split(r"(?m)^\d+\. ", checklist)[number].split())
 
 
 class VisualReferenceTests(unittest.TestCase):
@@ -24,6 +32,43 @@ class VisualReferenceTests(unittest.TestCase):
         for term in ("missing user image is not an opt-out",
                      "approved brief defines the look", "frame-only synthesis",
                      "canon locks", "ambiguous targets", "no guessing"):
+            self.assertIn(term, text)
+
+    def test_strict_recast_disposition_accepts_text_targets_but_requires_canon(self):
+        text = recast_review_item(3)
+        for term in ("exactly once", "approved text-defined incidental target",
+                     "required canon", "unresolved", "removed", "background extra",
+                     "per cut", "unlisted subject", "ambiguity", "CRITICAL"):
+            self.assertIn(term, text)
+        self.assertNotIn("mapped (to a reference)", text)
+
+    def test_strict_recast_mapping_keeps_identity_and_scene_roles_separate(self):
+        text = recast_review_item(4)
+        for term in ("observable descriptors", "one approved target",
+                     "selected identity views", "approved text/canon",
+                     "no supplied target image", "appearance only",
+                     "not an identity reference", "style", "location",
+                     "one identity reference serving two subjects", "CRITICAL",
+                     "only one of them", "references.ordered_bindings"):
+            self.assertIn(term, text)
+        self.assertNotIn("bound to one `@Image N`", text)
+
+    def test_strict_recast_wardrobe_honors_named_locks_without_relaxing_counts(self):
+        text = recast_review_item(5)
+        for term in ("approved target references or text/canon",
+                     "named source-clothing locks", "identity or anatomy",
+                     "glasses", "jewellery", "hats", "bags",
+                     "person count per cut", "count or density",
+                     "no additional people", "MAJOR"):
+            self.assertIn(term, text)
+        self.assertNotIn("only the wardrobe and accessories in its reference", text)
+
+    def test_strict_recast_motion_exclusions_honor_text_targets_and_clothing_locks(self):
+        text = recast_review_item(1)
+        for term in ("motion", "camera path", "cuts and timing",
+                     "approved target references or text/canon",
+                     "named source-clothing locks", "appearance exclusion",
+                     "CRITICAL", "model.supported_mode"):
             self.assertIn(term, text)
 
     def test_image_and_video_orders_are_distinct_and_count_every_reference(self):

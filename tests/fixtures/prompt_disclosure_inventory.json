@@ -212,7 +212,9 @@
         ".agents/skills/seed-genjutsu/references/multi-subject-mapping.md",
         ".agents/skills/seed-genjutsu/references/object-swap.md",
         ".agents/skills/seed-genjutsu/references/recast-and-variants.md",
+        ".agents/skills/seed-genjutsu/references/recast-example.md",
         ".agents/skills/seed-genjutsu/references/recast-grammar.md",
+        ".agents/skills/seed-genjutsu/references/restyle-example.md",
         ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
         ".agents/skills/seed-genjutsu/references/restyle-qa.md",
         ".agents/skills/seed-genjutsu/references/restyle.md",
@@ -224,6 +226,7 @@
         ".agents/skills/seed-genjutsu/references/style-presets.md",
         ".agents/skills/seed-genjutsu/references/submission.md",
         ".agents/skills/seed-genjutsu/references/swap-contract.md",
+        ".agents/skills/seed-genjutsu/references/swap-example.md",
         ".agents/skills/seed-genjutsu/references/swap-qa.md",
         ".agents/skills/seed-genjutsu/references/swap-templates.md",
         ".agents/skills/seed-genjutsu/references/understand-prompts.md",
@@ -239,7 +242,7 @@
           ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
           ".agents/skills/seed-genjutsu/references/visual-reference.md"
         ],
-        "loaded_bytes": 47196,
+        "loaded_bytes": 42440,
         "measurement": "Exact bytes for the declared local loading path, not measured agent tokens or behavior."
       }
     }

@@ -110,18 +110,19 @@ Source skill: `seed-genjutsu` (motion-recast mode).
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
 framing changes, cuts and timing, and rebuilds cast, wardrobe, product,
-location and style from references. Mark N/A any item whose feature is absent
-and record why.
+location and style from approved target references or text/canon, honoring
+named source-clothing locks. Mark N/A any item whose feature is absent and
+record why.
 
 ### Motion authority
 
 1. **Motion excludes appearance (`recast.motion_authority`).** The prompt limits
    `@Video 1` to motion, pose sequence, screen positions, camera path, framing,
    cuts and timing, and assigns faces, hair, wardrobe, products, location,
-   palette and style to the references. A motion video with no appearance
-   exclusion reproduces the source look; that is CRITICAL. The operation and
-   task type match the recorded mode decision and capability evidence
-   (`model.supported_mode`).
+   palette and style to approved target references or text/canon, except for
+   named source-clothing locks. A motion video with no appearance exclusion
+   reproduces the source look; that is CRITICAL. The operation and task type
+   match the recorded mode decision and capability evidence (`model.supported_mode`).
 
 2. **Inherit, don't restate.** Only the inherited attributes are named; the
    prompt does not re-describe every source action, which conflicts with the
@@ -130,24 +131,33 @@ and record why.
 ### Subjects and mapping
 
 3. **Every subject has a disposition (`recast.subject_disposition`).** Each
-   visible source subject is listed exactly once as mapped (to a reference),
-   removed, or background extra, and the list agrees with the source
-   inspection or subject map per cut. An unlisted subject, or an unresolved
-   ambiguity carried into the prompt, is CRITICAL.
+   visible source subject is listed exactly once as mapped (to an approved
+   referenced target or approved text-defined incidental target), removed, or
+   background extra, and the list agrees with the source inspection or subject
+   map per cut. Missing required canon remains unresolved and blocks execution;
+   an approved incidental text target alone does not require an image.
+   An unlisted subject, or an unresolved ambiguity carried into the prompt,
+   is CRITICAL.
 
 4. **Unambiguous mapping (`recast.mapping_unambiguous`).** Each mapped subject
    is identified by observable descriptors (screen position, clothing, action)
-   and bound to one `@Image N`, e.g. "the person on the left in the red jacket
-   → @Image 2". Blanket wording ("replace everyone", "the people", "@Images 1–4
-   are the cast") or one reference serving two subjects is CRITICAL. Several
-   views of one subject state that the output contains only one of them
-   (`references.ordered_bindings`).
+   and bound to one approved target: selected identity views with explicit
+   `@Image N` roles, or approved text/canon when there is no supplied target image.
+   Blanket wording ("replace everyone", "the people", "@Images 1–4 are the cast")
+   or one identity reference serving two subjects is CRITICAL. Several views
+   of one subject state that the output contains only one of them
+   (`references.ordered_bindings`). A style or location reference does not
+   implicitly define identity. The generated full-scene still supplies
+   appearance only for the mapped cast; it is not an identity reference and
+   cannot replace explicit target mappings or required canon.
 
 ### Guards
 
 5. **Accessory bleed and extra people (`recast.guards`).** Each target wears
-   only the wardrobe and accessories in its reference; source glasses,
-   jewellery, hats and bags are named where they must not carry over. The
+   only the wardrobe and accessories in its approved target references or
+   text/canon, except for named source-clothing locks. Those locks change
+   outfit only, not target identity or anatomy. Source glasses, jewellery,
+   hats and bags are named where they must not carry over. The
    person count per cut is stated, background extras are given as a count or
    density, and no additional people appear. Missing either guard is MAJOR.
 

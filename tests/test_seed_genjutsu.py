@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import unittest
@@ -17,6 +18,23 @@ RETIRED = (
 MODES = (
     "object-swap", "motion-recast", "restyle",
     "vfx-edit", "source-analysis", "execution",
+)
+EXAMPLES = (
+    (
+        "restyle-grammar", "restyle-example",
+        "Worked example: terrace clip to claymation",
+        "45e842f3b4e1aa156d8a90517e01482dd5cd5e128cf67e739bbe04007c964ede",
+    ),
+    (
+        "recast-grammar", "recast-example",
+        "Worked example: two dancers, new cast, new location",
+        "d94fb4da35f74a3251299f123cb4dcefa597b485753e9c3b803f62ff376f7af6",
+    ),
+    (
+        "swap-templates", "swap-example",
+        "Worked example: hand-held can to product",
+        "591f7cdf8882ad881021a9c59552a0fc9d1532592231a01c9e4f29ee073e9e79",
+    ),
 )
 
 
@@ -48,6 +66,53 @@ class SeedGenjutsuTests(unittest.TestCase):
                     continue
                 with self.subTest(path=path.name, target=target):
                     self.assertTrue((path.parent / target).resolve().exists())
+
+    def test_worked_examples_are_optional_with_original_headings_and_anchors(self):
+        for guide, example, heading, _ in EXAMPLES:
+            with self.subTest(guide=guide):
+                text = (BUNDLE / f"references/{guide}.md").read_text()
+                anchor = heading.lower().replace(":", "").replace(",", "").replace(" ", "-")
+                self.assertIn(f"[{heading}](#{anchor})", text)
+                body = text.split(f"## {heading}\n", 1)[1].strip()
+                self.assertEqual(
+                    body,
+                    f"Optional: read the [full worked example]({example}.md) "
+                    "only when a concrete illustration is needed.",
+                )
+                for entry in ("SKILL.md", "references/restyle.md",
+                              "references/motion-recast.md", "references/object-swap.md"):
+                    self.assertNotIn(f"{example}.md", (BUNDLE / entry).read_text())
+
+    def test_extracted_worked_examples_preserve_original_blocks_byte_for_byte(self):
+        for _, example, heading, digest in EXAMPLES:
+            with self.subTest(example=example):
+                path = BUNDLE / f"references/{example}.md"
+                self.assertTrue(path.is_file(), example)
+                content = path.read_bytes()
+                self.assertTrue(content.startswith(f"## {heading}\n".encode()))
+                self.assertEqual(hashlib.sha256(content).hexdigest(), digest)
+
+    def test_disclosure_inventory_lists_current_references_and_exact_loaded_bytes(self):
+        inventory = json.loads(
+            (ROOT / "tests/fixtures/prompt_disclosure_inventory.json").read_text()
+        )
+        item = next(item for item in inventory["skills"] if item["skill"] == "seed-genjutsu")
+        self.assertEqual(
+            sorted(item["references"]),
+            sorted(path.relative_to(ROOT).as_posix()
+                   for path in (BUNDLE / "references").glob("*.md")),
+        )
+        entry = (BUNDLE / "SKILL.md").read_bytes()
+        self.assertEqual(item["entry_bytes"], len(entry))
+        self.assertEqual(item["after_lines"], len(entry.splitlines()))
+        loading = item["representative_path"]
+        self.assertEqual(
+            loading["loaded_bytes"],
+            sum((ROOT / relative).stat().st_size for relative in loading["files"]),
+        )
+        for _, example, _, _ in EXAMPLES:
+            self.assertNotIn(f".agents/skills/seed-genjutsu/references/{example}.md",
+                             loading["files"])
 
     def test_scope_and_preservation_are_not_expanded_by_the_single_entrypoint(self):
         text = " ".join((BUNDLE / "SKILL.md").read_text().lower().split())
