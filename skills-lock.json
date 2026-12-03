@@ -170,8 +170,8 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seed-tts-3/SKILL.md",
-      "computedHash": "d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2",
-      "sourceNotes": "Adapted from a user-supplied consolidated prompting bundle, entrypoint SHA-256 d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2. Two internal-only reference links omitted; tag revision 52 and language revision 135 snapshots checked on 2026-11-13 retained. Prompt-only, no API calls, audio generation, training or script contracts; explicit Seed TTS 3 routing preserves existing audio defaults. Manual maintenance outside automated sync allowlists."
+      "computedHash": "18d01d6068fdd8b5add71124580b00edb36f5b82cc61ee92e365b54279038eee",
+      "sourceNotes": "Adapted from a user-supplied consolidated prompting bundle, original supplied entrypoint SHA-256 d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2. Two internal-only reference links omitted; tag revision 52 and language revision 135 snapshots checked on 2026-11-13 retained. Peer-reviewed literal-bracket clarification is a local overlay; computedHash records the reviewed entrypoint, not the original source. Prompt-only, no API calls, audio generation, training or script contracts; explicit Seed TTS 3 routing preserves existing audio defaults. Manual maintenance outside automated sync allowlists."
     },
     "seedance-acting-console": {
       "source": "./local",

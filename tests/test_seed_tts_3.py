@@ -15,6 +15,35 @@ EXPECTED_FILES = {
     "references/expressive-speech.md",
     "references/multilingual-dialogue.md",
 }
+LANGUAGE_DEFAULT = re.compile(
+    r"(?i)\b(?:default|always|assume|fallback)\b[^\n.]*"
+    r"\b(?:Tagalog|Taglish|Filipino)\b|"
+    r"\b(?:Tagalog|Taglish|Filipino)\b[^\n.]*"
+    r"\b(?:default|always|assume|fallback)\b"
+)
+
+
+def speech_sentences(text: str) -> list[str]:
+    sentences = []
+    start = 0
+    for match in re.finditer(r"[.!?。！？]", text):
+        position = match.start()
+        is_decimal_point = (
+            match.group() == "."
+            and 0 < position < len(text) - 1
+            and text[position - 1].isdecimal()
+            and text[position + 1].isdecimal()
+        )
+        if is_decimal_point:
+            continue
+        sentence = text[start : match.end()].strip()
+        if sentence:
+            sentences.append(sentence)
+        start = match.end()
+    remainder = text[start:].strip()
+    if remainder:
+        sentences.append(remainder)
+    return sentences
 
 
 class SeedTts3Tests(unittest.TestCase):
@@ -105,13 +134,20 @@ class SeedTts3Tests(unittest.TestCase):
                     self.assertNotRegex(
                         speech, r"Speaker [AB]:|\[speaker|\[pause|\[reset"
                     )
-                    sentences = [
-                        sentence.strip()
-                        for sentence in re.split(r"(?<=[.!?。！？])", speech)
-                        if sentence.strip()
-                    ]
-                    for sentence in sentences:
+                    for sentence in speech_sentences(speech):
                         self.assertRegex(sentence, r"^(?:\[[^\]]+\])+\S")
+
+    def test_sentence_checker_preserves_decimals_and_real_boundaries(self):
+        for text, expected in (
+            ("Pay 3.14 dollars. Then pay 5.", ["Pay 3.14 dollars.", "Then pay 5."]),
+            ("Version 2.5. Next.", ["Version 2.5.", "Next."]),
+            ("Pay 5. Next.", ["Pay 5.", "Next."]),
+            ("こんにちは。안녕하세요!", ["こんにちは。", "안녕하세요!"]),
+            (" \n ", []),
+            ("No final punctuation", ["No final punctuation"]),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(speech_sentences(text), expected)
 
     def test_exact_text_empty_input_and_listening_limits_remain_explicit(self):
         text = " ".join((BUNDLE / "SKILL.md").read_text().split())
@@ -128,6 +164,37 @@ class SeedTts3Tests(unittest.TestCase):
         ):
             with self.subTest(concept=concept):
                 self.assertIn(concept, text)
+
+    def test_literal_brackets_require_clarification_not_invented_escaping(self):
+        text = " ".join((BUNDLE / "SKILL.md").read_text().split())
+        for concept in (
+            "literal bracketed speech",
+            "not permission to remove it",
+            "literal escape syntax is unverified",
+            "ask for approval",
+            "Do not invent escaping",
+            "unresolved literal-versus-control conflict",
+        ):
+            with self.subTest(concept=concept):
+                self.assertIn(concept, text)
+        self.assertIn("The label says `[happy]`.", text)
+
+    def test_language_default_guard_catches_either_word_order(self):
+        for statement in (
+            "Default to Taglish.",
+            "Use Tagalog by default.",
+            "Filipino is the fallback language.",
+            "Always use Tagalog.",
+        ):
+            with self.subTest(statement=statement):
+                self.assertIsNotNone(LANGUAGE_DEFAULT.search(statement))
+        for statement in (
+            "Use the requested language.",
+            "Pure Tagalog stays in Tagalog.",
+            "Taglish only when requested.",
+        ):
+            with self.subTest(statement=statement):
+                self.assertIsNone(LANGUAGE_DEFAULT.search(statement))
 
     def test_claude_alias_resolves_to_the_same_project_bundle(self):
         alias = ROOT / ".claude/skills" / NAME
@@ -147,11 +214,7 @@ class SeedTts3Tests(unittest.TestCase):
         self.assertIn("For Taglish, preserve intentional", expressive)
         for document in BUNDLE.rglob("*.md"):
             with self.subTest(document=document.name):
-                self.assertNotRegex(
-                    document.read_text(),
-                    r"(?i)\b(?:default|always|assume|fallback)\b[^\n.]*"
-                    r"\b(?:Tagalog|Taglish|Filipino)\b",
-                )
+                self.assertNotRegex(document.read_text(), LANGUAGE_DEFAULT)
 
     def test_routing_preserves_existing_audio_defaults_and_manual_maintenance(self):
         agents = " ".join((ROOT / "AGENTS.md").read_text().split())

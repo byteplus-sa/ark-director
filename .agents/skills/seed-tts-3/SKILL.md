@@ -44,6 +44,15 @@ Treat the prompt as **literal speech text**, not a chat prompt. Keep directions
 such as "read this happily", stage directions, speaker names, language labels,
 and production notes outside the spoken block.
 
+Distinguish intended controls from **literal bracketed speech** in supplied
+copy. For example, the user may want to speak the label in The label says
+`[happy]`. Catalogue membership is not permission to remove it or reinterpret
+it as a delivery cue. When literal escape syntax is unverified, explain the
+conflict and ask for approval of a spelled-out spoken rendering. Do not invent
+escaping, silently strip brackets, or substitute a vocalization. Keep an
+unresolved literal-versus-control conflict out of ready-to-synthesize
+**Speech Text**; return a focused clarification instead.
+
 Use natural punctuation to shape phrases. When rewriting is permitted, prefer
 short conversational sentences, contractions, questions, and vocabulary suited
 to the audience. Preserve legal wording, numbers, and approved copy when exact
@@ -110,8 +119,9 @@ is outside this prompting guide; do not invent parameter values or syntax.
 Keep the language of reference audio separate from the intended speech language.
 
 **Pure Tagalog** stays in Tagalog. **Taglish** preserves deliberate
-Tagalog-English mixing. English words inside documented control brackets are
-delivery tags, not English speech to insert.
+Tagalog-English mixing. English words intentionally used as documented controls
+are delivery tags, not English speech to insert. Apply the literal-bracket
+clarification rule when those words are intended as spoken copy.
 
 Use the **101-entry language catalogue** as a coverage snapshot, not a promise
 of voice availability, flawless pronunciation, or a regional accent. Generic

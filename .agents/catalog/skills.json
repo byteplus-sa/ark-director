@@ -251,7 +251,7 @@
       "dependencies": [],
       "source_revision": "user-supplied-consolidated-2026-12-02",
       "upstream_hash": "d2e651239e9a44b85b0bdfc7446081d7e72fb6a6039b65062e07b65c62b9a6c2",
-      "overlay_notes": "User-supplied consolidated prompting bundle. Two internal-only reference links omitted while retaining tag revision 52 and language revision 135 snapshots checked on 2026-11-13. Existing audio routes and defaults unchanged; maintained manually outside automated sync allowlists. No API calls, generation, training or script contracts."
+      "overlay_notes": "User-supplied consolidated prompting bundle. Two internal-only reference links omitted while retaining tag revision 52 and language revision 135 snapshots checked on 2026-11-13. Peer-reviewed overlay distinguishes literal bracketed speech from intended controls and requires approval before a spoken rendering when escaping is unverified. Existing audio routes and defaults unchanged; maintained manually outside automated sync allowlists. No API calls, generation, training or script contracts."
     },
     "seedance-acting-console": {
       "kind": "leaf",
