@@ -161,7 +161,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 
 ## Skills
 
-The workspace ships with **77 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
+The workspace ships with **78 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
 
 ### Production Orchestration
 
@@ -247,6 +247,7 @@ The workspace ships with **77 skills** locally. Independent skills package creat
 |---|---|
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
+| **seed-tts-3** | Author explicitly selected Seed TTS 3 speech with sentence-level tags, pronunciation guidance, multilingual passages and stable dialogue turns; no API calls or audio generation. |
 | **seed-audio-commercial** | Produce dramatic, story-driven audio commercials with BytePlus Seed Audio 1.0. |
 | **audio-dubbing** | Dubs video or audio from one language to another using Seed Audio 1.0 voice cloning (TA2A). |
 | **audio-split** | Splits an audio file into segments for Seed Audio reference preparation. |
@@ -328,6 +329,7 @@ is managed separately:
 
 | Source | Type | Examples |
 |---|---|---|
+| **User-supplied prompting bundle** | `local` | `seed-tts-3`; consolidated speech-authoring guidance with portable catalogue snapshots, maintained manually outside automated sync allowlists |
 | **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `film-production`, `micro-drama`, `filipino-micro-drama`, `template-factory`, `html-graphic-render`, `brief-intake`, `prompt-review`, `media-review`, `scene-craft`, `blocking-map`, `acting-direction`, `ugc-ad-modes`, `ugc-motion-presets`, `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `color-grade-palettes`, `blender-to-seedance` |
 | **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*` and `general-video` (10 skills; `hyperframes-studio` is the Studio conventions skill) — other workflow skills are not vendored and are never installed on demand; the upstream `media-use` skill is intentionally not installed |
 | **Blender (vendored)** | `github: ra100/blender-claude-plugin` | `blender-*` (8 skills) |
