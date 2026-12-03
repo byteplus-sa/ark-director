@@ -65,33 +65,6 @@
       }
     },
     {
-      "skill": "seedance-vfx-prompt",
-      "before_lines": 1044,
-      "after_lines": 246,
-      "before_bytes": 51833,
-      "entry_bytes": 13248,
-      "references": [
-        ".agents/skills/seedance-vfx-prompt/references/compact-legacy.md",
-        ".agents/skills/seedance-vfx-prompt/references/fidelity-and-continuity.md",
-        ".agents/skills/seedance-vfx-prompt/references/integration-and-timing.md",
-        ".agents/skills/seedance-vfx-prompt/references/legacy-source-and-change.md",
-        ".agents/skills/seedance-vfx-prompt/references/legacy-vfx-levels.md",
-        ".agents/skills/seedance-vfx-prompt/references/seedance-25-edit.md"
-      ],
-      "retained_section_count": 6,
-      "extracted_section_count": 21,
-      "baseline_note": "Entry size before progressive disclosure, after immediate reliability corrections. Byte count is not model token usage.",
-      "representative_path": {
-        "scenario": "Default 2.5 background edit",
-        "files": [
-          ".agents/skills/seedance-vfx-prompt/SKILL.md",
-          ".agents/skills/seedance-vfx-prompt/references/seedance-25-edit.md"
-        ],
-        "loaded_bytes": 21853,
-        "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
-      }
-    },
-    {
       "skill": "seedream-prompt",
       "before_lines": 689,
       "after_lines": 139,
@@ -219,29 +192,58 @@
       }
     },
     {
-      "skill": "seedance-vfx-pipeline",
-      "before_lines": 512,
-      "after_lines": 304,
-      "before_bytes": 22126,
-      "entry_bytes": 19952,
+      "skill": "seed-genjutsu",
+      "before_lines": 1282,
+      "after_lines": 154,
+      "before_bytes": 72791,
+      "entry_bytes": 9890,
       "references": [
-        ".agents/skills/seedance-vfx-pipeline/references/delivery-and-manifest.md",
-        ".agents/skills/seedance-vfx-pipeline/references/recast-and-variants.md",
-        ".agents/skills/seedance-vfx-pipeline/references/shot-chaining.md",
-        ".agents/skills/seedance-vfx-pipeline/references/submission.md"
+        ".agents/skills/seed-genjutsu/references/audio-and-lipsync.md",
+        ".agents/skills/seed-genjutsu/references/compact-legacy.md",
+        ".agents/skills/seed-genjutsu/references/delivery-and-manifest.md",
+        ".agents/skills/seed-genjutsu/references/execution.md",
+        ".agents/skills/seed-genjutsu/references/fidelity-and-continuity.md",
+        ".agents/skills/seed-genjutsu/references/guards-and-failures.md",
+        ".agents/skills/seed-genjutsu/references/integration-and-timing.md",
+        ".agents/skills/seed-genjutsu/references/legacy-source-and-change.md",
+        ".agents/skills/seed-genjutsu/references/legacy-vfx-levels.md",
+        ".agents/skills/seed-genjutsu/references/manifest-format.md",
+        ".agents/skills/seed-genjutsu/references/motion-recast.md",
+        ".agents/skills/seed-genjutsu/references/multi-subject-mapping.md",
+        ".agents/skills/seed-genjutsu/references/object-swap.md",
+        ".agents/skills/seed-genjutsu/references/recast-and-variants.md",
+        ".agents/skills/seed-genjutsu/references/recast-example.md",
+        ".agents/skills/seed-genjutsu/references/recast-grammar.md",
+        ".agents/skills/seed-genjutsu/references/restyle-example.md",
+        ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
+        ".agents/skills/seed-genjutsu/references/restyle-qa.md",
+        ".agents/skills/seed-genjutsu/references/restyle.md",
+        ".agents/skills/seed-genjutsu/references/scene-image.md",
+        ".agents/skills/seed-genjutsu/references/seedance-25-edit.md",
+        ".agents/skills/seed-genjutsu/references/shot-chaining.md",
+        ".agents/skills/seed-genjutsu/references/source-analysis.md",
+        ".agents/skills/seed-genjutsu/references/style-catalog.md",
+        ".agents/skills/seed-genjutsu/references/style-presets.md",
+        ".agents/skills/seed-genjutsu/references/submission.md",
+        ".agents/skills/seed-genjutsu/references/swap-contract.md",
+        ".agents/skills/seed-genjutsu/references/swap-example.md",
+        ".agents/skills/seed-genjutsu/references/swap-qa.md",
+        ".agents/skills/seed-genjutsu/references/swap-templates.md",
+        ".agents/skills/seed-genjutsu/references/understand-prompts.md",
+        ".agents/skills/seed-genjutsu/references/vfx-edit.md",
+        ".agents/skills/seed-genjutsu/references/visual-reference.md"
       ],
-      "retained_section_count": 9,
-      "extracted_section_count": 7,
-      "baseline_note": "Entry size before progressive disclosure, after immediate reliability corrections. Byte count is not model token usage.",
+      "baseline_note": "Combined entrypoints at f9114e9ed1388a0d83ccf80cbf325e5f6db5a0cd before consolidation; no measured token or behavioral claim.",
       "representative_path": {
-        "scenario": "Submit and deliver VFX edit",
+        "scenario": "Default-on scene-matched restyle prompt handoff",
         "files": [
-          ".agents/skills/seedance-vfx-pipeline/SKILL.md",
-          ".agents/skills/seedance-vfx-pipeline/references/submission.md",
-          ".agents/skills/seedance-vfx-pipeline/references/delivery-and-manifest.md"
+          ".agents/skills/seed-genjutsu/SKILL.md",
+          ".agents/skills/seed-genjutsu/references/restyle.md",
+          ".agents/skills/seed-genjutsu/references/restyle-grammar.md",
+          ".agents/skills/seed-genjutsu/references/visual-reference.md"
         ],
-        "loaded_bytes": 31571,
-        "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
+        "loaded_bytes": 42440,
+        "measurement": "Exact bytes for the declared local loading path, not measured agent tokens or behavior."
       }
     }
   ],

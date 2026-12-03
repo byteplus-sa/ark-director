@@ -19,7 +19,7 @@ the repo scripts. Local state follows the repo naming contract: prompt snapshot
 | --- | --- |
 | Photo as `first_frame`, `last_frame` or `reference_image` | `ark_job_submit` with `tool_name: "media_upload"`, `arguments.input: {media_type, mime_type, file_path, key_prefix, expires_in_seconds}`. The result URL is a signed, expiring transport value: pass it into the request, never write it to a file or a message |
 | Missing start frame (giant frame, destination image, water wall, palm-up frame) | `seedream_generate_image` through `ark_job_submit`, the user's photo as `@Image 1` bound for identity only, size matching the target ratio. Do not pass `output_path` through the job |
-| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seedance-restyle`; preserve source audio and use selected identity references where applicable |
+| Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seed-genjutsu` (restyle mode); preserve source audio and use selected identity references where applicable |
 
 A generated or edited image is not usable as a reference until it is saved
 locally, hashed, inspected and approved: write a candidate review (criteria,

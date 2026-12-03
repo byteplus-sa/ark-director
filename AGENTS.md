@@ -110,6 +110,10 @@ uses the blocking-map capability.
 All general Seedance prompt writing, including edits and extensions, uses the
 single `seedance-prompt` skill for any selected exact model. Conditional guidance
 lives in its same-skill references; specialized capabilities remain separate.
+Use `seed-genjutsu` for specialized source transformations: character or element
+swaps, motion recasts, restyles, VFX edits, subject analysis and authorized
+execution. Load only its selected internal mode. Analysis-only and prompt-only
+requests do not authorize generation or production-state changes.
 Resolve review applicability by model and operation before genre or
 language. [Execution profiles](.agents/contracts/seedance-execution-profiles.md)
 bind new capability evidence to independent provider/schema-revision expectations
