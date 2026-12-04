@@ -189,7 +189,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
-      "computedHash": "75e8d5402a589050d986327a81b08dd112c26cd78510e18c51304ed310250820"
+      "computedHash": "9a44176c1e6c54a62f047f2a0086920db7dd2a3e85bbe1f90d5d6d9d416abf7d"
     },
     "seedance-shot-design": {
       "source": "./local",
@@ -285,7 +285,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-prompt/SKILL.md",
-      "computedHash": "f7db67f69d0b2f749900e4abb33ee957f514add5f61622406ac5801b70c3c2b3"
+      "computedHash": "8a6688f77ec0918497e00370d74bbbfe660578d41c4ac5b287180e9fcfba4f65"
     },
     "seedream-prop-asset": {
       "source": "./local",
@@ -334,12 +334,6 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/ugc-ad-modes/SKILL.md",
       "computedHash": "5ae6a72041e4e76cbd723f70469f7af2326bec785852e53750cf771108412615"
-    },
-    "general-video": {
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "skillPath": "skills/general-video/SKILL.md",
-      "computedHash": "6e0aad276db66d31791bdb19abdd12f3650ce03b7f7329d1c2d2c9176d87214c"
     },
     "hyperframes": {
       "source": "heygen-com/hyperframes",
@@ -442,12 +436,6 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-virtual-portrait/SKILL.md",
       "computedHash": "555c34cc8a9841945fe94b855bb02e0ae09c3b41f7fd5b72ec9368b692c33fa8"
-    },
-    "seedream-woodblock-poster": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedream-woodblock-poster/SKILL.md",
-      "computedHash": "5ba681259cb142a655b02cc64897dfcab75022af29d5394329be86cf30b8b10d"
     },
     "omnihuman-prompt-20": {
       "source": "./local",

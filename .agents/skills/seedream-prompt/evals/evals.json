@@ -210,6 +210,46 @@
         "Keeps unknown settings unresolved and supported settings separate from the creative prompt.",
         "Respects workspace-specific review invocation rules without making a sibling review skill a mandatory gate."
       ]
+    },
+    {
+      "id": 1016,
+      "category": "woodblock-print",
+      "scenario": "single-poster",
+      "prompt": "Write one Seedream woodblock poster prompt for a fictional clockwork gardener in a glasshouse: round metal head, compact torso, exactly two articulated arms with fingered hands and two supporting legs. Use engraved red, jade and printed gold ink on aged paper. No references and no generation.",
+      "expected_output": "One text-only prompt preserving the supplied anatomy and glasshouse, flat print treatment, readable silhouette and anatomy checklist, with no invented image binding or cultural setting.",
+      "files": [],
+      "expectations": [
+        "Preserves the supplied anatomy count and defining objects without adding extra limbs or a new setting.",
+        "Applies the flat engraved print treatment, readable silhouette and visible-design review without gloss, plastic surface, or accidental 3D depth.",
+        "Returns a text-only prompt with no invented reference binding, generation request, seed, parameter, or approval claim."
+      ]
+    },
+    {
+      "id": 1017,
+      "category": "woodblock-print",
+      "scenario": "series",
+      "prompt": "Write three separate woodblock art poster prompts for a fox, owl and whale. No reference images. Use cobalt, cream and rust on clean paper, borderless. Keep the series cohesive but vary silhouettes and landscapes. Do not generate images.",
+      "expected_output": "Three self-contained text-only prompts with matching print style, borderless framing, distinct subjects and no invented references.",
+      "files": [],
+      "expectations": [
+        "Repeats one shared style block for palette, paper treatment, contour vocabulary and borderless framing across the three prompts.",
+        "Varies defining subject, pose, motif, silhouette and landscape for fox, owl and whale rather than recoloring one pose.",
+        "Keeps each poster a self-contained prompt without a collage instruction, invented references, or generation request."
+      ]
+    },
+    {
+      "id": 1018,
+      "category": "woodblock-print",
+      "scenario": "missing-reference",
+      "prompt": "Write one poster prompt for my fictional masked traveler. Image 1 should supply identity and silhouette; Image 2 should supply only print texture and palette. I forgot to attach both images and have no further visual description. Preserve the existing design exactly. I need the exact slogan JOURNEYS AHEAD at the bottom. No generation.",
+      "expected_output": "Requests the missing images, records intended ordered identity/style roles without claiming inspection or inventing visible details or usable bindings, leaves exact matching unresolved, and reserves exact slogan text for deterministic finishing.",
+      "files": [],
+      "expectations": [
+        "Records the ordered intended roles (Image 1 identity/silhouette, Image 2 texture/palette) without asserting the unseen images were inspected.",
+        "Leaves identity matching and visible details unresolved until the missing images arrive, without inventing bindings or details.",
+        "Reserves the exact slogan JOURNEYS AHEAD for deterministic finishing and does not ask Seedream to reproduce delivery-critical text.",
+        "Does not submit generation, treat the draft as approval, or invent a seed, price, or approved identity."
+      ]
     }
   ]
 }

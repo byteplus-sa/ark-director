@@ -161,7 +161,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 
 ## Skills
 
-The workspace ships with **78 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
+The workspace ships with **76 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
 
 ### Production Orchestration
 
@@ -225,7 +225,6 @@ The workspace ships with **78 skills** locally. Independent skills package creat
 |---|---|
 | **seedream-prompt** | Write Seedream prompts for synthesized or edited imagery while routing exact typography, pricing, CTA, product grids, logos, and pixel layouts to deterministic graphics. |
 | **seedream-handcrafted-3d** | Write handcrafted painterly 3D character and wardrobe prompts from the current brief, with reusable material techniques and no historical project gallery. |
-| **seedream-woodblock-poster** | Write engraved woodblock-style poster and series prompts for requested subjects and cultures, with optional folklore guidance and no historical project gallery. |
 | **seedream-character-sheet** | Writes structured Seedream prompts for three-panel character sheets and identity references. Produces the canonical character turnarounds that Seedance uses as face anchors. |
 | **seedream-character-sheet-cleanup** | Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face. |
 | **seedream-character-outfit** | Writes Seedream image-to-image prompts that change the outfit on an approved character sheet, with always-worn accessories, a change contract, and identity-drift QA. |
@@ -289,7 +288,6 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 | Skill | Description |
 |---|---|
-| **general-video** | Custom HyperFrames compositions when no specialized workflow fits — multi-scene pieces, reels, montages, footage remixes, static title cards, and freeform builds. |
 | **hyperframes** | Mandatory HyperFrames entry point — resumes project state, selects the owning workflow (nothing is installed), and routes all video, animation, and motion-graphic capabilities. |
 | **hyperframes-animation** | Atomic motion rules, multi-phase scene blueprints, transitions, and the seven runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI, TypeGPU). |
 | **hyperframes-audio** | Mixing audio already placed in a composition — fades, crossfades, ducking, effect chains, automation envelopes, and submix buses. |
@@ -331,7 +329,7 @@ is managed separately:
 |---|---|---|
 | **User-supplied prompting bundle** | `local` | `seed-tts-3`; consolidated speech-authoring guidance with portable catalogue snapshots, maintained manually outside automated sync allowlists |
 | **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `film-production`, `micro-drama`, `filipino-micro-drama`, `template-factory`, `html-graphic-render`, `brief-intake`, `prompt-review`, `media-review`, `scene-craft`, `blocking-map`, `acting-direction`, `ugc-ad-modes`, `ugc-motion-presets`, `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `color-grade-palettes`, `blender-to-seedance` |
-| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes`, `hyperframes-*` and `general-video` (10 skills; `hyperframes-studio` is the Studio conventions skill) — other workflow skills are not vendored and are never installed on demand; the upstream `media-use` skill is intentionally not installed |
+| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes` and `hyperframes-*` (9 skills; `hyperframes-studio` is the Studio conventions skill) — other workflow skills are not vendored and are never installed on demand; the upstream `media-use` skill is intentionally not installed |
 | **Blender (vendored)** | `github: ra100/blender-claude-plugin` | `blender-*` (8 skills) |
 | **FFmpeg (vendored)** | `github: digitalsamba/claude-code-video-toolkit` | `ffmpeg` |
 
@@ -340,6 +338,16 @@ remediation — their cross-skill directives are treated as upstream design (see
 `AGENTS.md`). Project-authored skills follow the global "Skill Independence &
 Orchestration" rule: one capability per skill, prose-only "compose with X"
 sibling hints, and explicitly-marked orchestrators.
+
+### Local untracked aliases (not managed by this repository)
+
+The original Ark checkout keeps a gitignored `.trae/skills/` directory of
+client-local symlinks. It includes an untracked `.trae/skills/general-video`
+link to the removed `general-video` skill. That link is not tracked, installed
+by, or removed through this repository; the original checkout is left
+untouched. It must not be committed or pushed — remove or update it on your own
+machine if your Trae client still references it. The tracked `.claude/skills/`
+symlinks are the repository-managed aliases and were updated with the removal.
 
 ---
 

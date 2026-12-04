@@ -37,7 +37,7 @@ A GitHub PR URL is not a website source. A named or adopted recipe already carri
 **6 — The two run-shape questions** — where the route's entry applies them, asked after the must-haves, each on its own:
 
 - **(a) Storyboard?** Review the plan in chat, wireframe sketches on a `storyboard.html` sheet, and the finished piece pass by pass (`review-loop.md`) — recommended for anything beyond a couple of scenes — or skip the review and get one finished video from the confirmed brief.
-- **(b) Automation or companion?** **Automation** — the matched workflow's pipeline executes the brief end to end. **Companion** — build it together in `/general-video` with every HyperFrames capability on the table; the route's answers still describe the video, general-video executes them.
+- **(b) Automation or companion?** **Automation** — the matched workflow's pipeline executes the brief end to end. **Companion** — build it together in the `/hyperframes` entry, assembling installed domain skills; the route's answers still describe the video, and the entry and those installed domains execute them. No separate companion pipeline is installed.
 
 These two are **orthogonal — never merge them into one menu.** All four `flow` × `storyboard` combinations are valid user choices (a companion run runs the same review passes when `storyboard: yes`); a flattened three-option list ("storyboard review / one shot / companion") silently makes companion-with-storyboard unselectable. When a diagram or source material summarizes the outcomes as three branches, that is the derived behavior (`brief-contract.md` § 1), not the question shape. In a form-style question UI, keep (a) and (b) as two separate selects.
 
@@ -58,7 +58,7 @@ The full route-filtered slice appears only when the user asks what else is possi
 - **Stated and inferred, apart.** Present the locked brief as one summary — deferred asks and the run's shape included — with what the user answered and what was inferred or defaulted as two visibly separate groups, receipts on both. The inferred group is where corrections live; an autonomous heads-up is mostly that group.
 - **Revision is not confirmation.** When the user corrects the summary, fold the change in and present it again; never execute an edited-but-unconfirmed brief.
 
-Then enter the workflow (`flow: companion` → `/general-video`; otherwise the matched route), installing it first per the SKILL.md's install step. The workflow's Setup writes `BRIEF.md` from this summary as its **first action after `hyperframes init`** (never before — `init` refuses a non-empty directory), using the canonical frontmatter below and preserving the user's important wording in the body — the chosen pitch, when there is one, under `## Intent`. It then records the preference-backed fields (`brief-format.md` names the subset), and asks no brief question again.
+Then enter the workflow (`flow: companion` → continue in the `/hyperframes` entry, with no workflow install; otherwise the matched route, installed first per the SKILL.md's install step). The workflow's Setup writes `BRIEF.md` from this summary as its **first action after `hyperframes init`** (never before — `init` refuses a non-empty directory), using the canonical frontmatter below and preserving the user's important wording in the body — the chosen pitch, when there is one, under `## Intent`. It then records the preference-backed fields (`brief-format.md` names the subset), and asks no brief question again.
 
 ## BRIEF.md frontmatter — the carry-away artifact
 
@@ -66,8 +66,8 @@ The interview's deliverable. Every later "what did the route require?" re-reads 
 
 | Key                                                                       | Meaning                                                                                        | Example                     |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------- |
-| `workflow`                                                                | the executing workflow (companion runs record `general-video`)                                 | `faceless-explainer`        |
-| `flow`                                                                    | `automation` — the matched workflow's pipeline · `companion` — co-creation in `/general-video` | `automation`                |
+| `workflow`                                                                | the executing workflow; companion runs are executed in the `/hyperframes` entry orchestrating installed domains | `faceless-explainer`        |
+| `flow`                                                                    | `automation` — the matched workflow's pipeline · `companion` — co-creation in the `/hyperframes` entry with installed domain skills | `automation`                |
 | `storyboard`                                                              | `yes` — plan and sketches reviewed before the build · `no` — one shot from the confirmed brief | `yes`                       |
 | `message`                                                                 | the ONE thing the video must communicate                                                       | `"Ship it in an afternoon"` |
 | `destination` / `aspect` / `language` / `audience` / `length` / `angle` … | the registry fields this route confirmed                                                       | —                           |

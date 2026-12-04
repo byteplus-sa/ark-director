@@ -113,7 +113,7 @@ class PerformanceIntegrationTests(unittest.TestCase):
         retained = {
             "ugc-ad-modes", "ugc-motion-presets", "seedance-motion-design",
             "seed-genjutsu", "seedance-music-video", "seedance-effects-studio",
-            "blender-to-seedance", "general-video",
+            "blender-to-seedance",
         }
         for path in (".agents/catalog/skills.json", "skills-lock.json"):
             self.assertTrue(retained <= set(json.loads(read(path))["skills"]))
