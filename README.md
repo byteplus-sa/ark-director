@@ -406,7 +406,9 @@ and synthetic registration tests are not evidence of improved generated media.
 
 ## License
 
-This is an internal workspace. See the repository for license details.
+Repository-authored code and documentation are licensed under the
+[MIT License](LICENSE). Third-party components and assets retain their own
+licenses and notices; this license does not relicense those materials.
 
 ## Offline maintenance checks
 
