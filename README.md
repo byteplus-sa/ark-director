@@ -161,7 +161,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 
 ## Skills
 
-The workspace ships with **77 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
+The workspace ships with **71 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
 
 ### Production Orchestration
 
@@ -289,15 +289,9 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 | Skill | Description |
 |---|---|
-| **hyperframes** | Mandatory HyperFrames entry point — resumes project state, selects the owning workflow (nothing is installed), and routes all video, animation, and motion-graphic capabilities. |
-| **hyperframes-animation** | Atomic motion rules, multi-phase scene blueprints, transitions, and the seven runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI, TypeGPU). |
-| **hyperframes-audio** | Mixing audio already placed in a composition — fades, crossfades, ducking, effect chains, automation envelopes, and submix buses. |
-| **hyperframes-cli** | HyperFrames CLI development loop — init, add, catalog, capture, lint, check, snapshot, and render workflows, run through the pinned workspace entry. |
-| **hyperframes-core** | Composition contract for renderable HTML video — timing data-attributes, clips, tracks, sub-compositions, variables, determinism rules, and validation. |
-| **hyperframes-creative** | Non-animation creative direction — design specs, palettes, typography, narration, beat planning, audio-reactive visuals, and brand style. |
-| **hyperframes-keyframes** | Seek-safe 2D/3D keyframes — punch-ins, camera moves, Ken Burns, match-cut handoffs, masks, SVG morph/draw, and runtime-specific APIs. |
-| **hyperframes-registry** | Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals. |
-| **hyperframes-studio** | Working with a person in HyperFrames Studio — when a message asks for a change at all, how a new film is planned and built, and timeline layout conventions with safe zones; the final gate runs through studio_project.py check. |
+| **hyperframes** | Consolidated HTML-video composition, motion, design, Studio layout and scoped audio guidance with workspace safeguards. |
+| **hyperframes-cli** | Current CLI guidance through the pinned workspace entrypoints; verify newer commands before use. |
+| **hyperframes-registry** | Find and wire editable registry blocks and components, checking compatibility with the retained renderer. |
 
 ### Blender — 3D Pipeline
 
@@ -330,7 +324,7 @@ is managed separately:
 |---|---|---|
 | **User-supplied prompting bundle** | `local` | `seed-tts-3`; consolidated speech-authoring guidance with portable catalogue snapshots, maintained manually outside automated sync allowlists |
 | **Project-authored** | `local` | All `seedance-*`, `seedream-*`, `seed-audio-*`, `film-production`, `micro-drama`, `filipino-micro-drama`, `template-factory`, `html-graphic-render`, `brief-intake`, `prompt-review`, `media-review`, `scene-craft`, `blocking-map`, `acting-direction`, `ugc-ad-modes`, `ugc-motion-presets`, `ffmpeg-scene-transitions`, `ffmpeg-side-by-side-comparison`, `lark-showcase-aigc`, `showcase-html`, `color-grade-palettes`, `blender-to-seedance` |
-| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | `hyperframes` and `hyperframes-*` (9 skills; `hyperframes-studio` is the Studio conventions skill) — other workflow skills are not vendored and are never installed on demand; the upstream `media-use` skill is intentionally not installed |
+| **HyperFrames (vendored)** | `github: heygen-com/hyperframes` | Official v0.10.15: `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (3 skills); six domain entrypoints consolidated. Renderer remains 0.8.141; `media-use` stays excluded. |
 | **Blender (vendored)** | `github: ra100/blender-claude-plugin` | `blender-*` (8 skills) |
 | **FFmpeg (vendored)** | `github: digitalsamba/claude-code-video-toolkit` | `ffmpeg` |
 

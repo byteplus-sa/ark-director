@@ -1,3 +1,5 @@
+**Workspace override:** Read [workspace rules](../../hyperframes/references/workspace-overlay.md) first. The renderer stays at 0.8.141; newer features need verification. Privacy, native-audio preservation, brief-led choices and the existing production owner override conflicting upstream recipes.
+
 # Compare and batch rendering
 
 Use these commands for deliberate visual comparison or variable-driven template output. They do not replace `lint`, `check`, final preview approval, or output verification.

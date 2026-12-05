@@ -1,3 +1,5 @@
+**Workspace override:** Read [workspace rules](../../hyperframes/references/workspace-overlay.md) first. The renderer stays at 0.8.141; newer features need verification. Privacy, native-audio preservation, brief-led choices and the existing production owner override conflicting upstream recipes.
+
 # Component quality bar
 
 What a catalog component has to be for us to keep shipping it. Every criterion here comes from a

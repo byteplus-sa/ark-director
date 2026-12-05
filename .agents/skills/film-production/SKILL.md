@@ -101,7 +101,7 @@ between modalities.
 | Model submission, polling, artifact access, speech-to-text | `ark-mcp` |
 | Animated exact graphics or timed overlays | appropriate HyperFrames skill |
 | Assembly, media transforms, captions, explicitly requested audio edits | appropriate HyperFrames or FFmpeg skill; the result is placed in Studio and rendered with `studio_project.py render` |
-| Studio project, stage gates, review and selection | `studio_project.py` with the `hyperframes-studio` conventions; pre-Studio canvas projects use `showcase-html` |
+| Studio project, stage gates, review and selection | `studio_project.py` with `hyperframes` composition conventions and workspace overlay; pre-Studio canvas projects use `showcase-html` |
 
 <!-- markdownlint-enable MD013 -->
 

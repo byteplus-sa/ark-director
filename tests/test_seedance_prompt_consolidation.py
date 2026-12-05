@@ -105,11 +105,14 @@ class PromptConsolidationTests(unittest.TestCase):
         self.assertNotIn("never what it should not show", audio)
         self.assertIn("Necessary exclusions", audio)
 
-    def test_readme_skill_count_matches_installed_bundles(self):
+    def test_readme_skill_count_matches_published_catalog(self):
         text = (ROOT / "README.md").read_text()
         declared = re.search(r"ships with \*\*(\d+) skills\*\*", text)
         self.assertIsNotNone(declared)
-        self.assertEqual(int(declared.group(1)), len(list(SKILLS.glob("*/SKILL.md"))))
+        catalog = json.loads((ROOT / ".agents/catalog/skills.json").read_text())["skills"]
+        self.assertEqual(int(declared.group(1)), len(catalog))
+        for name in catalog:
+            self.assertTrue((SKILLS / name / "SKILL.md").is_file(), name)
 
     def test_metadata_validation_rejects_retired_entrypoints_but_keeps_specialists(self):
         for name in (*RETIRED, "seedance-prompt", "seedance-prompt-25-filipino"):

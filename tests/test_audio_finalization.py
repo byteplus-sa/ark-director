@@ -70,7 +70,7 @@ class AudioPolicyTests(unittest.TestCase):
 
     def test_vendor_audio_overlay_is_recorded_without_replacing_upstream_hash(self):
         catalog = json.loads((ROOT / ".agents/catalog/skills.json").read_text())
-        entry = catalog["skills"]["hyperframes-audio"]
+        entry = catalog["skills"]["hyperframes"]
         self.assertIn("audio-preservation overlay", entry["overlay_notes"])
         self.assertIn("re-vendoring", entry["overlay_notes"])
         self.assertTrue(entry["upstream_hash"])

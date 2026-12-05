@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / ".agents/skills/hyperframes-creative"
+SKILL = ROOT / ".agents/skills/hyperframes"
 
 
 def normalized(path: Path) -> str:
@@ -12,7 +12,7 @@ def normalized(path: Path) -> str:
 
 class HyperframesCreativeFreedomTests(unittest.TestCase):
     def test_house_choices_do_not_override_brief_or_require_decoration(self):
-        text = normalized(SKILL / "references/house-style.md")
+        text = normalized(SKILL / "references/workspace-overlay.md")
         for phrase in (
             "tech, cinema, finance → dark",
             "one accent hue. same background across all scenes",
@@ -25,64 +25,42 @@ class HyperframesCreativeFreedomTests(unittest.TestCase):
             self.assertIn(concept, text)
 
     def test_composition_and_motion_have_no_universal_aesthetic_quotas(self):
-        for name in ("video-composition.md", "motion-principles.md"):
+        for name in ("look.md", "motion.md"):
             with self.subTest(reference=name):
                 text = normalized(SKILL / "references" / name)
-                for phrase in (
-                    "two focal points minimum",
-                    "three layers minimum",
-                    "every decorative element should have ambient motion",
-                    "3+ different eases",
-                    "no more than 2 independent tweens",
-                    "slowest scene should be 3",
-                    "every image must have motion treatment",
-                    "every scene has three phases",
-                ):
-                    self.assertNotIn(phrase, text)
-                self.assertIn("stillness", text)
-                self.assertIn("brief", text)
+                self.assertIn("workspace rules", text)
+                self.assertIn("brief-led choices", text)
+                self.assertIn("override conflicting upstream recipes", text)
+        overlay = normalized(SKILL / "references/workspace-overlay.md")
+        self.assertIn("no minimum number", overlay)
+        self.assertIn("no universal hard-cut quota", overlay)
+        self.assertIn("deliberate stillness", overlay)
 
     def test_expansion_and_beats_do_not_require_enrichment_or_motion(self):
-        for name in ("prompt-expansion.md", "beat-direction.md"):
-            text = normalized(SKILL / "references" / name)
-            for phrase in (
-                "background layer (2-5 decoratives)",
-                "required 2–5",
-                "secondary motion for every decorative",
-                "a decorative without ambient motion feels dead",
-                "the expansion is never pass-through",
-                "every user prompt",
-                "make it richer",
-                "are added on top",
-                "do not pass through",
-                "micro-motion requirements",
-                "every element gets a verb",
-                "not yet designed",
-                "every beat should have at least 2 layers",
-            ):
-                with self.subTest(reference=name, phrase=phrase):
-                    self.assertFalse(phrase in text, f"Compulsory enrichment: {phrase}")
+        text = normalized(SKILL / "references/workspace-overlay.md")
+        self.assertIn("a settled brief needs no forced alternatives or enrichment", text)
+        self.assertIn("do not invent new scenes, copy or assets", text)
+        for name in ("story.md", "spec.md"):
+            reference = normalized(SKILL / "references" / name)
+            self.assertIn("override conflicting upstream recipes", reference)
 
     def test_expansion_and_beats_preserve_intent_and_technical_safeguards(self):
-        for name in ("prompt-expansion.md", "beat-direction.md"):
-            text = normalized(SKILL / "references" / name)
-            for concept in (
-                "brief", "optional", "sparse", "stillness", "source scope",
-                "locked brand", "readability", "seekable", "no minimum",
-            ):
-                with self.subTest(reference=name, concept=concept):
-                    self.assertIn(concept, text)
-        text = normalized(SKILL / "references/prompt-expansion.md")
-        self.assertIn("does not invent new ones", text)
-        self.assertIn("user approves or says to continue", text)
+        text = normalized(SKILL / "references/workspace-overlay.md")
+        for concept in (
+            "brief", "optional", "sparse", "stillness", "source scope",
+            "locked brand", "readability", "seekable", "no minimum",
+            "review and approval modes",
+        ):
+            with self.subTest(concept=concept):
+                self.assertIn(concept, text)
 
     def test_brand_locks_and_seekable_runtime_safeguards_remain(self):
-        text = normalized(SKILL / "references/design-adherence.md")
+        text = normalized(SKILL / "references/workspace-overlay.md")
         self.assertIn("font families and weights match", text)
         self.assertIn("no substitutions", text)
-        self.assertIn("declared", text)
+        self.assertIn("locked brand tokens", text)
         self.assertNotIn("no per-scene color invention", text)
-        runtime = normalized(SKILL / "references/motion-principles.md")
+        runtime = text
         for concept in (
             "never overlap conflicting transform tweens",
             "no iframes for captured content",
@@ -93,9 +71,11 @@ class HyperframesCreativeFreedomTests(unittest.TestCase):
 
     def test_local_overlay_is_discoverable_before_house_references(self):
         text = normalized(SKILL / "SKILL.md")
-        self.assertIn("local creative-policy overlay", text)
-        self.assertIn("re-vendoring", text)
-        self.assertIn("not acceptance gates", text)
+        self.assertIn("workspace overlay", text)
+        self.assertLess(text.index("workspace-overlay.md"), text.index("## contract"))
+        overlay = normalized(SKILL / "references/workspace-overlay.md")
+        self.assertIn("re-vendoring", overlay)
+        self.assertIn("not acceptance gates", overlay)
 
     def test_behavior_fixtures_cover_freedom_locks_and_missing_input(self):
         path = ROOT / "tests/fixtures/hyperframes_creative_freedom.json"

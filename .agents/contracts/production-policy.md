@@ -62,7 +62,7 @@ output). The manifests (`project.md`, scene and shot manifests,
 briefs, prompts, references, takes, approvals and cost. The Studio project is
 the editable view of them: its storyboard shows the plan and each shot's status,
 and its timeline holds the placed takes. Follow the
-[HyperFrames Studio conventions](../skills/hyperframes-studio/SKILL.md) for
+[HyperFrames composition conventions](../skills/hyperframes/references/format.md) for
 layout.
 
 Project type. A project that has a `showcase.json` is a pre-Studio canvas

@@ -1,3 +1,5 @@
+**Workspace override:** Read [workspace rules](../../hyperframes/references/workspace-overlay.md) first. The renderer stays at 0.8.141; newer features need verification. Privacy, native-audio preservation, brief-led choices and the existing production owner override conflicting upstream recipes.
+
 # Placeholder material
 
 Registry items ship with stand-in content: a rectangle where the user's screenshot goes, a

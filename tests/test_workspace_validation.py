@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -31,10 +32,11 @@ class WorkspaceValidationTests(unittest.TestCase):
         self.assertEqual(validation.validate_skill(self.skill)[1], [])
 
     def test_reviewed_integrity_matches_published_skill_files(self):
-        portable_files = validation.read_inventory(ROOT, None)
+        inventory = os.environ.get("WORKSPACE_TEST_INVENTORY")
+        portable_files = validation.read_inventory(ROOT, Path(inventory) if inventory else None)
         current = {
             relative: digest
-            for relative, digest in validation.bundle_hashes(ROOT).items()
+            for relative, digest in validation.bundle_hashes(ROOT, portable_files).items()
             if relative in portable_files
         }
         recorded = json.loads(

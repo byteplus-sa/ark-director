@@ -516,84 +516,30 @@
     },
     "hyperframes": {
       "kind": "vendored",
-      "description": "Orchestrates authoring, editing, previewing and rendering timed HyperFrames HTML compositions and existing Studio projects. Use for animated titles, overlays, assembled videos and composition diagnostics. Route isolated provider image, audio or video generation to the project media contract.",
-      "readme_summary": "Mandatory HyperFrames entry point \u2014 resumes project state, selects the owning workflow (nothing is installed), and routes all video, animation, and motion-graphic capabilities.",
+      "description": "Author, edit, animate and review HyperFrames HTML video compositions. Use for composition structure, motion, design, Studio layout and authorized audio edits. Provider media follows workspace routing.",
+      "readme_summary": "Consolidated HTML-video composition, motion, design, Studio layout and scoped audio guidance with workspace safeguards.",
       "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "a277e9e46b3b5b8619639a353a4af3f46f8ae4f2e622ba802d5af730d135f410",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlays: workflow skills and references/routes/ are not vendored; when the matched workflow is absent, SKILL.md section 4 asks the owner to vendor it through a reviewed change. SKILL.md drops the Remotion-port state row and the /figma domain row, replaces the route-contract read with a workspace overlay paragraph, changes the BRIEF.md row to execute a workflow only when vendored, replaces the `usage --json` requirement and the `npx hyperframes@latest upgrade` instructions with workspace overlay rules (no `usage`, no upgrade; the release is pinned), states that `publish` and the cloud commands run only on explicit user request, and points the skills-install ban at the production policy privacy environment. references/route-briefs.md and references/workflow-catalog.md point to the owner-vendoring rule instead of on-demand install. Upstream plugin-installation.md and plugin-cli.mjs are vendored because refreshed skills link them. Compare with upstream before re-vendoring. The upstream media-use skill is intentionally not installed; its pointers inside hyperframes* skills are unresolved and routing.md names the replacement route. Section 6 forbids `hyperframes open` and `catch-up` unless the user asks. Local portability overlay: preserve approved non-Latin copy, require licensed script-covering fonts, use explicit number locales and language-aware narration timing; retain upstream design and provenance. Local audio-preservation overlay in references/production-loop.md: native audio needs no separate audio stage or carve before verification/rendering. Preserve this policy when re-vendoring."
-    },
-    "hyperframes-animation": {
-      "kind": "vendored",
-      "description": "All animation knowledge for HyperFrames \u2014 atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
-      "readme_summary": "Atomic motion rules, multi-phase scene blueprints, transitions, and the seven runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI, TypeGPU).",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "b35f1f8eff68e9ff480a5d5d343a1bf5a40ebb7d0d9be20b0b980cfdb36047f3",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local portability overlay: preserve approved non-Latin copy, require licensed script-covering fonts, use explicit number locales and language-aware narration timing; retain upstream design and provenance. Local audio-preservation overlay in techniques.md: B-roll retains native audio unless silence or replacement is explicitly selected. Preserve this policy when re-vendoring."
-    },
-    "hyperframes-audio": {
-      "kind": "vendored",
-      "description": "Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed that fights a voiceover (voiceover carve), effects on a track (EQ, compressor, limiter, gate, saturation, delay, reverb, chorus, phaser, bitcrush), automation envelopes drawn on a track's volume or any effect parameter, or one submix bus carrying a chain, a fader and an automation clock for several tracks at once (`<hf-audio-group>`). Don't use for sourcing or generating audio \u2014 finding BGM, SFX, or making a voiceover is `/media-use`. Don't use for clip timing or track layout, which is `/hyperframes-core`.",
-      "readme_summary": "Mixing audio already placed in a composition \u2014 fades, crossfades, ducking, effect chains, automation envelopes, and submix buses.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "03007db5f0ea61f093c401f681e30d686c4a490f7462c6fd34949722e881b278",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local audio-preservation overlay in SKILL.md and references/attributes.md: no required or default carve, mix or other audio finishing; native sound is sufficient unchanged and processing requires explicit user scope. The explicit carve tool remains intact. Preserve this policy when re-vendoring."
+      "source_revision": "v0.10.15",
+      "upstream_hash": "bb68ab14f214cf53a3c863863b7aca90d662417094a1180a33b6976cdf3c4506",
+      "overlay_notes": "Vendored from official heygen-com/hyperframes v0.10.15 (commit d0472870e7be9813b95e80baaecff6f37f725693). upstream_hash and lock computedHash are SHA-256 of the unmodified upstream SKILL.md. Six retired domain entrypoints are consolidated into hyperframes. Preserve the workspace and audio-preservation overlay when re-vendoring: renderer 0.8.141, wrapper/privacy controls, production owner, creative freedom and language portability remain unchanged. Selective audio helpers are relocated without installing media-use; the upstream launcher security floor is unchanged. See hyperframes/references/vendor-provenance.md."
     },
     "hyperframes-cli": {
       "kind": "vendored",
-      "description": "Use the HyperFrames CLI development loop: init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, present, beats, keyframes, single or batch render, publish, cloud, cloudrun, feedback, lambda, doctor, browser, info, upgrade, skills, compositions, timeline, history, clean, docs, benchmark, telemetry, transcribe, auth, tts, and remove-background. Also use when diagnosing build or render failures. validate, inspect, and layout are deprecated aliases; use check. Covers local, HeyGen-hosted cloud, AWS Lambda, and Google Cloud Run rendering.",
-      "readme_summary": "HyperFrames CLI development loop \u2014 init, add, catalog, capture, lint, check, snapshot, and render workflows, run through the pinned workspace entry.",
+      "description": "Run HyperFrames checks, snapshots, previews, renders and diagnostics. Use for CLI operations and failures through the pinned workspace entrypoints, with feature support checked before use.",
+      "readme_summary": "Current CLI guidance through the pinned workspace entrypoints; verify newer commands before use.",
       "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "f722ee03ba20a3a8c6d2ba200729230e0245827a3178a02ef56e8b4b92c92a4e",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlay: a Workspace overlay paragraph after the title says to run HyperFrames only through studio_project.py or the pinned privacy environment, never `npx hyperframes@latest` or `upgrade`, and not to run `feedback`, `usage`, `open`/`catch-up`, `auth`, `publish`, `cloud`, `lambda`, `cloudrun` or `skills` unless the user asks. The rest of the bundle matches upstream."
-    },
-    "hyperframes-core": {
-      "kind": "vendored",
-      "description": "The HyperFrames composition contract \u2014 build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Read before writing composition HTML.",
-      "readme_summary": "Composition contract for renderable HTML video \u2014 timing data-attributes, clips, tracks, sub-compositions, variables, determinism rules, and validation.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "18ac7784765cc29af5a4d88f2a63a15deaf5395985009af188b5e3718edcfe3d",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local audio-preservation overlay in SKILL.md, variables-and-media.md and creator-editing-recipes.md: preserve native audio including B-roll, independent tails and offsets; no implicit muting or processing during finalization. Preserve this policy when re-vendoring."
-    },
-    "hyperframes-creative": {
-      "kind": "vendored",
-      "description": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
-      "readme_summary": "Non-animation creative direction \u2014 design specs, palettes, typography, narration, beat planning, audio-reactive visuals, and brand style.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "9da7b7ac84c8d884b54125887ecca1a645a38337013082b96af2fdc0259c945a",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local portability overlay: preserve approved non-Latin copy, require licensed script-covering fonts, use explicit number locales and language-aware narration timing; retain upstream design and provenance. Local creative-policy overlay in SKILL.md and house-style, video-composition, motion-principles, design-adherence, prompt-expansion and beat-direction references: brief-led aesthetics without palette, decoration, focal-point or motion quotas; preserve brand locks and runtime safeguards when re-vendoring."
-    },
-    "hyperframes-keyframes": {
-      "kind": "vendored",
-      "description": "Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyframes; also for GSAP, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
-      "readme_summary": "Seek-safe 2D/3D keyframes \u2014 punch-ins, camera moves, Ken Burns, match-cut handoffs, masks, SVG morph/draw, and runtime-specific APIs.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "d6484e8367ed522f2a89af9ec30ae3cd86ae243b5a23c5ab00a7a682e3d1a791",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. No local overlays; bundle matches upstream."
+      "source_revision": "v0.10.15",
+      "upstream_hash": "a1c6605f1eac6e0145082024543ea232de29ef3de9c6219d678236412dffdef7",
+      "overlay_notes": "Vendored from official heygen-com/hyperframes v0.10.15 (commit d0472870e7be9813b95e80baaecff6f37f725693). upstream_hash and lock computedHash are SHA-256 of the unmodified upstream SKILL.md. Six retired domain entrypoints are consolidated into hyperframes. Preserve the workspace and audio-preservation overlay when re-vendoring: renderer 0.8.141, wrapper/privacy controls, production owner, creative freedom and language portability remain unchanged. Selective audio helpers are relocated without installing media-use; the upstream launcher security floor is unchanged. See hyperframes/references/vendor-provenance.md."
     },
     "hyperframes-registry": {
       "kind": "vendored",
-      "description": "Search, install, and wire registry blocks and components into HyperFrames compositions. Use BEFORE hand-building any named visual \u2014 whenever a brief, a user, or a storyboard names a look, effect, treatment, or transition such as CRT scanlines, glitch, chromatic aberration, film grain, a shimmer sweep, a chart, a code or terminal window, a map, or a confetti burst \u2014 because roughly 400 hosted items already cover many of them and the search ranks all of them with nothing installed, no project, and no account. Also use when running hyperframes add or hyperframes catalog, installing one item or every block matching a tag, wiring an installed item into index.html, or working with hyperframes.json. Covers discovery, install locations, block sub-composition wiring, component snippet merging, and authoring a new block or component to contribute upstream (idea \u2192 scaffold \u2192 validate \u2192 PR).",
-      "readme_summary": "Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals.",
+      "description": "Find and wire editable HyperFrames registry blocks and components. Use before hand-building named effects, titles, captions, charts or transitions, and for catalog and add commands.",
+      "readme_summary": "Find and wire editable registry blocks and components, checking compatibility with the retained renderer.",
       "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "f1925b202cabd125b509658b11db593b55340b1926ecb056fc31aa4233a2b4f6",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlay: one paragraph in SKILL.md; the rest of the bundle matches upstream. Workspace overlay: `hyperframes feedback --search-miss` is replaced by a note in handoff.md because it sends a report to an external service."
-    },
-    "hyperframes-studio": {
-      "kind": "vendored",
-      "description": "Use when working with a person on a HyperFrames project in Studio: first, whether their message asks for a change at all (questions, loose ideas and \"don't change anything\" get an answer and a plan, not an edit); for a new film, the plan, storyboard and build order that the HyperFrames launch films follow; and how the timeline should be laid out so it reads well (one caption track, one element kind per track, every scene a sub-composition) and where captions and key content may sit (safe zones). Don't use for how to perform an individual edit (split, trim, retime, volume, copy, swap): that is `creator-editing-recipes.md` in `/hyperframes-core`.",
-      "readme_summary": "Working with a person in HyperFrames Studio \u2014 when a message asks for a change at all, how a new film is planned and built, and timeline layout conventions with safe zones; the final gate runs through studio_project.py check.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "7449da3952155e40e7d76fc29d4415b4030ab6f7f3ff9c3b94fa1b159cad46c4",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlay: a Workspace overlay paragraph and the Checking-your-work step use `studio_project.py check` instead of bare `hyperframes check`, route Studio feedback through storyboard comments and Ask agent / Copy to Agent read with `hyperframes preview --context --json` and `--selection --json`, and forbid `feedback`, `usage` and `open` unasked. The rest of the bundle matches upstream."
+      "source_revision": "v0.10.15",
+      "upstream_hash": "dc17b1d44ad2cf992e5ab7e3edb83ce0d7ad847ebc660ec513b0c40e660abf09",
+      "overlay_notes": "Vendored from official heygen-com/hyperframes v0.10.15 (commit d0472870e7be9813b95e80baaecff6f37f725693). upstream_hash and lock computedHash are SHA-256 of the unmodified upstream SKILL.md. Six retired domain entrypoints are consolidated into hyperframes. Preserve the workspace and audio-preservation overlay when re-vendoring: renderer 0.8.141, wrapper/privacy controls, production owner, creative freedom and language portability remain unchanged. Selective audio helpers are relocated without installing media-use; the upstream launcher security floor is unchanged. See hyperframes/references/vendor-provenance.md."
     },
     "ugc-motion-presets": {
       "kind": "leaf",

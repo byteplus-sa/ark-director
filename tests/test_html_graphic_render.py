@@ -516,7 +516,7 @@ class HtmlGraphicRenderTests(unittest.TestCase):
         font = self.root / "inter.woff2"
         bundled_font = (
             ROOT
-            / ".agents/skills/hyperframes-creative/frame-presets/code-editorial/fonts/Inter-400.woff2"
+            / ".agents/skills/hyperframes/assets/frame-presets/code-editorial/fonts/Inter-400.woff2"
         )
         font.write_bytes(bundled_font.read_bytes())
         source = self.write_html(
@@ -562,7 +562,7 @@ class HtmlGraphicRenderTests(unittest.TestCase):
         font = self.root / "inter.woff2"
         bundled_font = (
             ROOT
-            / ".agents/skills/hyperframes-creative/frame-presets/code-editorial/fonts/Inter-400.woff2"
+            / ".agents/skills/hyperframes/assets/frame-presets/code-editorial/fonts/Inter-400.woff2"
         )
         font.write_bytes(bundled_font.read_bytes())
         source = self.write_html(
