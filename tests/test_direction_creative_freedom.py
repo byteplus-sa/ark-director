@@ -65,19 +65,22 @@ class DirectionCreativeFreedomStaticTests(unittest.TestCase):
             self.assertIn(concept, text)
 
     def test_camera_templates_parameterize_pace_and_preserve_quiet_styles(self):
-        text = normalized(SKILLS / "seedance-camera-presets/SKILL.md")
+        entrypoint = normalized(SKILLS / "seedance-camera-presets/SKILL.md")
+        catalog = normalized(
+            SKILLS / "seedance-camera-presets/references/preset-catalog.md"
+        )
         for name in ("pan left", "pan right", "dolly in", "dolly out"):
-            match = re.search(rf"\| {name} \| ([^|]+)", text)
+            match = re.search(rf"\| {name} \| ([^|]+)", catalog)
             if match is None:
                 self.fail(f"Missing camera preset: {name}")
             row = match.group(1)
             self.assertIn("<speed>", row)
             self.assertNotRegex(row, r"\bslow(?:ly)?\b")
-        self.assertRegex(text, r"\| dreamy flow \|[^|]*slow")
-        self.assertRegex(text, r"\| intimate observer \|[^|]*gentle")
+        self.assertRegex(catalog, r"\| dreamy flow \|[^|]*slow")
+        self.assertRegex(catalog, r"\| intimate observer \|[^|]*gentle")
         for concept in ("compatible", "compound", "ordered", "same interval",
                         "custom", "intent", "locks"):
-            self.assertIn(concept, text)
+            self.assertIn(concept, entrypoint)
 
     def test_owned_guidance_has_no_purity_or_blanket_look_gate(self):
         forbidden = (

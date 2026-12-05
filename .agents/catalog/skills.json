@@ -505,15 +505,6 @@
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
     },
-    "general-video": {
-      "kind": "vendored",
-      "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
-      "readme_summary": "Custom HyperFrames compositions when no specialized workflow fits \u2014 multi-scene pieces, reels, montages, footage remixes, static title cards, and freeform builds.",
-      "dependencies": [],
-      "source_revision": "v0.8.141",
-      "upstream_hash": "6e0aad276db66d31791bdb19abdd12f3650ce03b7f7329d1c2d2c9176d87214c",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlays: a Workspace overlay paragraph replaces the `npx hyperframes skills update general-video` block (skills are managed in .agents/skills/ and never installed globally), forbids running `usage`, `feedback`, `open`, `upgrade`, `publish` and `cloud*` unasked, and points to the pinned privacy environment in the production policy; the `skills update <workflow-name>` step is replaced by reading the workflow under .agents/skills/. The `hyperframes init ... --skill=general-video` scaffold command is replaced by `studio_project.py sync`/`init` because init installs skills globally. Local audio-preservation overlay: assembly no longer requires carving or ducking; native or supplied sound remains unchanged unless audio edits are explicitly requested. Preserve this policy when re-vendoring."
-    },
     "hyperframes": {
       "kind": "vendored",
       "description": "Orchestrates authoring, editing, previewing and rendering timed HyperFrames HTML compositions and existing Studio projects. Use for animated titles, overlays, assembled videos and composition diagnostics. Route isolated provider image, audio or video generation to the project media contract.",
@@ -666,15 +657,6 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": null
-    },
-    "seedream-woodblock-poster": {
-      "kind": "leaf",
-      "description": "Write Seedream prompts for vivid engraved woodblock-style illustrated posters and cohesive image series from a supplied visual reference or a text concept. Use for folklore, mythology, creatures, or other subjects rendered with flat ink shapes, fine contour hatching, aged paper, dramatic silhouettes, and miniature landscapes. Not for animation, collage assembly, photorealism, character turnarounds, or exact typography and graphic layouts.",
-      "readme_summary": "Write engraved woodblock-style poster and series prompts for requested subjects and cultures, with optional folklore guidance and no historical project gallery.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
     },
     "omnihuman-prompt-20": {
       "kind": "leaf",

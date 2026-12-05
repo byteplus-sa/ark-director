@@ -14,7 +14,7 @@ Three terms describe different concerns. Do not substitute one for another.
 
 | Term         | Values                          | Owns                                                                                          |
 | ------------ | ------------------------------- | --------------------------------------------------------------------------------------------- |
-| `flow`       | `automation` or `companion`     | Who drives execution. `companion` always executes in `/general-video`.                        |
+| `flow`       | `automation` or `companion`     | Who drives execution. `companion` is co-creation in the `/hyperframes` entry, which orchestrates and loads installed domain skills; no dedicated freeform/companion workflow skill is vendored here. A resumed companion project continues in that session with its recorded state; continuity does not supply a missing workflow owner. |
 | `storyboard` | `yes` or `no`                   | Whether the plan and layouts are reviewed before building (`review-loop.md`).                 |
 | `mode`       | `collaborative` or `autonomous` | How later preference and checkpoint gates behave. The user never chooses this label directly. |
 

@@ -10,8 +10,8 @@ YAML block at the top: one key per deterministic field — the run's shape first
 
 | Key                                                                       | Meaning                                                                                                           | Example                     |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `workflow`                                                                | the executing workflow (companion runs record `general-video`)                                                    | `faceless-explainer`        |
-| `flow`                                                                    | `automation` — the matched workflow's pipeline · `companion` — co-creation in `/general-video`                    | `automation`                |
+| `workflow`                                                                | the executing workflow; in `companion` runs the `/hyperframes` entry is the orchestrator assembling installed domain skills (no separate companion workflow) | `faceless-explainer`        |
+| `flow`                                                                    | `automation` — the matched workflow's pipeline · `companion` — co-creation in the `/hyperframes` entry with installed domain skills | `automation`                |
 | `storyboard`                                                              | `yes` — plan and sketches reviewed before the build (`review-loop.md`) · `no` — one shot from the confirmed brief | `yes`                       |
 | `message`                                                                 | the ONE thing the video must communicate                                                                          | `"Ship it in an afternoon"` |
 | `destination` / `aspect` / `language` / `audience` / `length` / `angle` … | the registry fields this route confirmed                                                                          | —                           |
