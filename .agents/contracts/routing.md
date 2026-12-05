@@ -18,6 +18,7 @@ Unknown support blocks execution, not prompt-only writing.
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
 | Prompt composition only | Relevant independent prompt skill; no asset-generation or production-lock ceremony for a writing-only task |
+| Video character turnarounds, animated identity references or performance cards | `seedance-character-sheet`; prompt-only from selected designs, with caller-owned generation, review and asset registration |
 | Single-character source-video swap | `seed-genjutsu` with default-on [Seedream 5.5 scene preparation](../skills/seed-genjutsu/references/scene-image.md); explicit off wins. Prompt-only returns two blocks/pending scene; production prechecks both combinations, selects the still and rebinds video within authorization |
 | Restyle or motion transfer from source video | `seed-genjutsu` with default-on [visual preparation](../skills/seed-genjutsu/references/visual-reference.md): frame plus optional supplied refs to Seedream, then original video plus supplied refs and selected still to Seedance. Explicit off wins; both complete combinations are checked before dependent assets |
 | Multi-scene production | `film-production`; declared orchestrators route specialist work |
@@ -35,6 +36,10 @@ Unknown support blocks execution, not prompt-only writing.
 | Mermaid system/process diagram | `design-doc-mermaid` when available; cinematic blocking requests use `blocking-map` |
 | Reference-led video adaptation or remake | `template-factory` uses direct source-video reference by default and storyboard on explicit request; verify the complete input combination before supporting assets. Inspiration-only footage stays on the inspection path |
 | Reference soundtrack analysis | Native audio input or capable local audio model first; available audio-understanding tools such as `ark-mcp` `seed_audio_understand`, or documented human listening, when needed. MCP or local ASR/separation may assist; neither is mandatory or a substitute for soundscape perception. Honor explicit offline constraints; record tool provenance and leave only unsupported claims unresolved |
+
+Static identity sheets retain `seedream-character-sheet`. Installing
+`seedance-character-sheet` does not add Studio video canon support or authorize
+generation. Do not put MP4 in an image-only `selected_variant`.
 
 Deterministic HTML/CSS/SVG is a production route, not a provider fallback. In
 this workspace, that shorthand means one HTML entrypoint with project-local CSS

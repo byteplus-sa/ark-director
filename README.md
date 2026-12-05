@@ -161,7 +161,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 
 ## Skills
 
-The workspace ships with **76 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
+The workspace ships with **77 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
 
 ### Production Orchestration
 
@@ -192,6 +192,7 @@ The workspace ships with **76 skills** locally. Independent skills package creat
 |---|---|
 | **seedance-prompt** | Compose Seedance prompts with 2.5-based conventions for any selected exact model, including reference-guided shots, source-preserving edits and extensions, with focused action, staging, audio, keyframe and repair guidance. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
+| **seedance-character-sheet** | Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental. |
 | **seedance-shot-design** | Plan requested coverage, complex camera or focus relationships, or repairs to an observed readability problem. |
 | **seedance-camera-presets** | Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing. |
 | **seedance-frame-break** | Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |

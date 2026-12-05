@@ -121,6 +121,12 @@ and the persisted request hash, checked before writes and submission. Exact
 legacy defaults, native 480p Draft policy and historical request hashes remain
 unchanged. Unknown support blocks execution, not prompt-only writing.
 
+Use `seedance-character-sheet` for prompt-only video turnarounds, animated
+identity references and performance cards from selected character designs.
+Static identity sheets retain `seedream-character-sheet`. The caller owns any
+authorized generation, review and asset registration; this skill does not add
+Studio video canon support. Do not put MP4 in an image-only `selected_variant`.
+
 ## Skills and orchestration
 
 Use the connected Seed MCP surface with `~/.agents/skills/seed-mcp/SKILL.md`

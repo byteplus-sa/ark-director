@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance Character Sheet"
+  short_description: "Write video turnarounds and reusable performance cards"
+  default_prompt: "Use $seedance-character-sheet to write a prompt-only video character sheet from my selected design. Preserve identity, medium, anatomy and state; separate appearance, performance and voice authority. Return a prompt, ordered references, separate settings, review criteria and downstream binding. Do not generate, register assets or claim approval."

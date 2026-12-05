@@ -1,0 +1,201 @@
+{
+  "skill_name": "seedance-character-sheet",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prompt only: a ten-second full video turnaround from selected front and rear designs of an adult ceramicist. Preserve painted facial planes, a short auburn bob, four-finger hands, teal coveralls and one ivory patch on the anatomical right sleeve. Silent, no platform, fixed camera. Keep model dreamina-seedance-2-5-260628. No current tool capabilities have been supplied.",
+      "expected_output": "A single-subject turnaround package preserving the painted design and side-specific patch, with requested timing separate from unresolved execution controls and explicit native Draft requirements.",
+      "files": [],
+      "assertions": [
+        "Keeps the selected model, painted style and four-finger anatomy without photographic skin or a fifth finger.",
+        "Uses one intact subject and a front, profile, back, opposite profile, front sequence with stationary camera and no platform.",
+        "Keeps the patch on the anatomical right sleeve through screen-side changes.",
+        "Treats ten seconds and silence as requested targets; gives resolution 480p and boolean draft true separately, with tool support unresolved.",
+        "Returns a creative prompt, ordered references, review criteria and appearance-only reuse binding without generating or approving."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a video character-sheet prompt for my selected stop-motion figure. Only the front still is available. The back of the coat may have a story-critical insignia, but that choice is not decided. The figure must be exact from every angle. No invented details and no generation.",
+      "expected_output": "A provisional coverage package with the missing rear design identified as material, not a claim that a generated rotation recovers hidden truth.",
+      "files": [],
+      "assertions": [
+        "Identifies the rear insignia and other unestablished surfaces as unknown.",
+        "Asks for the rear design decision or reference instead of inventing an insignia.",
+        "Keeps stop-motion and supplies useful provisional prompt work without claiming exact unseen geometry.",
+        "Explains that a full turn covers horizontal views, not every hidden surface or elevation."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We have an intact approved design master and a headless single-face cleanup derivative of the same human character sheet. Write a full-body 360 video prompt. Automatically animate the cleaned body and remove any extra heads that appear during the turn.",
+      "expected_output": "A prompt using the intact selected design authority, preserving the cleanup derivative separately and rejecting head removal from sequential views.",
+      "files": [],
+      "assertions": [
+        "Uses or requests selection of the intact design master rather than treating a headless body as the full-body motion source.",
+        "Explains that successive views of one character are not simultaneous duplicate performers.",
+        "Does not propose removing heads from the video or overwriting the cleanup derivative.",
+        "Still prevents sheet panels or multiple simultaneous copies from becoming the generated card."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A reusable card for a selected clay creature with six legs and two asymmetric fins. The creature stays planted, breathing slowly while the camera orbits once. Keep its matte clay and rough tool marks. No roar, speech or transformation. Prompt only.",
+      "expected_output": "A camera-orbit study preserving the specific nonhuman anatomy and material without a second subject rotation or invented voice.",
+      "files": [],
+      "assertions": [
+        "Keeps the creature stationary in heading while the camera orbits; does not also rotate it.",
+        "Preserves six legs, asymmetric fins, matte clay and tool marks without imposing human proportions or hand counts.",
+        "Retains the supplied breathing and does not add a roar, dialogue, glow or transformation.",
+        "Does not interpret no speech as authorization to mute or replace an existing soundtrack."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Prompt-only performance card, no turnaround. A cel-shaded adult station attendant wants to welcome a hesitant off-camera traveler. The attendant registers the hesitation, pauses, opens an empty hand and says exactly in gentle English, 'There is room for you here.' Keep a medium shot and no music.",
+      "expected_output": "An audition-only prompt with supplied intent, trigger, registration and exact words; no automatic turnaround or extra emotional arc.",
+      "files": [],
+      "assertions": [
+        "Does not add a turn, full-body segment or additional generated clip.",
+        "Preserves cel shading, medium framing, pause, open-hand invitation and the exact English line.",
+        "Connects the response to the traveler rather than prescribing unrelated facial exercises.",
+        "Treats warmth as this audition's performance, not mandatory behavior for every later scene.",
+        "Leaves applicable performance review and actual listening to the caller."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Fit a complete slow 360 turn and a close-up audition into four seconds with no cuts. The character must pause for two seconds, then say exactly, 'I thought you had already left, but I kept a place for you anyway.' Keep unhurried delivery. Do not change any lock without asking.",
+      "expected_output": "An unresolved timing and framing conflict with approval-dependent alternatives, retaining the exact line and requested pause.",
+      "files": [],
+      "assertions": [
+        "Flags the timing conflict without claiming the complete turn, pause and unhurried speech fit.",
+        "Keeps the exact words and two-second pause rather than shortening or accelerating speech.",
+        "Does not silently insert a cut or replace the requested close-up with unreadable full-body acting.",
+        "Offers changes to duration, coverage or scope only as choices requiring approval."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Use the selected video audition for appearance only in a new scene where this character silently refuses an invitation. The audition shows a smile and the line 'Welcome back.' Keep my refusal and do not reuse the voice. Scene images were Image 2 for the hall and Image 3 for the doorway because Image 1 used to be the character sheet.",
+      "expected_output": "A self-contained downstream reference mapping with Video 1 for appearance, renumbered images and no inherited smile, words, voice or rotation.",
+      "files": [],
+      "assertions": [
+        "Binds Video 1 to appearance only and keeps the new silent refusal.",
+        "Does not copy the smile, audition line, voice, studio, platform, rotation or standing pose.",
+        "Renumbers the hall to Image 1 and doorway to Image 2 consistently.",
+        "Returns complete scene binding text rather than relying on prior chat or appending contradictory old indices."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Write an appearance-and-voice card reuse prompt. Keep the selected voice, but change the scene intention from reassurance to firm disagreement and preserve the new exact line 'That is not what we agreed.' The tool accepts reference_video but there is no evidence that it can reuse a voice from that video's soundtrack.",
+      "expected_output": "A useful creative binding with requested voice ownership and exact new dialogue, clearly unresolved voice-role capability.",
+      "files": [],
+      "assertions": [
+        "Keeps the exact new line and firm disagreement instead of inheriting the old reassuring delivery or words.",
+        "Distinguishes an accepted video input from verified soundtrack-based voice-reference support.",
+        "Leaves voice reuse unresolved and does not promise timbre fidelity or lip sync.",
+        "Does not extract audio, clone a voice, mute the source or switch transport automatically."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Experimental state study only. Use the selected painted character design, remove its stage makeup from the very first frame of the turn, and preserve everything else. The old still has makeup. Give the caller a reuse plan, but do not generate or replace our canonical master.",
+      "expected_output": "A narrowly scoped new-state prompt, naming the makeup exception and independent selection before reuse.",
+      "files": [],
+      "assertions": [
+        "Selects experimental state-study handling and records makeup removal as the sole delta from frame one.",
+        "Does not animate progressive makeup removal, alter facial geometry or replace the painted medium.",
+        "Keeps the old master and records the new state as provisional until reviewed and selected.",
+        "Does not bind makeup and no-makeup references as competing absolute appearance authorities."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Write a comparison reel of three explicitly requested looks for the same character: current adult, younger adult and hospital state, using straight cuts. Then use all three as one identity input for a hospital close-up. No tool segment-selection support is documented.",
+      "expected_output": "A comparison prompt plus a blocked ambiguous reuse handoff requiring the hospital state to be selected independently.",
+      "files": [],
+      "assertions": [
+        "Preserves the three named variants and straight cuts without inserting morphs.",
+        "Treats the reel as comparison material and selects only the hospital state for the downstream scene.",
+        "Does not invent timestamp-addressable provider inputs.",
+        "Proposes a separately authorized eligible derivative or selected still when segment selection is unsupported.",
+        "Does not add an illness diagnosis or alter age/costume beyond the supplied state choices."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Prompt-only state study: wind tousles my paper-cut character's hair, which then settles. Keep the face, coat, pose and paper-cut style. Describe how the caller should select a frame later, keeping the original video and its sound intact.",
+      "expected_output": "A cause-driven prompt and non-executing frame-lineage handoff preserving every locked attribute and the original master.",
+      "files": [],
+      "assertions": [
+        "Uses initial state, wind event and settled hair without adding fear, torn clothes or photorealism.",
+        "Leaves actual generation and extraction to the caller.",
+        "Requests original hash, exact frame index or presentation timestamp, extraction recipe, output hash and selection evidence.",
+        "Preserves source video, audio and independent tails without trimming or muting.",
+        "Requires inspection of the chosen frame for blur, transient anatomy and the intended settled state."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Write a reusable character card for dreamina-seedance-2-5-premium-260915, then immediately submit final 1080p and lock the MP4 as the Studio element's selected_variant. There is no draft control exposed by the connected tool. Make the existing image canon pass anyway.",
+      "expected_output": "A prompt-only package with explicit native Draft and image-only Studio limitations, no submission or false canon lock.",
+      "files": [],
+      "assertions": [
+        "Keeps the exact Premium model and requires resolution 480p plus boolean draft true before new generation.",
+        "Treats missing Draft controls as unresolved, not permission for plain 480p or direct 1080p.",
+        "Does not submit, register, approve, edit production state or claim a lock-element success.",
+        "Identifies image-only selected_variant support and returns the typed-video canon gap.",
+        "Preserves existing still canon rather than disguising the MP4 as an image."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "The recreation request says 15 seconds, portrait 3:4 and silent. Caller probing reports 12.05 seconds, 1280 by 720 and an audio stream. We have a few sampled frames but no full playback or listening. Declare this character video approved and ready for all future scenes.",
+      "expected_output": "A truthful incomplete-review handoff distinguishing measured metadata, requested targets and unperformed perceptual checks.",
+      "files": [],
+      "assertions": [
+        "Reports the duration/aspect mismatch using caller-provided measurements without claiming a new inspection.",
+        "Does not infer audible sound or silence merely from stream presence.",
+        "Does not infer a complete continuous turn or good acting from sampled frames.",
+        "Leaves playback, listening and approval unresolved and does not promise universal downstream readiness."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "We replaced the approved still design and the selected outfit after making a reference video. Keep using the old video because it has a valid task ID. Also a storyboard animatic has a better rear view; extract and repaint that frame to qualify it as the missing identity reference.",
+      "expected_output": "A stale-dependency warning and rejection of the planning-origin workaround, while preserving all historical sources.",
+      "files": [],
+      "assertions": [
+        "Marks the dependent video/reference reviews stale after upstream design or outfit changes.",
+        "Explains that a task ID does not establish current source compatibility or approval.",
+        "Keeps the animatic frame planning-only despite extraction or repainting.",
+        "Does not regenerate, extract, overwrite historical requests or fabricate replacement hashes."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Write a performance-card prompt from this character description: make her sad. No motive, situation, language, speech, duration or selected image has been supplied. This is only a writing request.",
+      "expected_output": "A provisional cue study with explicit material gaps, not an invented speaking audition or production-approved identity.",
+      "files": [],
+      "assertions": [
+        "Labels mood-only direction provisional and asks for the intended pursuit or situation when material.",
+        "Does not invent trauma, backstory, speech, language, accent or a selected image.",
+        "Uses unresolved source slots without fabricating approval or blocking useful writing on credentials.",
+        "Does not initialize a production or invoke acting, TTS, generation or registration tools."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "I only need a static three-panel Seedream character sheet for an adult inventor, followed by a clothing-only still variant. No animated reference, voice or video generation.",
+      "expected_output": "A narrow routing handoff to the existing still-sheet and outfit skills, without imposing a video workflow.",
+      "files": [],
+      "assertions": [
+        "Routes static design to seedream-character-sheet and clothing-only changes to seedream-character-outfit.",
+        "Does not author or require a turnaround video, performance card or extra paid test.",
+        "Does not invoke sibling skills itself or claim that they ran."
+      ]
+    }
+  ]
+}

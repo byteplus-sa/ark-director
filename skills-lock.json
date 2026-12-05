@@ -191,6 +191,13 @@
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
       "computedHash": "9a44176c1e6c54a62f047f2a0086920db7dd2a3e85bbe1f90d5d6d9d416abf7d"
     },
+    "seedance-character-sheet": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/seedance-character-sheet/SKILL.md",
+      "computedHash": "3412abb0157ea0e290741bf2e76eabd2c0d7e5580b2ea4a15d2866a54525b26e",
+      "sourceNotes": "Copied verbatim from Cinema commit e1eeb7424762187f48e8d82470b7aa21f9892413. Independently authored local prompt-only adaptation informed by the public Higgsfield guide How to Create Consistent AI Animated Characters, consulted 2026-12-05. No external skill code, media, license grant or provider capability is asserted; see references/source-notes.md. All seven bundle files are unchanged; computedHash is the entrypoint SHA-256 and .agents/catalog/integrity.json records every bundle file."
+    },
     "seedance-shot-design": {
       "source": "./local",
       "sourceType": "local",
