@@ -841,6 +841,8 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
 
 
 def draft_selected(root: Path, draft: dict[str, Any]) -> bool:
+    if draft["review_status"] == "rejected":
+        return False
     if draft["review_status"] == "approved":
         return True
     output = draft.get("extensions", {}).get("expected_output")
@@ -895,10 +897,10 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
         registry = json.loads(contained_path(root, "task_ids.json").read_text())
         if schema_findings(registry, "task-registry.schema.json"):
             raise ValueError("Task registry is invalid")
-        draft = next(
-            (task for task in registry["tasks"] if task["provider_task_id"] == task_id),
-            None,
-        )
+        drafts = [task for task in registry["tasks"] if task["provider_task_id"] == task_id]
+        if len(drafts) > 1:
+            raise ValueError("draft_task_id must identify exactly one registered operation")
+        draft = drafts[0] if drafts else None
         if draft is None:
             message = f"draft_task_id {task_id} names no registered operation"
         elif not (

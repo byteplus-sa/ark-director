@@ -391,11 +391,27 @@ def transition_operation(
                     "; ".join(finding.message for finding in evidence_findings)
                 )
             require_current_approval_contract(root, record)
-        if provider_task_id and record["provider_task_id"] not in (
+        if provider_task_id is not None and record["provider_task_id"] not in (
             None,
             provider_task_id,
         ):
             raise ValueError("A provider task identity cannot be replaced")
+        task_id = record["provider_task_id"] if provider_task_id is None else provider_task_id
+        if task_id is not None or new_status in {"acknowledged", "terminal"}:
+            if not isinstance(task_id, str) or not task_id.strip():
+                raise ValueError("A provider acknowledgment requires a nonblank task ID")
+            if any(
+                item["operation_id"] != operation_id
+                and item["provider_task_id"] == task_id
+                for item in registry["tasks"]
+            ):
+                raise ValueError("Provider task ID already belongs to another operation")
+        if new_status == "terminal":
+            require_provider_result(
+                task_id,
+                record["provider_status"] if provider_status is None else provider_status,
+                True,
+            )
         record["submission_status"] = new_status
         if provider_task_id is not None:
             record["provider_task_id"] = provider_task_id
@@ -408,9 +424,16 @@ def transition_operation(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Reconcile saved provider evidence; never calls a provider"
+        description="Persist operation state and provider evidence; never calls a provider"
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    transition = commands.add_parser("transition")
+    transition.add_argument("--project", type=Path, required=True)
+    transition.add_argument("--operation-id", required=True)
+    transition.add_argument("--expected-status", choices=TRANSITIONS, required=True)
+    transition.add_argument("--new-status", choices=TRANSITIONS, required=True)
+    transition.add_argument("--provider-task-id")
+    transition.add_argument("--provider-status")
     reconcile = commands.add_parser("reconcile-terminal")
     reconcile.add_argument("--project", type=Path, required=True)
     reconcile.add_argument("--operation-id", required=True)
@@ -418,10 +441,18 @@ def main(argv: list[str] | None = None) -> int:
     reconcile.add_argument("--provider-result", required=True)
     args = parser.parse_args(argv)
     try:
-        reconcile_terminal_operation(
-            args.project.resolve(), args.operation_id,
-            args.expected_request_sha256, args.provider_result,
-        )
+        if args.command == "transition":
+            transition_operation(
+                args.project.resolve(), args.operation_id,
+                args.expected_status, args.new_status,
+                provider_task_id=args.provider_task_id,
+                provider_status=args.provider_status,
+            )
+        else:
+            reconcile_terminal_operation(
+                args.project.resolve(), args.operation_id,
+                args.expected_request_sha256, args.provider_result,
+            )
     except (OSError, ValueError, TypeError) as error:
         print(json.dumps({"ok": False, "error": str(error)}))
         return 1

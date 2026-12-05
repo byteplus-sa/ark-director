@@ -345,8 +345,14 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   request hash, current reference hashes, ordered roles/bindings, explicit
   selections and supported parameters. Changed inputs invalidate review.
 - Persist a prepared operation in the project task registry before submission;
-  save an acknowledged task ID immediately. Resume existing tasks after poll
-  timeouts. Unknown acceptance holds for reconciliation or explicit retry scope.
+  save every returned provider task ID immediately, before polling, downloads,
+  review or another submission, using `operation_store.py transition` or
+  `transition_operation`. Keep failed, rejected and superseded Draft IDs in
+  `task_ids.json`; never clear, replace or reuse their operation records.
+  An authorized retry has a new operation, asset and output path. Finals keep
+  the exact selected source in `params.draft_task_id` and their own provider ID.
+  Retention never grants promotion or final approval. Resume existing tasks after
+  poll timeouts. Unknown acceptance holds for reconciliation or explicit retry scope.
   Every project registers through `prepare_request.py --register`: a Studio
   project (a real `studio/` directory and no `showcase.json`) needs no canvas,
   and a pre-Studio canvas project still needs its current `showcase.json` and

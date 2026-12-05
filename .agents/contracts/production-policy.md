@@ -338,6 +338,64 @@ are rejected before request writes or registration. Only `succeeded` can
 satisfy promotion's provider-success guard; it does not grant creative approval.
 Nonterminal adoption still defaults to `submitted`.
 
+### Future draft ID retention
+
+**For every new attempt, save the returned provider task ID before polling,
+downloading, reviewing or submitting another task.** This includes an ID returned
+with an immediate failure or moderation rejection. Use the existing
+`task_ids.json` operation, not a separate draft ledger or only a handoff note.
+Register one operation per submission before calling the provider.
+
+The provider caller owns this ordering; the local helper never submits or polls.
+After `prepare_request.py --write --register`, enter `submitting` before the
+provider call:
+
+```bash
+uv run python .agents/scripts/operation_store.py transition \
+  --project projects/<project> --operation-id <prepared-operation-id> \
+  --expected-status prepared --new-status submitting
+```
+
+Immediately on receiving an ID, persist it even if other response fields are
+unavailable. Do not wait for review or rerun creative preflight to save it:
+
+```bash
+uv run python .agents/scripts/operation_store.py transition \
+  --project projects/<project> --operation-id <prepared-operation-id> \
+  --expected-status submitting --new-status acknowledged \
+  --provider-task-id <returned-task-id>
+```
+
+Add `--provider-status` only with the actual provider status. Save the
+acknowledgment first even when the response is already terminal, then transition
+`acknowledged` to `terminal` with its definitive `--provider-status`. Omitting
+`--provider-task-id` on later updates preserves the ID; empty, whitespace-only,
+replacement and cross-operation duplicate IDs are rejected. New terminal
+transitions require a known ID and a definitive result, never generic
+`completed`. Atomic replacement and registry locking serialize competing
+writes. A save failure stops downstream work: retain the returned ID in the
+caller, inspect the registry, then retry saving that same ID, never generation.
+A crash between the external response and its durable write cannot be made
+atomic by this offline helper; reconcile the existing operation before retrying.
+
+A no-ID ambiguous timeout moves `submitting` to `submission_unknown`; recovery
+attaches the known ID to that same operation. A poll timeout leaves an
+acknowledged ID intact and resumes polling it. Repeated observations can use
+`acknowledged` to `acknowledged`. Never reopen a terminal operation.
+
+**Keep failed, rejected and superseded drafts.** Review and selection changes
+must preserve their IDs, frozen requests, prompts, references and prior evidence.
+Each explicitly authorized retry or revision gets a new operation ID, asset ID
+and output path; never recycle an old record or overwrite its output.
+A final promotion gets its own operation and provider ID while its frozen
+`params.draft_task_id` identifies exactly one retained, successful, selected
+native Draft. Duplicate historical matches fail closed without rewriting them;
+rejected sources cannot use an earlier selection to promote. Retention alone
+does not select a draft or approve a final. Keep exact model, transport, profile,
+prompt/reference bindings and output-only promotion constraints unchanged.
+This is a forward-only workflow; no historical backfill or registry migration
+is implied.
+
 For a historical `terminal/completed` record, retrieve the existing task's
 result using the same provider/transport; never resubmit or re-adopt it. Save
 the returned task object in the project with `task_id` and `status`, for example:
@@ -403,10 +461,11 @@ suitable supported resolution. Do not switch models solely to avoid native Draft
 
 Inspect draft playback and audio, motion, continuity and the shot plan. Record a
 passing, hash-bound draft selection under the project's approval mode before
-final-resolution generation. A promotion by `draft_task_id` must name a
+final-resolution generation. A promotion by `draft_task_id` must name exactly one
 registered 480p Seedance 2.5 draft of the same model and prompt whose registry
 review is `approved` or whose expected output has a passing variant-selection
-decision (`seedance.draft_promotion_source`). For multi-shot projects, review
+decision, and whose registry review is not `rejected`
+(`seedance.draft_promotion_source`). For multi-shot projects, review
 the draft assembly and record the picture/audio decisions before generating
 final takes. Preserve all draft files, prompt snapshots, references, task IDs
 and decisions. Generate final takes only within the requested scope
