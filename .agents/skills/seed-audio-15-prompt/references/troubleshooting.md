@@ -1,6 +1,11 @@
 # Troubleshooting Rules
 
-Consult only for the corresponding problem. Fixes must not sacrifice lines or explicit requirements. Fill ordinary omissions yourself where possible; ask when continuing requires changing explicit requirements. Current capability boundaries come from `api-rules.md`.
+Consult only for the corresponding problem. Fixes must not sacrifice lines or
+explicit requirements. Fill ordinary omissions yourself where possible; ask
+when continuing requires changing explicit requirements. Follow `api-rules.md`
+for verified destination limits, not a universal installed-edition profile.
+Preserve ModelArk, Lumina, Dreamina or another selected destination; never
+switch platforms to fit a source example.
 
 | Problem | Handling | When clarification is required |
 | --- | --- | --- |
@@ -8,9 +13,10 @@ Consult only for the corresponding problem. Fixes must not sacrifice lines or ex
 | “Dub/score a video” without a concrete script | With a known video reference, let the model arrange from it; optimize specified direction. Visual scripts may receive sound from explicit actions and purpose without invented pictures. Without video, retain generic purpose wording | Precise picture-based dubbing without video/text evidence, or new lines needed without writing authorization |
 | “Premium, pleasant, textured” | Choose one or two audible qualities fitting purpose, such as natural pauses, restrained performance, or expansive melody; do not fill every voice dimension | Two mutually exclusive interpretations change the work's direction and context cannot resolve them |
 | Only male/female voice specified | Preserve given gender and add line-appropriate delivery; do not add age, identity, register, body, rasp, or accent | Unmapped reference characters affect binding |
-| Single timbre reference and dialogue-only text | With known binding, use “Speaker (@音频1) says in … tone at … pace: ‘original line’” in the input language. Conservatively add tone, rhythm, pauses, not inherent attributes; normalize to @音频X and retain original number | No question needed for a known one-reference/one-passage binding; ask for unclear multiple-reference mapping |
+| Single timbre reference and dialogue-only text | With known binding, use "Speaker (supplied reference label) says in ... tone at ... pace: 'original line'" in the input language. Conservatively add tone, rhythm, pauses, not inherent attributes; preserve the label and original number | No question needed for a known one-reference/one-passage binding; ask for unclear multiple-reference mapping |
 | Bare dialogue with no reference information | Add current-line performance only; preserve wording and handle performance punctuation per the guide; invent no tags or inherent attributes | Only when core line ownership is unclear |
-| Mixed reference-tag formats | Normalize controls to @音频X, preserving original numbers and purposes; use @音频1 for one known unnumbered reference; do not replace tags inside vocalized lines | Multiple references have unclear numbers or pairing |
+| Mixed reference-tag formats | Preserve supplied tokens, numbers and purposes. Adapt controls only to verified destination syntax and mapping; use neutral Audio 1 for one known unnumbered reference, never an upload ID. Do not replace tags inside speech or quote anchors | Multiple references have unclear numbering/pairing, or a requested destination-specific handoff needs an unknown binding |
+| Platform unspecified or support unknown | Continue portable text refinement with supplied labels and requirements; do not inherit another platform's limits, invent API fields or claim execution readiness | Only when the requested deliverable depends on destination-specific syntax or feasibility; ordinary writing needs no platform question |
 | Character attributes, lines, and performance intermingled | Organize as Character (given inherent attributes, known reference) + current-line tone/pace + original line; omit unknown attributes, put transmission effects outside parentheses | Vocalized text or speaker ownership cannot be identified |
 | Music/effects too vague | Specify roles, textures, density, development, sequence, and ending of existing sources; add no unrelated instruments, actions, materials, hard counts, or exact values | Additions require changing explicit style/plot |
 | Complex source merely receives a prefix | Reorganize original events and roles, preserving each creative requirement; retain full continuous monologues instead of extracting quotes only | Demonstration text and formal lines conflict with no way to determine which applies |
@@ -22,7 +28,7 @@ Consult only for the corresponding problem. Fixes must not sacrifice lines or ex
 | Total duration only, no segment allocation | Preserve total duration; organize sequence, triggers, concurrency, and ending without new segmented/whole-piece labels. Retain local intervals only locally and relative pauses as relative | Do not ask merely because per-segment timing is absent; propose concrete pending adjustment only for a clear existing capacity conflict |
 | Time labels but vague sound | Make existing voice requirements, performance, events, and development concrete inside original intervals; add no exact time points | Multiple lines lack ownership or consequential overlaps cannot be resolved |
 | Lines too long for duration | Roughly check pace, pauses, performance, serial-event capacity per guide; do not double-count concurrent background. Preserve all text and identify conflict; do not hide it with “the model will handle it” | Full text, slow pace, and extremely short duration cannot all hold |
-| Total duration or endpoint above generation maximum | Read maximum from current rules; check whole and local timing. Do not truncate, accelerate, or split tasks automatically | Shortening, changed timing, or segmentation is necessary; ask tradeoff unless already explicitly authorized |
+| Total duration or endpoint above generation maximum | Use a verified destination maximum or explicitly selected provisional planning profile; unknown limits do not impose 360 seconds. Check whole and local timing. Do not truncate, accelerate, or split tasks automatically | Shortening, changed timing, or segmentation is necessary under an applicable limit; ask tradeoff unless already explicitly authorized |
 | Repetition, colloquialism, dialect, special names | Preserve all wording, counts, and identities by default; only permitted performance punctuation may change. Unfamiliarity is not proof of error | Actual evidence of accidental input affects vocalized content |
 | Suspected typo, accidental input, reversal | Identify original passage and suggested correction; do not change unconfirmed dialogue. Honor explicit correction authorization | “道知了” may mean “知道了”; confirm if lines/sound direction are affected. Clear ordinary control-description typos may be polished |
 | Garbled text or meaningless symbols | Distinguish damaged text from normal punctuation, tags, timing, performance markers, onomatopoeia, and specified vocalized symbols | Content or vocalization status is unknown: identify passage, provide a proposal awaiting confirmation, do not delete or guess |
@@ -35,9 +41,9 @@ Consult only for the corresponding problem. Fixes must not sacrifice lines or ex
 | Singing inside the music track | Specify instrumental-only or music including singing as requested; preserve combined/conditional track groups | Singing ownership materially changes an unclear target |
 | Removal-only request | Establish a positive retained target; briefly preserve exclusions without adding unrelated negative source lists | After removing music/rain, retained speech versus other effects remains unclear |
 | Punctuation and stress | Modestly optimize supported phrase punctuation without changing wording, numbers, order, or counts. Stress stays outside the quote; locked punctuation/extraction anchors remain exact | Suspected typo, changed meaning, or mutually exclusive core tone interpretation; not ordinary phrasing choices |
-| Overall quality/specification opening | Optional approximately 40.00kHz/stereo and fitting style for scene generation; original specs win, do not mechanically add to dry voice. No generation header for extraction | Existing specs and explicit new requirements conflict without priority |
+| Overall quality/specification opening | Use fitting style only when useful; preserve requested delivery specs and add no default sample rate, encoding or channels. No generation header for extraction | Existing specs and explicit new requirements conflict without priority, or a verified destination cannot meet a required spec |
 | Current character or asset-count limit exceeded | Compress repeated controls and formatting, preserve all lines/requirements; do not split tasks, truncate lines, or drop assets yourself | Still above limits after faithful compression; segmentation or fewer assets necessary |
-| Capability unsupported or unconfirmed | Use confirmed expressible parts, without secretly dropping core requests or promising backend completion | Core goal depends on video, new complex synchronization, or tracks unconfirmed in the installed edition |
+| Capability unsupported or unconfirmed | Preserve the complete creative intent in a text draft; do not silently drop core requests or promise backend completion. Verified unsupported execution needs a scoped proposal, not an automatic platform switch | The requested destination-ready deliverable depends on unverified video, synchronization or track support; portable text refinement can continue |
 
 ## Writing clarification
 
@@ -52,6 +58,10 @@ Use one candidate based on a stated proposal. Outside it, identify every unautho
 User input: 用参考音频1说“道知了。”
 
 Literal clarification output:
+
+This example assumes `@音频1` is the verified destination label for the supplied
+reference. Otherwise preserve the supplied label; the example does not select
+Dreamina or any other platform.
 
 > 问题说明：“道知了。”可能是“知道了。”的误输入，直接合成会影响台词内容。
 > 处理建议与确认：建议将“道知了。”改为“知道了。”；是否采用，还是保留原文？
@@ -113,5 +123,5 @@ Do not claim prompts have been tested, necessarily improve audio quality, synchr
 - A dialogue-free landscape/product script may become a soundscape or score; do not mistake it for missing lines. Ask only for explicitly requested new narration without text or writing authorization.
 - Rain-afterwards settings, reflections, product close-ups, camera pushes, and black screens do not themselves authorize rain, collisions, whooshes, or sound cutoff. Sound requirements determine whether black screen means silence.
 - Remove only visual appearance and video-editing parameters from the audio objective; preserve core audio dependencies. Do not imagine an unknown segment into “seamless original-audio continuation.”
-- If seven audio references exceed this package's limit, explain original numbering, roles, and count problem, suggest an explicit user choice to reduce or segment, and give a sound draft with missing items marked. Do not silently drop reference seven or renumber. Read numeric limits from API rules rather than hard-coding a shared constant.
+- If seven audio references exceed a verified destination limit or an explicitly selected provisional planning profile, explain original numbering, roles, and count problem, suggest an explicit user choice to reduce or segment, and give a sound draft with missing items marked. Do not silently drop reference seven or renumber. Without a verified limit or selected profile, retain all seven and leave execution support unresolved; the historical six-reference snapshot is not a universal cap.
 - Check new sources against original actions, scene, or explicit purpose; ensure there are no new events, extra lines, unsupported inherent voice traits, misread screen text, or shifted hard time points. Correct failures and recheck affected content.

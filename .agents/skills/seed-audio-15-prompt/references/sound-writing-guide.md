@@ -1,6 +1,13 @@
 # Sound Writing Guide
 
-Use this guide to optimize sound prompts. Every example demonstrates writing, not validated audio generation. Read the current package's `api-rules.md` first; an example here does not authorize a capability unconfirmed there. The instructions are English; output language continues to follow the user's input. Clearly labeled literal Chinese and mixed-language examples below retain that language intentionally.
+Use this guide to optimize sound prompts across ModelArk, Lumina, Dreamina and
+other destinations without selecting a platform. Every example demonstrates
+writing, not validated audio generation. Read `api-rules.md` first for
+destination-specific capability handling. The instructions are English; output
+language follows the user's input. Literal Chinese and mixed-language examples
+retain that language intentionally. Reference tokens in examples are supplied
+labels, not a universal syntax; preserve the caller's actual labels unless a
+verified destination requires adaptation.
 
 ## 1. Core: move from “what the work wants” to “what is heard”
 
@@ -51,7 +58,7 @@ Source “林,林深? 真的是你啊” with explicit tentative recognition fol
 
 ### Stable timbre
 
-Use a consistent form: `Character (inherent attributes, @音频X) says in … tone at … pace: “complete line”`, in the input-appropriate language. Parentheses contain only explicitly supplied stable character traits and known timbre references. Omit unknown attributes, absent references, or parentheses when neither exists. Use “Speaker” for an unknown role, without guessing identity. Telephone responses, distance/distortion, temporary whispers, crying, stress, and pace stay outside parentheses. Preserve reading, singing, moaning, etc. rather than forcing “says.”
+Use a consistent form: `Character (inherent attributes, supplied reference label) says in ... tone at ... pace: "complete line"`, in the input-appropriate language. Parentheses contain only explicitly supplied stable character traits and known timbre references. Omit unknown attributes, absent references, or parentheses when neither exists. Use "Speaker" for an unknown role, without guessing identity. Telephone responses, distance/distortion, temporary whispers, crying, stress, and pace stay outside parentheses. Preserve reading, singing, moaning, etc. rather than forcing "says."
 
 For instance, if the user explicitly describes Man 2 as middle-aged, male, with a Taiwan accent, steady raspy voice, mature/reserved manner, and responding by telephone, the following literal Chinese wording is possible:
 
@@ -117,14 +124,15 @@ No-effects, dry-voice-only, instrumental-only, existing silence, and restricted-
 
 ## 6. Choosing a sound-script structure
 
-### Optional opening: audio specification and overall style
+### Optional opening: overall style and requested delivery conditions
 
-For generation seeking a finished soundscape, when allowed by current API rules, optionally open with concise quality/style guidance. It is not a fixed template for every input.
+For a finished soundscape, optionally open with concise, brief-led style
+guidance. It is not a fixed template for every input.
 
-- With no existing specification or conflict: `Audio specification: sample rate approximately 40.00 kHz, stereo. Overall, a restrained, tense suspense-film style.` Choose science-fiction, period drama, documentary, etc. only from the request, then give one or two audible relationships, such as clean close dialogue, spatial depth, or music/action layering.
+- For a requested suspense scene: `A restrained, tense soundscape with close dialogue and sparse background music.` Choose style only from the request, then give one or two audible relationships.
 - Leave no `XX` placeholder, invent no named film, and do not force bedtime stories, natural dry voice, or tiny cues into cinema. Bare lines normally stay brief without this opening.
-- Existing 48kHz/24kHz, mono, low-fidelity, or other requirements take precedence. Do not override or append conflicting 40.00kHz/stereo defaults. A style-only opening need not include numbers.
-- These values are authorized prompt-quality cues, not measured attributes or guaranteed file specifications; actual sample rate, channels, and encoding depend on generation/export settings. Never claim an already-measured format or empirically proven improvement.
+- Preserve existing sample rate, channels, encoding, low-fidelity and other requirements. Do not invent a 40.00 kHz stereo default or any other numerical quality setting.
+- Actual sample rate, channels and encoding depend on the selected destination's generation/export controls. Natural-language requirements are not measured attributes, guaranteed file properties or proven quality improvements.
 - Extraction does not automatically use this opening or remake the source for quality. Preserve only explicitly requested output specs and prioritize original sources, content, performance, and timing.
 
 ### Concise monologue
@@ -137,19 +145,31 @@ Overall scene/continuous bed → supplied character voices and lines → related
 
 ### Timbre references
 
-Normalize audio references to `@音频X`, retaining numbers and roles: known `{{Audio 1}}`, `@Audio1`, or audio-node-1 references become `@音频1`. Normalize full-width digits to half-width. Do not renumber by appearance order. One known unnumbered reference becomes `@音频1`; ask for unclear multiple references. This applies to controls only, not tags literally read aloud. Specify who references which asset and what attribute. Literal Chinese example: “林医生（@音频1）以冷静、克制的语气和稳定语速说：‘原台词’”. Ask if two people and two assets lack mapping; never pair arbitrarily.
+Preserve supplied labels, numbers and roles, whether `{{Audio 1}}`, `@Audio1`,
+`@音频1` or a caller's asset label. Do not renumber by appearance order, change
+digits inside identifiers or convert all labels to one platform's syntax.
+Adapt controls only with verified destination syntax and mapping; literal
+speech and extraction quote anchors remain untouched. For one known unnumbered
+reference, use `Audio 1` as a descriptive label, not an upload ID. Specify who
+references which asset and what attribute. A supplied `@音频1` can remain in a
+Chinese prompt; an English or ModelArk-bound draft need not acquire that tag.
+Ask if two people and two assets lack mapping; never pair arbitrarily.
 
-A timbre reference differs from copying its dialogue, music, or actions. Do not assume reference content must be reenacted. Do not claim references affect timbre only or guarantee complete attribute isolation. Current edition rules determine supported reference properties and controllability.
+A timbre reference differs from copying its dialogue, music, or actions. Do not assume reference content must be reenacted. Do not claim references affect timbre only or guarantee complete attribute isolation. Verified destination rules determine supported reference properties and controllability.
 
 ### Audio reference plus dialogue only: common-input default
 
-When text/context establishes one timbre reference and its voice should speak the input lines, use a concise form in the input language. Literal Chinese template: `说话者（@音频1）以……语气、……语速说：“完整原台词”`. Normalize to `@音频X`, retaining the original number. Unknown reference timbre does not prevent current-line performance guidance.
+When text/context establishes one timbre reference and its voice should speak
+the input lines, use a concise form in the input language with its supplied
+label. For a known unnumbered asset: `Speaker (Audio 1) says in ... tone at ...
+pace: "complete original line"`. Unknown reference timbre does not prevent
+current-line performance guidance.
 
 Add one or two supported delivery qualities: sincerity for apology, urgency for calling, firmness for encouragement, gentleness for farewell. Do not elevate them into inherent personality. Use natural expression for neutral/ambiguous lines rather than unsupported sadness, crying, anger, or sarcasm. Do not automatically add laughter, breaths, plot, music, or effects.
 
 Do not write “young woman (sweet and bright)” or “middle-aged man (deep and raspy)” unless supplied. Even forms of address such as “妈妈” or “师弟” do not determine the speaker's age, gender, or voice.
 
-With truly bare dialogue and no reference-existence, tag, or mapping information, invent no `@音频1`; expand tone/delivery only. Clarify only when known multiple references have unclear role pairing. A known single-reference/single-passage binding needs no extra confirmation or task-mode selection.
+With truly bare dialogue and no reference-existence, tag, or mapping information, invent no reference; expand tone/delivery only. Clarify only when known multiple references have unclear role pairing. A known single-reference/single-passage binding needs no extra confirmation or task-mode selection.
 
 ### Video references
 
@@ -157,10 +177,10 @@ With a supplied video but no shot description, use natural wording such as “ar
 
 ### Timestamps
 
-Check current edition rules first. Source examples use `[start s:end s]`, numerically e.g. `[2.8s:8.4s]`. Put total duration first, intervals near their events/lines, and preserve clear character responsibilities.
+Check destination rules first. Source examples use `[start s:end s]`, numerically e.g. `[2.8s:8.4s]`; this is illustrative writing notation, not guaranteed parser support. Preserve supplied syntax unless a verified adaptation is needed. Put supplied total duration first, intervals near their events/lines, and preserve clear character responsibilities.
 
 - **Check authorization before format.** With total duration only, e.g. “16-second suspense short,” write only “Total duration: 16 seconds” and organize events naturally. Add neither 0–3/3–7-second intervals nor a whole-piece `[0s:16s]` label. Do not add total duration when no timing requirement exists.
-- **Preserve supplied granularity.** Normalize interval notation without changing boundaries. Keep a supplied time point as a point, not an extended interval. When only some events are timed, retain timing for those and use relative relationships elsewhere. Keep “pause two seconds” or “laughter lasts three seconds” as relative duration, without calculating new absolute starts/ends.
+- **Preserve supplied granularity.** Adapt interval notation only when needed for verified destination syntax, without changing boundaries. Keep a supplied time point as a point, not an extended interval. When only some events are timed, retain timing for those and use relative relationships elsewhere. Keep “pause two seconds” or “laughter lasts three seconds” as relative duration, without calculating new absolute starts/ends.
 - **Explicit authorization exception.** “Design a 16-second timeline” or “assign concrete seconds to each segment” authorizes new intervals. “Optimize this 16-second prompt,” “add sound to this video,” and “enhance rhythm/synchronization” do not authorize segmentation. Authorization extends only to requested events and precision, not automatically word-by-word timing.
 - Internal capacity estimates are not creative timing requirements and must not become segment labels. Only to resolve an existing explicit timing conflict may clarification propose minimal adjustments. State original/proposed values and pending confirmation outside the draft; label the candidate awaiting confirmation. Do not first invent a timeline and output it under the guise of a candidate.
 - Music/ambience may span multiple lines without needless fragmentation; within current support, music, dialogue, and action effects may coexist.
@@ -169,7 +189,7 @@ Check current edition rules first. Source examples use `[start s:end s]`, numeri
 - Clarify total-duration/capacity conflict without deleting characters, covertly accelerating, shortening explicit silence, or extending total duration. Time-control support is no frame-precision guarantee.
 - Check total duration, intervals, and sound development together. Labels cannot replace event description.
 
-The following literal Chinese example applies **only when the user already supplied these intervals or explicitly authorized arrangement**, and only where the current edition confirms the corresponding control. A shared 12-second total alone does not justify applying it:
+The following literal Chinese example applies **only when the user already supplied these intervals or explicitly authorized arrangement**. Destination support for execution remains separate. A shared 12-second total alone does not justify applying it:
 
 > 总时长 12 秒。小雨声贯穿；配乐位于背景。
 > [0.0s:12.0s] 轻柔钢琴缓慢铺底，在对白处保持较轻，最后两秒渐弱。
@@ -181,27 +201,40 @@ This is a deliberately designed demonstration, not a default timeline for untime
 
 ### Timing feasibility: check maximum and content capacity separately
 
-Perform this check every time without exposing internal estimates in final prompts. Read the generation maximum from `api-rules.md`.
+Perform this check every time without exposing internal estimates in final
+prompts. Follow `api-rules.md` to distinguish verified destination limits from
+an explicitly selected provisional planning profile or unknown limits.
 
-1. **Hard boundaries:** total duration and latest endpoint must fit the edition maximum; every interval also fits the user's total duration. Address reversed intervals, negative times, equal start/end, and total/end conflict. Ask what to shorten or whether to segment when over limit; do not split tasks or drop lines yourself.
+1. **Hard boundaries:** total duration and latest endpoint must fit any verified destination maximum or explicitly selected planning ceiling; every interval also fits the user's total duration. Without a known limit, do not enforce the historical 360-second value. Address reversed intervals, negative times, equal start/end, and total/end conflict. Ask what to shorten or whether to segment when over an applicable limit; do not split tasks or drop lines yourself.
 2. **Line capacity:** check original length and specified pace by speaker and segment. As a rough warning for ordinary Chinese dialogue, about 3–5 Chinese characters per second can estimate continuous vocalization; slow pace, choking up, emphasis, and long pauses need more time. This is a writing estimate, not a model parameter, hard threshold, or duration guarantee. Do not mechanically apply Chinese-character speed to other languages, numbers, mixed-language text, or singing.
 3. **Additional time:** sighs, laughter, speaker handoffs, explicit pauses, action processes, and silence take time. Add serial events from one source; do not double-count simultaneous music/ambience against dialogue. Do not force all lines to overlap to fit.
 4. **Local and whole:** one line may not fit its 1-second slow-delivery interval even below the overall maximum. All individual lines may fit yet serial segments plus silence exceed total duration. Check both.
 5. **Other languages and short windows:** estimate by words, syllables, usual readings, pauses, and performance. Do not inspect Chinese characters only and miss Arabic/English passages. Consider actual readings of numbers/symbols; lyrics, crying, and sustained notes do not follow ordinary dialogue rates. A long passage at medium/slow pace in a few seconds plus laughter/silence is a clear conflict.
 6. **Resolution:** clarify only clear contradictions. Preserve user requirements in uncertain boundary cases rather than rejecting creativity with rough estimates. Offer concrete tradeoffs: duration within the allowed range, authorized text shortening, or multiple segments. Act within existing explicit authorization to rewrite, compress, or segment.
-7. **Unspecified duration:** do not force users to fill it or default to the maximum. Ask about segmentation when long dialogue plus serial events clearly cannot finish naturally within the maximum.
+7. **Unspecified duration:** do not force users to fill it or default to a maximum. Ask about segmentation only when long dialogue plus serial events clearly exceed an applicable verified limit or an explicitly selected planning ceiling.
 
-For example, a requested 150-second piece needs clarification in a 2-minute edition; a 6-minute edition proceeds to capacity checks. Seven minutes needs clarification in a 6-minute edition. A long slow line in 2 seconds needs local conflict handling even far below the edition maximum. These checks never authorize deleting text, accelerating, changing intervals, or extending total duration.
+For example, a requested 150-second piece conflicts with a verified 120-second
+operation limit, but not a verified 360-second limit. With destination limits
+unknown, preserve 150 seconds without declaring backend feasibility. A long
+slow line in 2 seconds still needs local conflict handling. These checks never
+authorize deleting text, accelerating, changing intervals, or extending duration.
 
 ### Track extraction
 
-When current rules confirm support and the user wants an existing mix processed, follow section 13: source mix + track count + positive target per track, with speaker anchors, groups, and singing scope. Optimize text only; do not execute the documented audio-understanding/extraction pipeline.
+When the user wants an existing mix processed, follow section 13: source mix + track count + positive target per track, with speaker anchors, groups, and singing scope. Optimize text only; execution requires verified destination support. Do not execute the documented audio-understanding/extraction pipeline.
 
 If existing audio and “voice, music, effects as separate tracks” are clear, directly organize three tracks without asking for a technical mode. If users require one new creation to return both mix and every track in the same call, consult current rules; three descriptive paragraphs are not separate-file delivery.
 
 ## 7. Before-and-after examples
 
-These examples show different inputs becoming submittable prompt bodies. Line content remains intact; only section-2 performance punctuation may change. Additions are controls. Complex timing and extraction require edition support. Chinese passages below are **literal source/optimized prompts**, intentionally retained to demonstrate language preservation; surrounding commentary is English.
+These examples show different inputs becoming creative prompt bodies, not
+verified submissions. Line content remains intact; only section-2 performance
+punctuation may change. Additions are controls. Complex timing and extraction
+require destination support for execution. Chinese passages below are **literal
+source/optimized prompts**, intentionally retained to demonstrate language
+preservation; surrounding commentary is English. Where untagged source text
+becomes an `@音频N` example, assume that syntax was verified for that example's
+destination only; otherwise retain the supplied label or use neutral `Audio N`.
 
 ### A. Existing line without a sound description
 
@@ -265,7 +298,7 @@ Literal source prompt: 给参考视频加环境声和动作音效，不要说话
 
 Literal optimized prompt: 依据参考视频中的场景、动作和节奏安排环境声与动作音效。环境声形成连贯的空间底色，动作音效对应画面中实际发生的动作，强弱与远近随场景关系变化，转场处自然衔接。不要说话，不要音乐。
 
-Rationale: lets the model use video rather than inventing pictures. Applies only to editions supporting video references.
+Rationale: requests video-conditioned sound without inventing pictures. Execution requires destination support for video references.
 
 ### I. Existing timing requirements
 
@@ -294,7 +327,7 @@ Literal source prompt: 把@音频1的女生人声单独分出来，不要音乐�
 
 Literal optimized prompt: 从 @音频1 中单独提取女生的人声，输出一条独立人声轨；排除音乐和男声，保留原有人声内容、说话顺序与表演。
 
-Rationale: does not turn extraction into new female voiceover; applies only to editions supporting source-audio separation.
+Rationale: does not turn extraction into new female voiceover; execution requires destination support for source-audio separation.
 
 ### K. Clarify instead of forcing optimization
 
@@ -355,7 +388,10 @@ Supplementary sources:
 - [Official Seed SeedAudio 1.0 introduction](https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model)
 - [Public user's cafeteria dialogue creation practice](https://www.reddit.com/r/AIAudio/comments/1v6153u/bytedances_seed_audio_10_is_the_first_model_ive/)
 
-Methods are distilled from examples; capability limits follow the installed package's API rules summary. Installation does not require visiting these links.
+Methods are distilled from examples; these platform-specific links do not
+select a destination or establish another service's limits. Follow the
+destination-evidence rules in `api-rules.md`. Installation does not require
+visiting these links.
 
 ## 9. Organizing complex source text and reviewing preservation
 
@@ -393,7 +429,12 @@ Different dimensions may coexist naturally: bright high-frequency texture with f
 
 ### Delivery conditions and sound controls
 
-Preserve supplied sample rate, encoding, channels, file count, etc. as concise natural-language requirements, with priority over defaults. Generation may use the permitted optional 40.00kHz/stereo opening; do not invent other exact parameters. A specification cue is separate from a file guarantee: real parameters depend on generation/export settings. Ordinary creative bodies need no API explanation or warning. Clarify an explicitly unsupported core delivery requirement.
+Preserve supplied sample rate, encoding, channels, file count, etc. as concise
+natural-language requirements. Do not add a 40.00 kHz stereo header or other
+technical defaults. A specification requirement is separate from a file
+guarantee: real parameters depend on verified destination generation/export
+settings. Ordinary creative bodies need no API explanation or warning.
+Clarify a verified unsupported core delivery requirement.
 
 ### Three capacity judgments
 
@@ -409,11 +450,29 @@ First check content preservation: vocalized words/characters, numbers and lexica
 
 ## 11. Chinese, English, and mixed-language writing
 
+Where an example converts a descriptive reference to `@音频N`, that syntax is
+assumed verified for the example's destination only. Without that evidence,
+preserve the supplied descriptive label; language never selects tag syntax.
+
 Preserve original languages separately for lines and descriptions. New descriptions follow the original control-description segment; bare-dialogue additions follow the dialogue language. Reference normalization does not authorize translating lines.
 
 Literal English source prompt: Use Audio 2 for the voice. Say: “I'm here.”
 
-Literal optimized prompt: Speaker (@音频2) says in a calm, reassuring tone at a natural pace: “I'm here.” Keep the ending gentle.
+Literal optimized prompt: Speaker (Audio 2) says in a calm, reassuring tone at a natural pace: “I'm here.” Keep the ending gentle.
+
+Platform examples, all writing-only:
+
+- ModelArk selected, binding supplied as `voice_ref_2`: retain `voice_ref_2`;
+  the caller maps it to verified request fields separately. Do not invent fields.
+- Lumina selected, supplied token `@Audio2`: preserve it unless verified
+  destination syntax requires an explicit mapping change.
+- Dreamina selected, supplied token `@音频2`: preserve it without assuming
+  that the same token works on other services.
+- Destination unspecified, supplied `{{Audio 2}}`: retain it and continue
+  writing. Do not demand a platform choice for an ordinary text refinement.
+
+None of these examples establishes live model access, accepted parser syntax
+or interchangeable capabilities.
 
 Literal mixed-language source prompt: 参考音频1，温柔地说“I'm here.”不要配乐。
 
@@ -460,9 +519,13 @@ Retain explicit textual identity, age, gender, etc., without inferring voices fr
 
 ### Asset and task boundaries
 
-Preserve timbre/music/effects/scene-rhythm reference roles; do not put every @音频X into character attributes. Do not imitate specific unread asset content or promise frame synchronization, seamless shot continuation, or multiple track files. Old video references solely for visual editing may be removed. Core audio dependencies on multiple videos, excessive references, or continuation-source content must be handled under current API rules, without silently dropping assets, merging numbers, or importing Seedance limits. Optimize directly when text sufficiently describes a soundscape without mandatory asset dependency; do not ask solely because video is not uploaded. If only assets contain core content, clarify the gap and provide a draft with missing content marked.
+Preserve timbre/music/effects/scene-rhythm reference roles; do not put every audio reference into character attributes. Do not imitate specific unread asset content or promise frame synchronization, seamless shot continuation, or multiple track files. Old video references solely for visual editing may be removed. Core audio dependencies on multiple videos, excessive references, or continuation-source content must be handled under verified destination rules, without silently dropping assets, merging numbers, or importing Seedance limits. Optimize directly when text sufficiently describes a soundscape without mandatory asset dependency; do not ask solely because video is not uploaded. If only assets contain core content, clarify the gap and provide a draft with missing content marked.
 
 ### Conversion examples (writing demonstrations, not audio-validated)
+
+Examples that convert descriptive audio labels to `@音频N` assume verified
+destination syntax. Otherwise preserve the original label and mapping; a
+Chinese script does not select Dreamina or require those tags.
 
 **Vehicle and camera movement**
 
@@ -520,7 +583,7 @@ Based on the user-supplied Best practices for audio-track separation prompts (su
 
 ### Basic form and grouping
 
-Establish the source and targets, then use “Extract N tracks from @音频1: ① …; ② …” in the input-appropriate language. Retain “this audio” when that is all the user supplied; invent no numbered asset. The reference is the source mix, not a voice-cloning reference. Clear targets can be organized directly without asking users to choose a technical mode.
+Establish the source and targets, then use "Extract N tracks from [supplied source label]: 1. ...; 2. ..." in the input-appropriate language. Retain "this audio" when that is all the user supplied; invent no numbered asset. The reference is the source mix, not a voice-cloning reference. Clear targets can be organized directly without asking users to choose a technical mode.
 
 Define each track positively. One target group equals one track: a person, all male voices together, or music and effects together. Do not split “all voices in one track” by person, or merge individually requested speakers. Preserve “if BGM exists, add a separate track; otherwise omit it,” including conditional counts, without inventing music.
 

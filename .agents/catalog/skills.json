@@ -242,7 +242,7 @@
       "dependencies": [],
       "source_revision": "supplied-1.4.2",
       "upstream_hash": "3ddd40aa66534616788bddeda9fb7478f69fb1dcf1d4f8b63124e260cea91849",
-      "overlay_notes": "Adapted from a user-supplied prompt-only bundle, source version 1.4.2 (original entrypoint SHA-256 3ddd40aa66534616788bddeda9fb7478f69fb1dcf1d4f8b63124e260cea91849). Scoped to explicit Seed Audio 1.5 prompt work; automatic updater removed, private source URLs replaced with provenance labels, supplied planning limits distinguished from verified API support. Existing audio defaults remain unchanged."
+      "overlay_notes": "Adapted from a user-supplied prompt-only bundle, source version 1.4.2 (original entrypoint SHA-256 3ddd40aa66534616788bddeda9fb7478f69fb1dcf1d4f8b63124e260cea91849). Scoped to explicit Seed Audio 1.5 prompt work; automatic updater removed, private source URLs replaced with provenance labels, supplied planning limits distinguished from verified API support. Existing audio defaults remain unchanged. Platform-neutral overlay preserves selected destinations and supplied reference labels, scopes syntax and limits to verified destination evidence, and removes default technical quality headers."
     },
     "seed-tts-3": {
       "kind": "leaf",
