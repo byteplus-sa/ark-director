@@ -1,6 +1,6 @@
 ---
 name: seedance-prompt-25-filipino
-description: Write Seedance dialogue direction when Filipino, Tagalog, Taglish, or Filipino-accent support is explicitly requested. Preserve approved words, speaker identity, meaning, language, register, code-switching and subtitle choices; ask about material gaps. Keep accent notes separate from spoken words and pronunciation hypotheses subject to listening review. Native audio is the default; separate lip-sync audio is opt-in. This prompt-only leaf does not submit generation tasks.
+description: Write Seedance dialogue direction for explicitly requested Filipino, Tagalog, Taglish or Filipino accents. Preserve approved words, language and register. Prompt-only, separate from story development.
 ---
 
 # Seedance Prompt 2.5 — Filipino/Tagalog Partner

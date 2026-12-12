@@ -88,8 +88,8 @@ tables, exact prompt count, image count, and Preview-video count. After editing:
 - verify the intended project sections and headers remain in order;
 - verify each new or retained video has the intended `video/mp4` Preview in its
   own result cell;
-- compare every exact prompt with its frozen source after presentation
-  whitespace normalization only;
+- compare decoded exact prompts byte for byte with their frozen sources,
+  preserving whitespace and checking native wrap separately;
 - check that untouched tables, media, and concurrent edits were retained;
 - run the customer-language scan outside `<pre>` blocks, including the
   reference-ad and internal-note terms in the jargon blocklist;

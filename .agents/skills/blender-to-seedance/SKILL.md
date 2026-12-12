@@ -1,32 +1,17 @@
 ---
 name: blender-to-seedance
-description: >
-  End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video.
-  Builds a graybox previz in Blender (primitives, color-coded proxies, spline
-  camera), renders it to a 24fps MPEG-4 viewport-style clip, uploads it, and
-  submits a video-to-video task where the previz is the locked motion and camera
-  master and the prompt only dresses the world (characters, locations, materials,
-  style). Composes the blender-* skills (build), seedance-prompt blockout
-  grammar (prompt), ark-mcp (submit/poll/download), and
-  seed-genjutsu's save/manifest pattern. This is an orchestrator skill:
-  it delegates the build to the blender-* skills, the grammar to
-  seedance-prompt, submission to ark-mcp, and stage review to the
-  project's Studio project. Use whenever the user wants to
-  direct a shot from 3D — "blockout to video", "graybox previz to Seedance",
-  "3D to Seedance", "previz the camera then render", "Blender blocking to
-  Seedance" — or wants camera, cuts, and timing locked down before spending
-  video credits.
+description: >-
+  Turn a Blender blockout or graybox previz into a Seedance 2.5 video with
+  locked camera, cuts and motion. Use for a reusable 3D motion master, not a
+  final graybox look, ordinary text-to-video or edits of finished footage.
 ---
 
 # Blender to Seedance
 
-Turn a Blender blockout into a Seedance 2.5 video by making the **previz render
-the motion master**. The model dresses the world; the 3D scene owns the camera,
-cuts, blocking, and timing.
-
-Core principle: **block it in 3D, lock the camera, then make the AI execute
-your shot instead of rolling the dice.** The blocking is reusable — swap the
-character, swap the location, keep the exact same moves.
+The **previz owns motion, camera, cuts and timing**. Reuse it with different
+characters, materials and locations. This orchestrator combines the relevant
+Blender skills with `seedance-prompt` and the workspace production workflow.
+For planning or prompt-only requests, stop before upload and generation.
 
 For project work, resume the project's Studio project (see the
 [production policy](../../contracts/production-policy.md)). Put the blockout,
@@ -37,13 +22,14 @@ after each step rather than opening assets separately. Pre-Studio canvas project
 sections, regenerated and freshness-checked after each step.
 
 ```mermaid
-flowchart LR
-  A[Probe Blender runtime] --> B[Build blockout + manifest]
-  B --> C[Validate manifest + render 24fps MPEG-4]
-  C --> D[Temporal QA + prompt preflight]
-  D --> E[media_upload previz, record object_key]
-  E --> F[seedance_create_task, edit]
-  F --> G[Poll, save, compare, review]
+flowchart TD
+  A["Probe Blender and prepare blockout"] --> B["Render and hash previz"]
+  B --> C["Validate manifest and review motion"]
+  C --> D{"Selected and authorized?"}
+  D -->|No| E["Keep as control only"]
+  D -->|Yes| F["Verify bindings, review and register"]
+  F --> G["Submit native Draft and persist ID"]
+  G --> H["Poll, save and review before promotion"]
 ```
 
 ## When to use
@@ -74,24 +60,13 @@ the returned version, render-engine identifiers, resolution, FPS, and frame
 range with the shot. A configured add-on does not imply that optional 3D
 generators are enabled; inspect their live status separately when relevant.
 
-Conventions:
-
-- **Primitives are subjects.** A cube = a person; a monolith = the hero; a
-  cylinder = a can; spheres = fruit; boxes = props.
-- **Color is identity, never texture.** Give every distinct subject a distinct
-  flat color. Checkerboard or flat gray = "to replace".
-- **Monolith facing rule.** For a character proxy, paint faces differently so
-  facing direction survives: RED face = facing, BLACK = back, GREEN = sides/top.
-- **Camera on splines.** Camera targets a null; cut changes happen strictly on
-  frame boundaries; handheld = slow sway + micro-tremor, never fast jitter.
-- **Leave black/empty gaps** where a later effect (liquid, etc.) will be
-  generated separately.
-- Give every visible proxy stable semantic metadata and export
-  `blockout_manifest.json` using the contract in
-  [Blockout manifest](references/blockout-manifest.md). The manifest, not an
-  independently maintained prose list, owns subject IDs, mappings, cameras,
-  cuts, timing, and motion acceptance checks.
-- Save a backup `.blend` after every stage.
+Use the proxy, facing, spline camera and gap conventions in the
+[render recipe](references/previz-render-recipe.md). For shot-specific
+patterns, see [use cases](references/use-cases.md). Give every visible proxy
+stable semantic metadata and export `blockout_manifest.json` using the
+[blockout manifest](references/blockout-manifest.md). It owns subject IDs,
+mappings, cameras, cuts, timing and motion checks. Save a backup `.blend`
+after every stage.
 
 ### 2. Render the previz
 
@@ -102,7 +77,7 @@ untextured EEVEE render with identity colors → 1920x1080 at 100%, effective
 
 ### 3. Preflight
 
-Before writing any prompt:
+For an existing previz, complete these checks before composing the production prompt.
 
 1. Hash the `.blend` and previz (`shasum -a 256`) and update the blockout
    manifest.
@@ -134,31 +109,35 @@ manifest. The prompt's job is to dress the world, never to re-choreograph it.
 
 ### 5. Submit, poll, save
 
-1. Persist the exact prompt snapshot and reviewed prepared operation in
-   `task_ids.json` before submission. `media_upload` the previz; record
-   `object_key` in `projects/<project>/ref_cache.json`.
-2. `seedance_create_task` with:
-   - the edit-mode value documented by the live tool: Seedance 2.5 accepts
-     `omni_reference_task_type=edit`; `edit_video` is a Seedance 2.0 value that
-     the 2.5 tool rejects. Recheck the accepted values before submission,
-   - `@Video 1` = presigned previz URL,
-   - `resolution="480p"` and boolean `draft: true` for every new draft and
-     iteration in every review mode. Resolve capability or transport conflicts
-     before submission; never drop `draft` to use plain 480p. After passing
-     draft review and selection, promote by `draft_task_id` to a supported
-     delivery target, then inspect the final again,
-   - `generate_audio` as chosen in preflight step 5,
-   - verify previz duration against the live edit limit; omit auto-locked
-     `duration` and `ratio` parameters,
-   - `return_last_frame=true` when chaining. When the brief asks to extend the clip, use the selected
-     operation’s supported extension controls. A new previz segment is an
-     option when a new motion plan is needed.
-3. Record the task in `task_ids.json`, poll `gen_task_get` until terminal.
-   A local timeout without acceptance evidence enters `submission_unknown`;
-   reconcile the existing operation and never automatically resubmit. Explicit
-   blockout conditioning needs user-selected inputs and live mode support.
-4. Save the output beside the shot and write `shot.md` (see below) + the
-   immutable prompt file `prompt_<asset>.md`.
+1. **Require generation scope and an explicitly selected previz.** Until then
+   leave `conditioning.control_only: true`. Record the selection manifest,
+   field, key and current hash, set `control_only: false` and revalidate.
+   Verify the current bytes and approval separately. The flag cannot grant
+   approval.
+2. Follow [routing](../../contracts/routing.md) for the selected model and
+   transport. Check the complete input combination, edit duration and limits.
+   Bind the selected previz as `@Video 1` with the `reference_video` role.
+   Use an approved reachable HTTPS URL or a managed reference supported
+   by the selected operation. Only legacy uploads that return an `object_key`
+   use that cache field. Keep signed URLs transient and file IDs distinct.
+3. Use the live edit value (`omni_reference_task_type=edit` for Seedance
+   2.5, not the 2.0 `edit_video`). Omit auto-locked duration and ratio.
+   Follow the audio decision above. Set watermark false when supported unless
+   requested otherwise. For chaining, request the last frame when supported.
+   Extensions use the selected operation's controls. A new blockout is
+   optional when the motion plan changes.
+4. Freeze `prompt_<asset>.md` beside its output. Check scope, current hashes,
+   ordered bindings and capabilities inline. Strict mode or an explicit
+   review request adds `prompt-review`. Satisfy required rules in either mode.
+   Register with `prepare_request.py --register` before submission.
+5. Submit each new Seedance 2.5 iteration once with `resolution: "480p"`
+   and boolean `draft: true`. Resolve unsupported combinations before
+   submitting. Save the returned ID immediately in `task_ids.json`. Resume
+   polling a known ID. For ambiguous acceptance without an ID, reconcile
+   `submission_unknown` before any retry.
+6. Save the take beside the shot and update `shot.md`. Only after passing
+   temporal QA and selection, register a separate promotion using the selected
+   `draft_task_id`. Keep both provider IDs and repeat QA on the final.
 
 ### 6. QA
 
@@ -204,49 +183,14 @@ omni_reference_task_type: edit
 references: 4
 ```
 
-## Guardrails
+## Prompt check
 
-- **VIDEO LOCK first.** The previz is the sole authority for motion and
-  placement, never for appearance. If text and video disagree about motion, the
-  video wins.
-- **Countable rules, not vibes.** "Exactly N", "never more than", "one attack
-  at a time" — the model respects numbers it can count.
-- **Dialogue never creates shots.** Lines play inside the previz's takes; no
-  reverse shots, no cutaways, no new close-ups.
-- **Ending lock.** The film ends on the previz's final frame.
-- **Placement-only references.** Character/location sheets define identity and
-  materials only; proxies give position, scale, and motion only.
-- **Watermark false** by default. Right-size the duration; do not pad to 30s.
-- **Text-free output.** Titles, captions, logos and end cards are post
-  overlays, never prompt content.
-- **Prompt-review gate.** Run `prompt-review` on the blockout prompt before
-  submitting, per the workspace contracts.
-
-## Self-check
-
-1. Runtime capability evidence is current for the Blender session used.
-2. The validated manifest matches the `.blend`, previz bytes, inclusive frame
-   range, effective 24fps, and 1920x1080 H.264 MPEG-4 output.
-3. Every visible proxy appears once in the subject map and every motion check
-   references valid subjects, targets, and frame windows.
-4. Temporal source QA proves the intended motion checks before submission.
-5. The prompt opens with ACTIVE REFERENCES, each stating what it defines and does NOT inherit.
-6. VIDEO LOCK states frame 1:1 correspondence and "the video wins" on motion.
-7. Rules are countable; action timing is timestamped; ending lock is stated.
-8. Dialogue is timestamped and never adds coverage; off-screen stays off-screen.
-9. The submitted reference array matches the prompt bindings 1:1, same order.
-10. Manifest, previz, selection, request, `object_key`, and `task_id` evidence is recorded.
-11. The generated result has direct temporal review against the manifest and
-   previz; contact sheets are not used as motion evidence.
-12. The synchronized Studio project contains the shot frames, the manifests hold the blockout, and
-   the stage-exit checks pass (pre-Studio canvas: the `shot-generation` freshness
-   check).
-
-## Intentional conditioning representation
-
-The previz stays `control_only: true` in its blockout manifest until it is
-explicitly selected as the motion reference. Then record the selected manifest,
-current SHA-256, `reference_video` role and `control_only: false`, and confirm
-live mode support (see [Blockout manifest](references/blockout-manifest.md)).
-Flipping the flag alone never grants approval; the caller applies the
-[production policy](../../contracts/production-policy.md).
+- Open with ACTIVE REFERENCES. State each input's role and exclusions.
+  Sheets define identity and materials. Proxies provide position, scale
+  and motion. Verify array order against the bindings.
+- State the 1:1 VIDEO LOCK and motion tiebreaker. The video wins. Use
+  countable rules and timestamped actions, ending on the previz's final frame.
+  Verify actual adherence during playback.
+- Timestamp dialogue inside the existing takes. Keep off-screen lines off
+  screen and avoid adding coverage. Match the measured duration without padding.
+- Keep titles, captions, logos and end cards for post production.

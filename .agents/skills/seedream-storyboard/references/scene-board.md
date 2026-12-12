@@ -87,7 +87,7 @@ Rules:
   Use HTTPS URLs from `media_upload`/`media_presign` or schema-supported base64,
   never local filepaths. Structured `bbox`/`point` coordinates are integers in
   0-999 on `images[0]`; do not duplicate raw tags in the prompt. The caller
-  verifies selected-model support and submits through `ark_job_submit`.
+  verifies selected-model support and follows the [transport and persistence rules](generation-and-persistence.md#downloading-artifacts).
 - **Lineage**: the edit is a new version of the same panel (`_vNN+1`). The original
   stays on disk, marked rejected, with its prompt and hash. The new record keeps the
   parent file and hash, the edit prompt snapshot and the bounding box. The edit

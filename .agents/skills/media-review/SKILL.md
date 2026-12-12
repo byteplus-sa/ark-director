@@ -1,11 +1,9 @@
 ---
 name: media-review
-description: >
-  Emergency CLI fallback for opening generated images or videos in macOS when
-  Studio preview or the pre-Studio canvas is unavailable, or when the user
-  explicitly requests an OS-native player. Never use it as production-stage
-  review evidence: project workflows require the Studio stage-exit checks (or,
-  for a pre-Studio canvas project with showcase.json, the showcase-html freshness check).
+description: >-
+  Open image variants or videos in macOS apps when explicitly requested or
+  when Studio or the pre-Studio canvas is unavailable. Fallback only. Does
+  not satisfy production review or approval.
 ---
 
 # Media Review
@@ -18,17 +16,9 @@ description: >
 > evidence and restore it before the stage exits; this fallback never satisfies
 > the stage checkpoint.
 
-Help the user visually review generated media assets on macOS. Since the agent
-runs in a CLI with no graphical display, the practical way to let the user
-compare assets is to open them via the operating system's default apps.
-
-## Core principle
-
-- **Images** → build contact sheets (montages) so many variants can be compared
-  in a single view, and/or open them directly.
-- **Videos** → open them directly in the default player. **Do NOT extract
-  keyframes** to build contact sheets — just open the video files so the user
-  can play them.
+Open local image variants individually or as a labeled comparison sheet.
+Open videos directly for playback. Do not extract keyframes as a substitute.
+Use only selected local assets and quote absolute paths.
 
 ## Opening files
 
@@ -58,57 +48,52 @@ Python (PIL). This puts all variants in a single image with labels.
 
 ### Contact sheet helper
 
+Use this optional helper in Python with Pillow installed. Otherwise open
+the originals directly. Supply one label per file and a fresh output path.
+
 ```python
+from contextlib import ExitStack
 from PIL import Image, ImageDraw
 
-def contact_sheet(images, labels, out, cols=3, cell_pad=10, header_h=60, bg=(255,255,255)):
-    """images: list of PIL Images (assumed same size), labels: list of str."""
-    if not images or len(images) != len(labels) or cols <= 0:
-        raise ValueError("Provide images, one label per image and a positive column count")
-    W, H = images[0].size
+def contact_sheet(images, labels, out=None, cols=3, cell_pad=10, header_h=60, bg=(255,255,255)):
+    if not images or cols <= 0 or len(images) != len(labels):
+        raise ValueError("Supply images, one label per image and positive columns")
+    measure = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+    boxes = [measure.multiline_textbbox((0, 0), text) for text in labels]
+    width = max(max(im.width for im in images), max(r - l for l, _, r, _ in boxes))
+    height = max(im.height for im in images)
+    header_h = max(header_h, max(b - t for _, t, _, b in boxes))
     rows = (len(images) + cols - 1) // cols
-    sheet = Image.new('RGB', (cols*W + (cols+1)*cell_pad, rows*(H+header_h) + (rows+1)*cell_pad), bg)
-    d = ImageDraw.Draw(sheet)
-    for i, (im, lab) in enumerate(zip(images, labels)):
-        r, c = divmod(i, cols)
-        x = cell_pad + c*(W+cell_pad)
-        label_y = cell_pad + r*(H+header_h+cell_pad)
-        y = label_y + header_h
-        sheet.paste(im, (x, y))
-        d.text((x, label_y), lab, fill='black')
+    sheet = Image.new('RGB', (cols*(width+cell_pad)+cell_pad,
+                              rows*(height+header_h+cell_pad)+cell_pad), bg)
+    draw = ImageDraw.Draw(sheet)
+    for i, (im, text, box) in enumerate(zip(images, labels, boxes)):
+        row, col = divmod(i, cols)
+        x = cell_pad + col*(width+cell_pad)
+        y = cell_pad + row*(height+header_h+cell_pad)
+        sheet.paste(im, (x, y+header_h))
+        draw.multiline_text((x-box[0], y-box[1]), text, fill='black')
     return sheet
 
 def sheet_from_paths(paths, labels, out):
-    imgs = [Image.open(p) for p in paths]
-    contact_sheet(imgs, labels, out).save(out)
+    with ExitStack() as stack:
+        images = [stack.enter_context(Image.open(path)) for path in paths]
+        sheet = contact_sheet(images, labels)
+        with open(out, 'xb') as handle:
+            sheet.save(handle, format="PNG")
 ```
 
-### Typical usage
+Run `sheet_from_paths(["a.png", "b.png"], ["A", "B"], "_review_sheet.png")`
+with the helper above, then `open "_review_sheet.png"`.
 
-```bash
-# Build and open a contact sheet comparing 3 map variants
-python3 - <<'EOF'
-from PIL import Image
-# (use the helper above, or inline)
-EOF
-open _review_sheet.png
-```
+## Return to the caller
 
-## Workflow
+Report which files opened and any unavailable review surface. Ask for a
+choice only when the user wants to decide or the project uses
+`ask_for_approval`. The orchestrator records a mode-authorized decision after
+the required inspection, syncs Studio and runs the stage checks. Pre-Studio
+canvas projects regenerate the canvas and check freshness.
 
-1. **Confirm what to review** — which assets and whether image or video.
-2. **Images**: build a labeled contact sheet (all variants in one view) and open
-   it. Optionally also open the individual files.
-3. **Videos**: open the files directly with `open`. Do not extract keyframes.
-4. Tell the user the file paths and ask which variant they prefer.
-5. If this is project work, return the result to the orchestrator so it can add
-   the files and decision to the manifests, run `studio_project.py sync` and the
-   stage-exit checks (pre-Studio canvas projects: regenerate the canvas and pass its
-   freshness check).
-
-## Notes
-
-- Works on macOS (uses `open`, `sips`, and Python PIL).
 - Contact sheets preserve the original images unchanged — they only composite
   copies into a labeled grid for viewing.
 - Clean up any throwaway `_review_*.png` sheets after the user has decided

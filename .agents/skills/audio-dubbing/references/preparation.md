@@ -32,7 +32,7 @@ Gather and verify all inputs before generating anything.
 | Prompt >3,000 chars | Shorten pronunciation guides, remove verbose descriptions, use abbreviated character profiles |
 | Source is video (not audio) | Extract audio with `ffmpeg -i input.mp4 -vn -acodec libmp3lame -b:a 320k -ac 2 audio_ref.mp3` |
 | No target script provided | Transcribe first with speech-to-text, then translate; do NOT proceed without an approved script |
-| Target script is SRT/VTT | Parse timestamps and line text from the subtitle file; use the timestamps directly in the Seed Audio prompt |
+| Target script is SRT/VTT | Parse the text and source timing. Rebase each cue to the actual segment start before prompting |
 
 ## Character identification
 
@@ -87,7 +87,7 @@ Ending: Clean ending matching @Audio1 exactly, same tail silence and room tone.
 **If the prompt is too long:** follow the prompt-too-long order in [extended dubbing](extended-dubbing.md#prompt-too-long-strategies); split into segments per [long-form dubbing](extended-dubbing.md#long-form-dubbing-120s) when locked text still does not fit.
 
 **Timestamp conventions:**
-- Use the original SRT/VTT timestamps directly if available
+- Keep original SRT/VTT timestamps in the source record. Prompt times are relative to the segment start, including overlap. Convert VTT to validated SRT before using SRT-only helpers.
 - If no SRT, estimate timestamps based on line count and total duration
 - Timestamps use seconds with one decimal: `[1.2s:3.7s]`
 - Gaps between lines = room tone / silence matching the original
@@ -151,6 +151,11 @@ ffmpeg -i source.wav -acodec libmp3lame -b:a 128k -ac 1 -ar 22050 source_ref.mp3
 - 128kbps mono MP3 at 22.05kHz — ~1.0MB for 60s of audio
 - Listen after compression; lower bitrate can change timbre and cloning quality
 
-**Upload via MCP:**
-Use `media_upload` with `media_type: "audio"` and the compressed file.
-Save the returned `object_key`, URL, and actual expiry metadata. Refresh an expired upload URL before preparing a new request; an expired URL does not authorize resubmitting an uncertain generation.
+**Provide the reference**
+
+Use an approved, reachable HTTPS URL or another input explicitly accepted by
+the selected audio operation. Use Base64 only where the schema permits it.
+On legacy connections offering `media_upload`, an authorized audio upload
+can provide an `object_key`. Cache that key and its actual expiry only when
+returned. Keep signed URLs transient. Resolve any uncertain submission before
+retrying, even when the URL expires.

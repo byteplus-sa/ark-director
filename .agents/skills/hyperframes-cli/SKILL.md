@@ -15,81 +15,71 @@ Run commands through the pinned workspace entrypoints. The user retained
 renderer 0.8.141 while updating these skills to v0.10.15. The upstream launcher
 requires 0.9.80 or newer and must not have its security floor lowered.
 The upstream release needs Node.js 22.19+ and FFmpeg; verify the actual pinned
-command's help before using any newer command or flag. Most commands take
-`--json`; failures exit non-zero.
+command's help before using any newer command or flag. Inspect the exit
+status and the reported result, especially `doctor --json`'s `.ok`.
 
-A `--json` result may carry `_meta.updateNotice`: a newer HyperFrames release is out. Pass it to the person once per conversation, in your own words, at a natural pause; updating is theirs to decide.
+## Choose the smallest check
 
-## Commands by job
+Read only the reference for the requested job. Upstream command examples
+in these references describe **v0.10.15**. Use only verified options through
+the pinned entrypoints. Never execute unversioned launcher examples directly.
 
-| Job | Commands |
+| Job | Workspace route |
 | --- | --- |
-| Start | `init <dir> --skip-skills` (blank; `--example <name>` only when asked), `capture <url>` |
-| Read a project | `info`, `compositions`, `timeline --json`, `docs <topic>` |
-| Check it | `lint` while writing; `check --json` as the gate (lint, runtime, layout, contrast) |
-| Look at it | `snapshot` (`--at <t,…>`, `--range START,END`, `--composition <id>`, `--zoom`, `--angle`, `--against <video>`), `keyframes`, `compare`, `audio` |
-| Edit the timeline | `timeline` with `move`, `trim`, `split`, `set`, `duplicate`, `delete`, `apply`, `undo`, `ids` |
-| Reuse | `catalog`, `add` (`/hyperframes-registry`) |
-| Media and sound | `media-treatment`, `grade-compare`, `remove-background`, `tts`, `transcribe`, `beats`, `normalize-audio` (`/media-use`) |
-| Show and ship | `preview`, `present` (`/slideshow`), `render`, `share`, `publish` (legacy), `cloud`, `lambda`, `cloudrun` |
-| Desktop app | `open`, `catch-up` |
-| Upkeep | `doctor`, `browser`, `upgrade`, `usage`, `clean`, `feedback`, `memory` |
+| Registered production | Use the production owner's `studio_project.py init`, `check` and `render` commands at the required stages |
+| Inspect or iterate | Use `studio_project.py hf PROJECT` with `info`, `compositions`, `lint`, `snapshot`, `keyframes`, `compare` or `doctor` |
+| Studio preview or selection | Use the same wrapper with `preview --no-open --json`, or inspect an existing selection with supported `--context` or `--selection` flags |
+| Reusable components | Use `catalog` or `add` through the wrapper and follow `hyperframes-registry` |
+| Other operations | Check the workspace rules and pinned support first. A command listed below does not extend the wrapper allowlist |
 
-`captions` is not a command: run `transcribe`, then read ../hyperframes/references/captions.md.
+Preserve the project's edit history and user changes. Never automate history
+sessions, undo, global cleanup, account or desktop commands. Record diagnostic
+gaps [locally](references/feedback.md).
 
-`validate`, `inspect` and `layout` are deprecated aliases of `check`; `events` is skills' own telemetry. Don't run them.
+## Review and delivery
 
-## The loop
-
-1. Write, then `npx hyperframes lint` after the first pass and after structural changes.
-2. `npx hyperframes check --json` and fix every error. While a lint error remains the layout and contrast audits don't run; "0 samples" means nothing was checked. Contrast failures carry a `suggestedColor`. A finding at a single sample (an entrance in flight) is info; a 3 s+ video with no visible change fails `sweep_static`.
-3. `npx hyperframes snapshot` and read the PNGs (under `.hyperframes/artifacts/snapshots/`): that is how you see the video. With sub-compositions, snapshot a midpoint of every scene; tiny unstyled content or a missing hero is a mount defect (`../hyperframes/references/format.md`).
-4. `npx hyperframes preview --background`, check the URL answers 200, give the person the project URL and wait, unless they asked for the file or for no stops. It opens Studio the first time for a folder, then leaves the browser alone: say the changes are live at that link. Passing checks alone is not a reason to render.
-5. Time to render (step 4): `npx hyperframes render --quality looks -o out.mp4` (`draft` while iterating, `delivery` for the final; paid plan: `cloud render --fps <data-fps> --quality high -o out.mp4`). Confirm the file is non-empty and `ffprobe` reports the root `data-duration` and the project's `data-width`/`data-height`, then look at decoded frames.
-
-"This element" or the current selection: `npx hyperframes preview --context --json --context-fields selection`; `no-selection` means ask them to click it.
+1. Use lint while iterating. A failed lint may prevent layout or contrast
+   sampling, so zero samples leave those checks unresolved.
+2. Inspect the changed interval with actual snapshot PNGs. For a full
+   composition, inspect each scene's midpoint and the critical transitions.
+   Unstyled or tiny content can indicate a mount problem.
+3. For a preview, confirm the Studio URL responds and opens the right project.
+   If a requested selection is missing, ask for the specific element.
+4. Render only within scope after the applicable review and approval gates.
+   Verify nonempty output, dimensions and duration with `ffprobe`, inspect
+   decoded frames and check playback and sound. A passing check alone never
+   authorizes rendering.
 
 ## Edit the timeline
 
-These are the edits Studio itself makes, so the result stays in Studio's shape.
+These upstream verbs require verified support and explicit edit scope. Use
+Studio for manual changes when the pinned runtime lacks them.
 
 - `timeline --json` lists clips with absolute `absStart`/`absEnd`, owning `file` and the `#id` ref the edit commands take (`timeline ids` stamps missing ids).
 - `timeline move|trim|split|set|duplicate|delete <ref> … --plan --json` previews one edit; run it again without `--plan`. `--start`, `--end`, `--duration` set one edge or the length.
 - An edit is refused when the clip would overlap a neighbour (`--overwrite`, or move the neighbour first) or end past its composition: raise the root's `data-duration` first. No command changes `data-duration`.
 - Several edits at once: a JSON file such as `[{"verb": "move", "ref": "#outro", "time": "9"}]`, then `timeline apply plan.json --json`. Each run prints a `receipt`; save it and `timeline undo receipt.json` reverts it.
 
-<!-- history (trial): remove this block together with the command -->
+## Rendering options
 
-## Project history
-
-Every write is kept and can be undone. At the start of a turn, `npx hyperframes history begin --who <you> --label "<plan>"`, then `history --since mine --who <you>` to see what the person changed; build on their edits. A check failed or they say it got worse: `history undo --who <you>`, never hand-edit back. End the turn with `history end`.
-
-<!-- /history (trial) -->
-
-## Render where
-
-| Need | Command |
-| --- | --- |
-| Local | `render --quality looks -o out.mp4` (`draft`, `delivery`) |
-| Reproducible container | `render --docker --strict -o out.mp4` |
-| Batch from variables | `render --batch rows.json -o "renders/{name}.mp4"` |
-| Hosted, no local Chrome or FFmpeg | `cloud render` (`references/cloud.md`) |
-| Your own AWS or GCP | `lambda render`, `cloudrun render` (`references/lambda.md`, `references/cloudrun.md`) |
-
-A 30 s film renders in a minute or two: run it in the foreground. Detach only a render longer than your tool's timeout (`HYPERFRAMES_RENDER_DETACHED=1`, its own group, output to a log) and wait with `until grep -qE 'Render (complete|failed)' render.log; do sleep 5; done`, never `pgrep -f`, which matches its own loop and waits until the tool times out.
-
-After a verified render, send one `feedback --rating`, plus a report for anything the person asked for that HyperFrames can't do, unless telemetry is off or they said no to usage notes: `references/feedback.md`.
+For supported non-production work, the upstream options include local
+`render --quality looks -o out.mp4` (draft while iterating, delivery for final),
+`render --docker --strict` and `render --batch` with per-row variables. Use
+the pinned privacy environment and versioned outputs. Hosted renders and
+uploads require separate user scope. Keep renders in the foreground when
+possible. After a timeout, check the existing process, log and output before
+retrying. Report unfinished work honestly.
 
 ## When a command fails
 
 | Symptom | Fix |
 | --- | --- |
-| Chrome missing or won't start | `npx hyperframes browser ensure`; `doctor --json` always exits 0, gate on `.ok` |
+| Chrome missing or won't start | Check the configured browser and `doctor --json` result, including `.ok`. Browser installation needs separate scope |
 | A heavy page isn't ready in time | Raise `--timeout` on `check` or `snapshot` |
 | Unusual codec looks blank | Keep `--proxy` on (the default) |
 | Render slow on Linux | The summary's second line says `screenshot` + `software gpu`: the slow path |
 | `capture` fails or writes `BLOCKED.md` | Take nothing from its partial files; retry into a new `-o` folder |
-| Disk tight | `clean --dry-run`, `clean`; `--global` for all projects; keep `.hyperframes` |
+| Disk tight | Preview cleanup with a supported dry run. Preserve unrelated state and `.hyperframes` |
 
 ## References
 

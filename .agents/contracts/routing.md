@@ -12,6 +12,7 @@ Unknown support blocks execution, not prompt-only writing.
 
 | Intent | Route |
 | --- | --- |
+| Local workflow defaults, onboarding or a request to remember preferences | `setup` via [workspace preferences](workspace-preferences.md). Keep one-off requests in the current task. |
 | Platform administration, catalog, pricing, billing, interactive generation | Available Ark CLI skills and current CLI help |
 | In-agent durable generation | Connected Seed MCP tools, including hosted or legacy bindings; persist project-local media and request/task evidence |
 | MCP unavailable before submission | Equivalent Ark CLI transport if it supports the same required contract and authorized operation |

@@ -9,7 +9,7 @@ Prepare a narrow Seedream edit prompt with ordered references and a spatial
 target. This leaf returns the prompt, reference order, structured target and
 acceptance checks; it does not submit or load sibling skills. The caller owns
 authorization, mode-appropriate review, registration and execution through
-`ark_job_submit` with `seedream_generate_image`. Verify the selected model,
+`seedream_generate_image`. Verify the selected model,
 operation and connected tool before using interactive editing.
 
 ## When to Use a Bounded Edit
@@ -95,7 +95,7 @@ interface with provider decomposition OCR coordinates.
 ### Tool Input: Point vs Bbox
 
 The tool accepts structured coordinates, not raw markup strings. These
-hypothetical examples show fields of the caller's `ark_job_submit` input for
+hypothetical examples show fields of the caller's provider input for
 `seedream_generate_image`, not authorization to execute:
 
 **Point** — for object-level editing near a position:
@@ -238,19 +238,22 @@ image is a set of editable layers.
 
 ## Artifact Persistence
 
-Like all Seedream tools, `persist=true` (the default) saves the edited image
-to the local artifact store. The returned `ArtifactRef.uri` (e.g.
-`seed-media://artifacts/abc123`) survives provider URL expiry (24 hours for
-images). Always use `persist=true` unless you have a specific reason not to.
+For hosted Seed MCP, call `seedream_generate_image` directly in the
+foreground with `persist: false`. Check every item and error, then download
+successful outputs before their temporary URLs expire. Keep signed URLs
+out of manifests.
 
-The caller submits `seedream_generate_image` through `ark_job_submit` and
-polls with `ark_job_get` to a terminal state. Do not pass `output_path` or
-`output_dir` through `ark_job_submit`. Inspect the actual `ArtifactRef` and
-`persistence_error`, export separately with `seed_media_export_artifact`, and
-verify the saved file's existence, bytes and hash. A direct call with an allowed
-absolute `output_path` requires confirmed native task augmentation.
-Reconcile an interrupted or ambiguous submission before retrying or changing
-transport; a persistence failure calls for recovery/export, not regeneration.
+For a legacy connection offering `ark_job_submit`, use its job envelope
+with `persist: true` where supported. Do not pass `output_path` or `output_dir`
+through the wrapper. Record the job ID and poll `ark_job_get` to a terminal
+state. Inspect the actual `ArtifactRef` and `persistence_error`. Export
+stored results with `seed_media_export_artifact` if available. Only a client
+with confirmed native task augmentation and an allowed output root may use
+a direct absolute output path where the schema permits it.
+
+Verify local existence, bytes and hash in every mode. Recover a failed
+download, persistence step or export without regenerating. Reconcile
+ambiguous acceptance before retrying or changing transport.
 
 ## Related Tools
 
@@ -260,8 +263,8 @@ transport; a persistence failure calls for recovery/export, not regeneration.
   unless the user requests a count or creative alternatives. Keep comparison
   settings identical except supported seed variation; never assume reproducibility
   or authorize extra calls from a prompt-only request.
-- `media_upload` / `media_presign` — turn a local file or cached object key into
-  the HTTPS URL the edit needs
+- Where offered, `media_upload` / `media_presign` can provide an HTTPS input.
+  Otherwise use an approved supported reference or report the missing input.
 
 ## Related skills
 

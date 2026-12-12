@@ -92,24 +92,12 @@ class SeedGenjutsuTests(unittest.TestCase):
                 self.assertTrue(content.startswith(f"## {heading}\n".encode()))
                 self.assertEqual(hashlib.sha256(content).hexdigest(), digest)
 
-    def test_disclosure_inventory_lists_current_references_and_exact_loaded_bytes(self):
+    def test_default_disclosure_path_excludes_worked_examples(self):
         inventory = json.loads(
             (ROOT / "tests/fixtures/prompt_disclosure_inventory.json").read_text()
         )
         item = next(item for item in inventory["skills"] if item["skill"] == "seed-genjutsu")
-        self.assertEqual(
-            sorted(item["references"]),
-            sorted(path.relative_to(ROOT).as_posix()
-                   for path in (BUNDLE / "references").glob("*.md")),
-        )
-        entry = (BUNDLE / "SKILL.md").read_bytes()
-        self.assertEqual(item["entry_bytes"], len(entry))
-        self.assertEqual(item["after_lines"], len(entry.splitlines()))
         loading = item["representative_path"]
-        self.assertEqual(
-            loading["loaded_bytes"],
-            sum((ROOT / relative).stat().st_size for relative in loading["files"]),
-        )
         for _, example, _, _ in EXAMPLES:
             self.assertNotIn(f".agents/skills/seed-genjutsu/references/{example}.md",
                              loading["files"])

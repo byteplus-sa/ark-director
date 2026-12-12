@@ -190,7 +190,8 @@ remaining decision. Explain what each interpretation would make the viewer feel.
 
 ## 5. Confirm and persist the right scope
 
-For new projects, record `review_mode: default` independently of
+For new projects apply explicit task choices, then [workspace preferences](../../contracts/workspace-preferences.md).
+For unresolved fields only, default to `review_mode: default` independently of
 `approval_mode: approve_for_me`. Review mode is `default` or `strict`; absent
 means default for new actions, invalid values block production. Default means
 minimal inline preflight and actual output sanity, not a full prompt-review
@@ -209,7 +210,8 @@ for prompt-only drafts. Silence and an undisplayed default do not approve a
 set. An explicit acceptance of a displayed set confirms that set. Existing task
 instructions can already establish an accepted choice; do not request it again.
 
-When project-file updates are in scope, record in `project.md`:
+When updates are in scope, record the resolved values in `project.md`.
+The example uses defaults. Preserve any active choices.
 
 ```yaml
 review_mode: default

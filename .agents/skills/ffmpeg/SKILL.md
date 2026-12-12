@@ -1,11 +1,16 @@
 ---
 name: ffmpeg
-description: Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or any media transformation task.
+description: Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Use the transition and comparison skills for multi-clip layouts.
 ---
 
 # FFmpeg for Video Production
 
-FFmpeg is the essential tool for video/audio processing. This skill covers single-clip operations and format conversion for video projects (Seedance/Seedream assembly and Remotion alike).
+Probe the source once. Choose only the requested operation, write to a fresh
+output and verify streams, timing and playback before delivery.
+
+Keep native audio and independent tails unchanged unless editing them is
+explicitly in scope. For picture-only edits, copy compatible audio streams
+and disclose any required transcoding. Diagnostics are read-only.
 
 ## Routing
 
@@ -110,17 +115,17 @@ ffmpeg -i input.mp4 -filter:v "setpts=0.5*PTS" -an output.mp4
 
 ### Concatenate Videos
 
+Use the concat demuxer only for matching streams, codecs and time bases.
+Normalize incompatible inputs separately with approval. Re-encoding the
+joined stream cannot repair incompatible inputs. Keep the default path
+checks and list only trusted, relative filenames in a fresh folder.
+
 ```bash
-# Create file list
-echo "file 'clip1.mp4'" > list.txt
-echo "file 'clip2.mp4'" >> list.txt
-echo "file 'clip3.mp4'" >> list.txt
+printf "%s\n" "file 'clip1.mp4'" "file 'clip2.mp4'" "file 'clip3.mp4'" > list.txt
+ffmpeg -n -f concat -i list.txt -c copy output.mp4
 
-# Concatenate (same codec/resolution)
-ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp4
-
-# Concatenate with re-encoding (different sources)
-ffmpeg -f concat -safe 0 -i list.txt -c:v libx264 -c:a aac output.mp4
+# Alternative when conversion of both streams was requested
+ffmpeg -n -f concat -i list.txt -c:v libx264 -c:a aac converted.mp4
 ```
 
 ### Crossfade assembly — A/V sync pitfall
@@ -211,8 +216,8 @@ important segments:
 # First eight seconds
 ffmpeg -v info -t 8 -i input.mp4 -vn -af volumedetect -f null -
 
-# Final five seconds
-ffmpeg -v info -ss 10 -i input.mp4 -t 5 -vn -af volumedetect -f null -
+# Final five seconds of a seekable file with known duration
+ffmpeg -v info -sseof -5 -i input.mp4 -t 5 -vn -af volumedetect -f null -
 ```
 
 Volume measurements can confirm a requested energy change, but they cannot

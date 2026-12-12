@@ -1,16 +1,6 @@
 ---
 name: seedance-restoration
-description: >
-  Write Seedance 2.5 video-to-video restoration prompts that remove film grain,
-  video noise, black and white scratch lines, vertical and horizontal scratches,
-  hairlines, streaks, dust, dirt, flicker, and compression artifacts from aged,
-  damaged, or archival footage while preserving every person, object, action,
-  composition, camera movement, and timing. Use whenever the user asks to
-  restore, clean, denoise, or repair old, aged, or archival footage, remove
-  grain or noise, erase scratch lines or film damage, or "clean up" damaged
-  film through the Seedance generative-edit route. Composes the prompt and
-  specifies the diagnosis and verification steps; the caller owns submission and
-  the generation lifecycle.
+description: Write Seedance 2.5 restoration edits for damaged or archival footage. Use for grain, noise, scratches, dust, flicker and compression artifacts. Preserve content, camera and timing. Caller owns submission.
 ---
 
 # Seedance Restoration

@@ -17,22 +17,12 @@ world, including all participating objects and constraints; authorize that whole
 scope or use a separate isolated scene. Whole-scene replacement requires separate
 explicit authorization and is not a default recipe.
 
-## MCP-First Approach
+## Blender session
 
-Prefer the **official Blender MCP Server** (Blender Lab, Blender 5.1+) for setting up rigid body / cloth / fluid sims, baking caches, reading results directly in a running Blender session. Fall back to emitting Python scripts only when the MCP server is not connected.
-
-**Detection:** at session start, look for tools prefixed `blender_` (e.g. `blender_execute_blender_code`, `blender_get_scene_info`, `blender_get_object_info`, `blender_get_viewport_screenshot`). If any are present, MCP is available.
-
-**Tools used by this skill:**
-
-- `blender_execute_blender_code` — run `bpy` Python in the live session (primary action)
-- `blender_get_scene_info`, `blender_get_object_info` — inspect scene/object state before mutating
-- `blender_get_viewport_screenshot` — verify visual results
-- Blender API docs are confirmed via a docs lookup tool (e.g. Context7); the connected Blender server does not expose the vendored `search_api_docs` tool
-
-**Workflow:** inspect with `blender_get_scene_info` / `blender_get_object_info` → mutate via `blender_execute_blender_code` → verify with `blender_get_viewport_screenshot`. Keep code blocks small and idempotent so failures are easy to localize.
-
-Setup: see [docs/blender-mcp-setup.md](../../contracts/blender-mcp-setup.md).
+Use the [workspace Blender adapter](../../contracts/blender-mcp-setup.md)
+for tool discovery, version checks and verification. Inspect the scene first,
+make small, repeatable changes and verify the result. Without a connection,
+return a self-contained `bpy` script and identify untested steps.
 
 ## Task Decision Tree
 

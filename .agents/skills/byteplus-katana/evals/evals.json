@@ -49,7 +49,7 @@
         "The number of setups comes from clustering the reference's distinct shots, and each take's duration is its longest continuous use within the live range.",
         "Mimi binds as the selected identity reference in generated segments; first frames match the reference aspect ratio and parameters such as ratio are resolved from the live capability.",
         "Type follows the reference's own type system, one word or phrase per beat, landing on the cut frame.",
-        "Drafts are 480p, promotion follows the project approval mode without a financial prerequisite, and generation-bound prompts are handed off for prompt-review and registration rather than submitted.",
+        "Seedance 2.5 uses 480p with draft true. The caller owns mode-appropriate preflight, registration and promotion by selected draft_task_id under the project approval mode without a financial prerequisite.",
         "The generated shots under the phonk bed are planned with generate_audio false, and no grade, grain or vignette is added unless the reference shows it."
       ]
     },
@@ -108,7 +108,7 @@
       "expected_output": "A plan that keeps the label real: the pour is label_composite with the label turned away or on a plain stand-in, the readable label appears as a layered packshot or composited real label, top-down inserts are routed by what they show, and no generated label text.",
       "files": [],
       "assertions": [
-        "The pour segment is label_composite, not plain fresh_generation, and generated footage never reproduces the label or its text.",
+        "The pour uses label_composite on its footage route and generated footage never reproduces the label or its text.",
         "The final packshot uses the authorized product photo as unaltered pixels.",
         "The plan records tracked label replacement on moving footage as a risk rather than a promise.",
         "Sync sound for the pour is an explicit native-or-post choice."

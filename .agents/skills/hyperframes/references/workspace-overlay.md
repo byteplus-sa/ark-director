@@ -74,6 +74,12 @@ and actual playback. Do not assume current effect semantics match the old
 renderer. Sourcing and generation stay with workspace media routing; no
 `media-use` skill or its provider integrations are installed.
 
+For waveform or spectrum data only, the optional
+[extraction helper](../audio/scripts/extract-audio-data.py) needs NumPy and
+FFmpeg. Check the selected environment first. This helper is unnecessary
+for ordinary edits. Report missing tools without installing them or treating
+measurements as listening evidence.
+
 ## Creative And Language Authority
 
 **Upstream house styles and measured recipes are optional, not acceptance

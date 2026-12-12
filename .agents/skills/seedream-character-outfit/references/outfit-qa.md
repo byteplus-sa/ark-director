@@ -44,7 +44,7 @@ Inspect every sample next to the parent sheet. A tool answer from
    source sample first in `images` and a structured `bbox` in integer 0-999
    coordinates, without raw tags in the prompt. Use HTTPS or schema-supported
    base64, never a local filepath. The caller verifies selected-model support
-   and submits through `ark_job_submit`; never overwrite the source sample.
+   and uses the connected image operation. Keep the source sample intact.
 4. If identity cannot be held, report it. Do not approve a drifted sheet.
 
 Every retry is a new version. Preserve earlier samples and their prompts.

@@ -3,8 +3,7 @@
 Build a flat-gray, viewport-like previz and render it to a 24fps MPEG-4 clip
 that Seedance 2.5 will treat as the motion master.
 
-Blender 5.x removed `bpy.ops.render.opengl`; render with a lightweight **EEVEE**
-setup and flat materials instead.
+Use a lightweight **EEVEE** setup and flat materials for a repeatable render.
 
 ## Target contract
 
@@ -12,11 +11,17 @@ setup and flat materials instead.
 |---|---|
 | Resolution | 1920 x 1080 |
 | FPS | 24 |
-| Frame range | `1 .. int(24 * duration)` |
+| Frame range | `1 .. round(24 * duration)` inclusive |
 | Format | FFMPEG / MPEG4, codec H264 |
 | Look | Flat untextured identity colors, neutral world, AO + one soft light |
 
 ## Render snippet
+
+Use an isolated blockout scene. Set `DURATION` in seconds and replace the
+shot placeholder with a new output name beside the saved blend file. Check
+the rounded frame count against the required duration. Where the runtime
+exposes [media_type](https://docs.blender.org/api/current/bpy.types.ImageFormatSettings.html),
+select video before setting the FFmpeg format.
 
 ```python
 import bpy
@@ -40,9 +45,11 @@ scene.render.resolution_y = 1080
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.render.fps_base = 1.0
-scene.render.frame_step = 1
-scene.render.frame_start = 1
-scene.render.frame_end = scene.render.frame_start + round(scene.render.fps * DURATION) - 1
+scene.frame_step = 1
+scene.frame_start = 1
+scene.frame_end = scene.frame_start + round(scene.render.fps * DURATION) - 1
+if hasattr(scene.render.image_settings, 'media_type'):
+    scene.render.image_settings.media_type = 'VIDEO'
 scene.render.image_settings.file_format = 'FFMPEG'
 scene.render.image_settings.color_mode = 'RGB'
 scene.render.ffmpeg.format = 'MPEG4'
@@ -50,11 +57,6 @@ scene.render.ffmpeg.codec = 'H264'
 scene.render.ffmpeg.constant_rate_factor = 'HIGH'
 scene.render.ffmpeg.audio_codec = 'NONE'
 scene.render.filepath = '//previz_<shot>_v01.mp4'
-
-for mat in bpy.data.materials:
-    bsdf = mat.node_tree.nodes.get('Principled BSDF') if mat.node_tree else None
-    if bsdf:
-        bsdf.inputs['Roughness'].default_value = 1.0
 
 if bpy.context.scene.world:
     bpy.context.scene.world.color = (0.5, 0.5, 0.5)
@@ -89,6 +91,7 @@ def box(name, loc, scale, color):
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes['Principled BSDF']
     bsdf.inputs['Base Color'].default_value = (*color, 1.0)
+    bsdf.inputs['Roughness'].default_value = 1.0
     ob.data.materials.append(mat)
     return ob
 

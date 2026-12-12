@@ -6,28 +6,28 @@ against the upstream "Blender Lab" MCP server whose tools are unprefixed
 (`execute_blender_code`, `get_objects_summary`, `search_api_docs`, …). This
 workspace connects to a different Blender MCP server, named `blender`, whose
 tools are exposed to the agent as `mcp__blender__<tool>` (for example
-`mcp__blender__execute_blender_code`). Skill and local text that writes
-`blender_<tool>` means that same tool. Treat this mapping as adapter guidance;
-resolve actual callable names from the connected tool inventory before use.
+`mcp__blender__execute_blender_code`). Resolve callable names from the connected tool inventory before use.
+The local overlay on all eight bundles delegates adapter discovery to this
+contract. Preserve it when updating the upstream skills.
 
 ## Tool-name mapping
 
-| Vendored (upstream) tool | Connected tool (also written `blender_<tool>` in skills) |
+| Vendored (upstream) tool | Connected tool or fallback |
 |---|---|
 | `execute_blender_code` | `mcp__blender__execute_blender_code` |
 | `get_objects_summary` | `mcp__blender__get_scene_info` |
 | `get_object_detail_summary` | `mcp__blender__get_object_info` |
 | `get_screenshot_of_window_as_image` / `get_screenshot_of_area_as_image` | `mcp__blender__get_viewport_screenshot` |
 | `render_thumbnail_to_path` / `render_viewport_to_path` | `mcp__blender__get_viewport_screenshot` |
-| `get_blendfile_summary_*`, `jump_to_*`, `search_api_docs`, `get_python_api_docs`, `search_manual_docs` | No connected equivalent — use `mcp__blender__execute_blender_code` to inspect data, and confirm API/doc details via a docs lookup tool such as Context7. |
+| `search_api_docs`, `get_python_api_docs`, `search_manual_docs` | For specific properties or sockets use `mcp__blender__bpy_api_lookup` or `mcp__blender__describe_node_type` when advertised. For broader documentation use Context7. |
+| `get_blendfile_summary_*`, `jump_to_*` | Inspect relevant data via `mcp__blender__execute_blender_code`. |
 
 ## Detection
 
-The connected Blender MCP server is available when tools prefixed
-`mcp__blender__` are present (e.g. `mcp__blender__execute_blender_code`,
-`mcp__blender__get_scene_info`, `mcp__blender__get_object_info`,
-`mcp__blender__get_viewport_screenshot`, `mcp__blender__get_addon_status`). When those tools
-are absent, fall back to emitting self-contained `bpy` scripts.
+Discover the `mcp__blender__` tools, then confirm that the add-on responds
+and the required operations are available. A listed tool alone cannot establish
+a live connection. Without a working adapter, return self-contained `bpy`
+scripts and identify any unverified steps.
 
 Core connection, add-on compatibility, and optional generators are separate
 capabilities. When exposed, use add-on and generator status tools to verify

@@ -1,18 +1,6 @@
 ---
 name: seedance-effects-studio
-description: >-
-  Orchestrator. Offer a menu of 45 named video effects (street colossus, incline,
-  clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and
-  grab and more), let the user pick one, inspect their photo or clip, write that
-  effect's Seedance 2.5 prompt from its recipe, apply mode-appropriate preflight,
-  submit through ark-mcp, and inspect and select the take under approval_mode.
-  Both review modes retain native Draft-first generation; strict adds detailed
-  review. Sequences seedance-prompt, optional prompt-review, ark-mcp,
-  seed-genjutsu (video-to-video effects), the Studio project and the post tools
-  named in each recipe. Use when the user wants a named visual effect applied to
-  their own photo, product or clip, or asks what effects are available. Not for
-  free-form prompts (seedance-prompt), whole-clip restyles that are not on the
-  menu (seed-genjutsu), or multi-scene films (film-production).
+description: Orchestrate a named Seedance 2.5 effect on a photo, product or clip. Offer the 45-effect menu when requested. Use for effect recipes and authorized execution, excluding free-form edits and full films.
 ---
 
 # Seedance Effects Studio
@@ -155,10 +143,10 @@ extra generation scope or permission to replace user locks.
    (`seedream_generate_image` with the user's photo as an identity reference, per
    the recipe) or ask for a better asset. A generated start frame is a provider
    operation like the video: prompt snapshot, review, registry entry, local copy
-   and an approval record before it is used. One sample is enough for a start
-   frame; record that choice and offer three samples when the user wants
-   alternatives. Never fill
-   a slot with a guess about something the photo does not show.
+   and an approval record before it is used. Honor the requested count.
+   Otherwise use one sample in default mode and three in strict mode.
+   Follow [project setup](references/generation-flow.md#project) before registration.
+   Never guess details the photo does not show.
 4. **Fill slots.** Read every `{slot}` from the asset or take the recipe default.
    Count people, objects and copies that the recipe states by number. Name hands
    by anatomy and frame side. Describe unlabeled props positively with no

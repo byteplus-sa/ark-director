@@ -4,9 +4,10 @@ Inputs: bind the selected portrait or sheet and any selected voice reference in 
 Use `generate_audio: true`,
 `resolution: "480p"` with `draft: true` for the first take, `watermark: false`,
 and `duration` from measured or language-aware speech timing, including onset
-and final-word tail, within current tool limits. Submit the `seedance_create_task` tool through
-`ark_job_submit`, poll with `gen_task_get`, and promote the selected draft
-by `draft_task_id`.
+and final-word tail, within current tool limits. On hosted Seed MCP call
+`seedance_create_task` directly after registration. Use `ark_job_submit`
+only on a legacy connection offering it. Save the provider task ID immediately,
+poll `gen_task_get` and promote the selected draft by `draft_task_id`.
 
 These are optional framing recipes, not a default topic or performance.
 Resolve language, accent, setting, wardrobe, delivery, gestures and final

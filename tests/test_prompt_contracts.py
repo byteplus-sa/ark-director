@@ -46,13 +46,26 @@ class PromptContractResourceTests(unittest.TestCase):
         for skill in self.inventory['skills']:
             entry = ROOT / '.agents/skills' / skill['skill'] / 'SKILL.md'
             with self.subTest(skill=skill['skill']):
-                self.assertLess(len(entry.read_text().splitlines()), 500)
+                payload = entry.read_bytes()
+                lines = len(payload.splitlines())
+                self.assertLess(lines, 500)
+                self.assertEqual(skill['after_lines'], lines)
+                self.assertEqual(skill['entry_bytes'], len(payload))
                 self.assertGreater(len(skill['references']), 1)
-                for reference in skill['references']:
-                    path = ROOT / reference
-                    self.assertTrue(path.is_file(), reference)
-                    self.assertLess(len(path.read_text().splitlines()), 350, reference)
-                    self.assertEqual(path.parents[1], entry.parent)
+                references = sorted((entry.parent / 'references').glob('*.md'))
+                self.assertEqual(
+                    skill['references'],
+                    [path.relative_to(ROOT).as_posix() for path in references],
+                )
+                for path in references:
+                    text = path.read_text()
+                    self.assertTrue(outside_fences(text).strip(), path)
+                    self.assertLess(len(text.splitlines()), 350, path)
+                loading = skill['representative_path']
+                files = [ROOT / item for item in loading['files']]
+                self.assertEqual(files[0], entry)
+                self.assertTrue(set(files[1:]).issubset(references))
+                self.assertEqual(loading['loaded_bytes'], sum(path.stat().st_size for path in files))
 
     def test_mode_reference_links_resolve_without_loading_a_sibling_skill(self):
         for skill in self.inventory['skills']:

@@ -2,19 +2,28 @@
 
 ## 1. Word timings from the take
 
-`speech_to_text` assumes 16 kHz mono PCM for `wav`, so extract that first:
+For an authorized transcription, verify the selected tool's input format.
+For a 16 kHz mono PCM analysis copy, run from the option directory after
+creating `qa/`. Leave the source take unchanged.
 
 ```bash
 ffmpeg -i s01_sh010_t01_v02.mp4 -vn -ac 1 -ar 16000 -c:a pcm_s16le qa/s01_sh010_t01_v02_16k.wav
 ```
 
-Submit `speech_to_text` through `ark_job_submit` with
-`audio_file_path` and `audio_format: "wav"`. Save the completed
-`TranscriptionResult` JSON (its `utterances[].words` carry the timestamps)
-to `qa/stt_result.json`, then flatten it:
+Use the connected speech recognition operation under the
+[routing contract](../../../contracts/routing.md). Use a job wrapper only
+if offered by the live schema. Keep local paths local unless the selected
+transport can read them. For hosted Seed ASR use an authorized public HTTPS
+audio reference, request `show_utterances` and poll the accepted task to
+success. Select the intended channel from `results[]` and save that item
+as `qa/stt_result.json`. A legacy `TranscriptionResult` with
+`utterances[].words` also works. Resolve missing or negative word offsets
+before flattening. From the repository root set `OPTION_DIR` to the
+option directory and flatten the result. Use the approved words for captions
+and the new timestamps for their positions.
 
 ```bash
-uv run .agents/skills/seedance-avatar-news/scripts/stt_words.py qa/stt_result.json qa/stt_words.json
+uv run .agents/skills/seedance-avatar-news/scripts/stt_words.py "$OPTION_DIR/qa/stt_result.json" "$OPTION_DIR/qa/stt_words.json"
 ```
 
 The script prints `index start-end word`. Map caption chunks to those
@@ -23,13 +32,12 @@ the chunks from this printout, never from the script.
 
 ## 2. Build the edit
 
-`render_short.py` builds the edit. Place its output in the project's Studio
-project as a clip and produce the deliverable with `studio_project.py render`
+`render_short.py` builds the edit. For Studio projects, place its output in Studio as a clip and produce the deliverable with `studio_project.py render`
 (see the [production policy](../../../contracts/production-policy.md)); the
 script's own file is not a delivery master.
 
 ```bash
-uv run .agents/skills/seedance-avatar-news/scripts/render_short.py projects/<slug>/options/<x>/edl.json
+uv run .agents/skills/seedance-avatar-news/scripts/render_short.py "$OPTION_DIR/edl.json"
 ```
 
 `uv run` installs the script's inline dependency (Pillow). ffmpeg and ffprobe
@@ -47,8 +55,8 @@ when:
 - a clip is missing, or shorter than `offset + duration × speed`
 - a chunk's word indices are out of range or overlap
 
-After rendering, it checks every segment's frame count so picture and speech
-cannot drift.
+Frame counts check picture length. Verify speech sync through actual playback
+and listening, including the seams and any independent audio tail.
 
 ## edl.json
 

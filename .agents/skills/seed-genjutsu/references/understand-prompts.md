@@ -7,7 +7,10 @@ slot.
 
 ## Request shape
 
-Submit through `ark_job_submit` with `tool_name: "seed_understand"`:
+For a permitted analysis pass, use this example only if `seed_understand`
+is available. Match the connected schema and wrap it in `ark_job_submit`
+only for an advertised legacy job route. Otherwise follow the caller's
+permitted inspection route and leave unavailable observations unresolved.
 
 ```json
 {

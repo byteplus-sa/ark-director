@@ -6,10 +6,13 @@ Do not maintain a separate hand-written dummy map when a current manifest is
 available.
 
 Use [blockout-manifest.schema.json](blockout-manifest.schema.json) as the format
-authority and validate it before rendering or submitting:
+authority. Check scene metadata and timeline before rendering. Validate the
+completed manifest after measuring and hashing the render and again after
+selecting it for conditioning. Run from the repository root with `SHOT_DIR`
+set to the shot's directory.
 
 ```bash
-uv run python .agents/skills/blender-to-seedance/scripts/validate_blockout_manifest.py projects/<project>/scenes/<scene>/<shot>/blockout_manifest.json
+uv run python .agents/skills/blender-to-seedance/scripts/validate_blockout_manifest.py "$SHOT_DIR/blockout_manifest.json"
 ```
 
 ## Blender metadata
@@ -82,6 +85,9 @@ When the user explicitly selects that exact previz for generation, record the
 selection manifest, field, key, and selected previz SHA-256 and set
 `control_only: false`. The validator requires the selected hash to equal the
 current render hash. A flag change without the selection evidence is invalid.
+The validator checks recorded values. Independently hash the current files,
+verify the selection and set `reference_video` on the generation request.
+The closed manifest schema has no role field inside `conditioning`.
 
 ## Change handling
 

@@ -1,29 +1,22 @@
 ---
 name: lark-showcase-aigc
-description: Orchestrates lark-demo-doc-builder, lark-doc, lark-wiki, lark-drive, and design-doc-mermaid to build enterprise-facing Lark documents that showcase AIGC with prompts, results, and inline media. Use existing videos unchanged; assemble a compilation highlight video only when requested, using compatible stream-copy or explicitly approved transitions. Invoke when the user wants a standalone customer guide or showcase article in Lark.
+description: >-
+  Build a standalone customer-facing Lark showcase or tutorial with AIGC
+  prompts, results and inline media. Reuse existing videos unchanged and
+  assemble highlights only on explicit request.
 ---
 
 # Showcase AIGC
 
-Create a polished external-facing Lark Document that combines two goals at once:
-
-1. **Showcase** what was produced and why it matters.
-2. **Teach** the reader how the workflow works step by step.
-
-Use this skill when the user wants a customer-ready Lark document that feels like a strong product article or breakdown page adapted for enterprise readers and delivered as a Lark Document.
+Show the strongest results and teach the workflow in terms the intended
+reader can use. For an assets-only request, omit the tutorial and retain
+required disclosures and qualifications.
 
 ## Primary outcome
 
-Produce a **standalone external guide** that a client can read without any access to the local workspace, repository, or project folder. The document must stand on its own.
-
-The final document should:
-
-- open with the strongest result or business outcome before the detailed walkthrough;
-- explain the business scenario and outcome clearly;
-- walk through the workflow in a logical tutorial sequence;
-- show the exact prompts, references, settings, and outputs that matter;
-- embed images, audio, and video inline when available;
-- read like a polished customer showcase, not an internal engineering note.
+Make the document self-contained. Pair the relevant prompts, references and
+settings with their inline media. For a tutorial, lead with the outcome,
+explain the business scenario and walk through the steps in order.
 
 ## Orchestration
 
@@ -42,7 +35,10 @@ This skill is an orchestrator — it sequences these skills and tools as needed:
 - `lark-drive` when folder placement, permissions, or document organization is requested.
 - `design-doc-mermaid` when a workflow diagram materially improves clarity.
 
-Before writing to Lark, follow the upstream Lark instructions required by `lark-demo-doc-builder`.
+Before writing to Lark, follow the prerequisites of `lark-demo-doc-builder`.
+For a previously shared client document, file a copy and keep the original
+in place. Use the builder's duplicate check, filing and index verification
+when requested. Drafting does not authorize external sharing.
 
 ## External-guide rules
 

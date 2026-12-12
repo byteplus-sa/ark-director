@@ -32,7 +32,10 @@ def parse_srt(path):
         end = parse_time(match.groups()[4:])
         if end <= start:
             raise ValueError('subtitle cue end must follow its start')
-        text = ' '.join(lines[timing_index + 1:]).strip()
+        body = lines[timing_index + 1:]
+        if any(TIMESTAMP.fullmatch(line.strip()) for line in body):
+            raise ValueError('missing blank line between subtitle cues')
+        text = ' '.join(body).strip()
         cues.append((start, end, text))
     return sorted(cues, key=lambda cue: cue[0])
 
@@ -48,14 +51,19 @@ def merged_intervals(cues):
 
 
 def snap_cut(cut, cues):
-    for start, end in merged_intervals(cues):
+    return nearest_edge(cut, merged_intervals(cues))
+
+
+def nearest_edge(cut, intervals):
+    for start, end in intervals:
         if start < cut < end:
             return start if cut - start <= end - cut else end
     return cut
 
 
 def snap_cuts(cuts, cues):
-    result = [snap_cut(cut, cues) for cut in cuts]
+    intervals = merged_intervals(cues)
+    result = [nearest_edge(cut, intervals) for cut in cuts]
     if any(cut <= 0 for cut in result) or any(left >= right for left, right in pairwise(result)):
         raise ValueError('subtitle snapping must preserve positive, strictly increasing cut points')
     return result

@@ -35,6 +35,7 @@ Thumbs.db
 *.swo
 
 # Python
+.agents/local/
 __pycache__/
 *.pyc
 .venv/

@@ -1,13 +1,6 @@
 ---
 name: seedance-music-video
-description: >-
-  Write Seedance music-video prompts from a song, artist brief, or requested
-  format. Map song sections, beat density, performer intent, camera, lyric timing,
-  native versus supplied audio, and natural scene duration into the six-part
-  formula. Cover rap, dance, performance, narrative, abstract, vertical, and custom
-  formats. Use for song-driven visual direction, lyric/performance videos, or
-  music-video revisions. This prompt-only leaf does not generate media; the caller
-  composes only requested specialist axes and owns review and submission.
+description: Write or revise Seedance music-video prompts from songs or artist briefs. Map beat density, lyrics, performance and visual timing for rap, dance, narrative or hybrid formats. No media generation.
 ---
 
 # Seedance Music Video
@@ -55,11 +48,9 @@ inputs stay unresolved rather than invented.
 - Music-video craft and beat-sync practice — format taxonomy, song-section
   energy mapping, and section-relative cut density (sources below).
 - Genre conventions — per-genre visual recipes, vertical-vs-landscape norms.
-- **Lyric-coverage and assembly practice:** the timestamped lyric timeline
-  (section 3b), native audio re-performance (3a), hybrid audio mode (3) and ASR
-  lyric verification (3c) address large `{...}` blocks dropping lyrics; the
-  native-audio leak, shot-merge and assembly rules address ambient and
-  multi-shot clips.
+- **Lyric coverage** depends on measured phrase timing, listening and visible
+  mouth motion. See [lyric verification](references/lyric-timing.md) when
+  vocals matter. Exact-master delivery has a separate sound requirement.
 
 Key third-party sources (accessed 2026-08-20):
 [AI music-video production workflows](https://www.creativeainews.com/articles/how-to-make-ai-music-video-2026/),
@@ -102,7 +93,7 @@ format                 which video type this is (and its direct/indirect address
 song map               each section → visual assignment, energy, and end state
 performance ratio      how much screen time is performer vs atmosphere per section
 beat contract          which audio events the cuts and camera land on
-audio treatment        picture-only (default), native audio, or audio-first master as timing authority
+audio treatment        native audio, exact master, timing reference, hybrid or requested silence
 treatment              brief-derived palette, lighting, camera, rhythm and intended transitions
 exclusions             only contradictions with the brief, source locks or technical contract
 ```
@@ -165,14 +156,14 @@ API rules or requirements for every song. Preserve a requested continuous take.
 
 ### 3. Set the audio contract
 
-Choose one of the audio modes below; state it explicitly.
+State the intended sound and verify support for the selected model,
+operation and reference combination. If ownership is unclear, keep it
+unresolved. A request for visual direction alone never authorizes audio edits.
 
-**Picture-only (default).** A music video is score-driven: the song is a
-supplied master or a Seed Audio track muxed in assembly. Set
-`generate_audio: false` and keep sung lines out of `{...}` unless lip-sync is
-requested. Native audio often adds score, chants and stray speech to
-ambient-only clips even with a "no music" line, so it is not a safe base under
-a song. Say in the package that a post bed is not frame-synced.
+**Picture-only.** Use `generate_audio: false` where supported for explicit
+silence, an exact master or authorized post sound. Keep independent tails.
+A post bed alone does not establish sync. For lip-sync, bind performance
+timing even when the final soundtrack will come from the master.
 
 **Native audio (only when the clip's own sound is the deliverable).** Seedance
 co-generates audio and video in one pass, for example a live-room performance
@@ -190,13 +181,13 @@ exclusive, do not combine them:
 Keep only the singer's voice and the room ambience.
 ```
 
-On a draft that is promoted to a final, re-check the final's audio; it is not
-byte-identical to the draft's.
+Inspect the final audio again after promotion. Listen for unwanted music,
+missing sounds or changed words before accepting the take.
 
-**Audio-first (only when the user requests lip-synced vocals).** Generate the
-original music and vocal track with Seed Audio first, verify
-`audio_duration ≤ video_duration`, then pass it as a reference and bind it as
-the timing authority:
+**Audio-first.** For requested lip-sync, reuse the approved original song.
+Create a new Seed Audio track only when authorized. Check phrase timing,
+excerpt offsets and destination duration requirements. For a verified audio
+reference, bind the master as timing authority.
 
 ```
 @Audio 1 is the exact soundtrack and timing authority. Preserve its music,
@@ -212,14 +203,9 @@ change. `@Audio N` conditions the timing and lip-sync; the generated file may
 not carry the master as a usable track, so re-mux the original master onto the
 approved video in assembly.
 
-**Hybrid audio (reference + native generation).** When you need both lip-sync
-to a specific track AND a native audio output, combine the two: pass the
-audio master as `reference_audio` (`@Audio 1`) and set `generate_audio: true`.
-The model uses the reference for timing and lip-sync, then generates a native
-audio track that follows (but does not copy) the reference. Lip-sync timing
-is good; audio fidelity is approximate; lyric coverage may drop (use the
-timestamped lyric timeline in section 3b to mitigate). For exact audio
-fidelity, use `generate_audio: false` and re-mux the master.
+**Hybrid audio.** Use `reference_audio` with `generate_audio: true` only
+when requested and supported together. Verify vocal coverage, actual mouth
+timing and fidelity separately. Keep unverified combinations pending.
 
 ### 3a. Native audio caveat: re-performance, not reproduction
 
@@ -229,97 +215,12 @@ Treat the generated soundtrack as a candidate to inspect, not an exact copy.
 Retain the supplied master for deterministic assembly when exact fidelity matters.
 These observations are not a capability guarantee.
 
-### 3b. Timestamped lyric timeline (for performance videos with lip-sync)
+### Vocal timing
 
-When the performer must lip-sync the full verse and complete lyric coverage
-is critical, **do NOT** group all lyrics into one or two large `{...}` blocks.
-Instead, bind each lyric line to its own timestamped slot:
-
-```
-[2-4 seconds] { I counted every streetlight on the way, }
-[5-7 seconds] { back when the nights were longer than the days. }
-[7-8 seconds] { I don't recall the reasons, }
-```
-
-Add an explicit mandate:
-
-```
-The performer performs every line below in full, in order, at its timestamp.
-No line may be skipped, shortened, mumbled, or reordered.
-```
-
-**When to use this technique:**
-- Rap or fast-paced vocal delivery (high dropout risk)
-- Any performance video where complete lyric coverage is a hard requirement
-- When the audio reference has dense, continuous vocals with no long pauses
-
-**When NOT needed:**
-- Ballads with long pauses between lines
-- Videos where the visual story matters more than lyric accuracy
-- Native audio where the model has space to breathe
-
-**How to get the timestamps (ASR-to-timeline procedure):**
-
-1. Run speech recognition (ASR) on the audio master
-2. Extract word-level `start_time_ms` and `end_time_ms` from the result
-3. Group words into lyric lines at natural phrase boundaries (commas, periods,
-   bar changes)
-4. For each line, take the first word's start time and the last word's end
-   time
-5. Preserve the raw word/line timings as evidence without rounding. Check ASR
-   against listening; uncertain words or boundaries remain marked uncertain.
-6. If simpler prompt windows help, derive a separate display interval that contains
-   the verified phrase (for example floor the start and ceil the end). Do not
-   snap offbeat vocals to a grid or replace evidence with rounded timings.
-7. Use verified exact intervals or the separately labeled simplified windows as
-   `[X-Ys] { line }` slots. Untimed drafts may use ordered lyric cues; do not invent
-   measured timings without the audio.
-
-Example ASR-to-timeline conversion:
-
-```
-# ASR returns word-level timestamps:
-"river" start=12340ms  "kept" start=12700ms  "our" start=12950ms
-"secrets" start=13190ms  "till" start=13610ms  "the" start=13770ms
-"morning" start=13890ms  "came" start=14400ms end=14910ms
-
-# Verified phrase interval: 12.340–14.910s; retain as evidence.
-# Separate simplified prompt window:
-[12-15 seconds] { river kept our secrets till the morning came, }
-```
-
-### 3c. Post-generation lyric verification (for audio-first / native audio)
-
-After generation, verify that the output audio contains all expected lyrics:
-
-1. Extract the audio track from the generated video (`ffmpeg -vn`)
-2. Run speech recognition (ASR) on the extracted audio
-3. Compare the transcription against the expected lyrics
-4. Flag any missing, reordered, or garbled lines
-5. If lines are missing: use the timestamped lyric timeline technique
-   (section 3b) and regenerate, OR re-mux the original master if exact
-   fidelity is needed
-
-This step is especially important for:
-- Rap and fast vocal delivery
-- Long verses (10+ lines)
-- Native audio generation (re-performance risk)
-
-### 3d. Rap and fast vocal delivery
-
-Rap is the highest-risk vocal mode for lyric dropout:
-- Dense, continuous delivery with few pauses
-- The model can skip bars without creating obvious silence
-- ASR verification (section 3c) is essential after generation
-
-Specific guidance for rap:
-- Use per-line timing when complete timed coverage is requested and audio evidence
-  exists; otherwise supply ordered lyric cues and mark timing unresolved
-- Set the "no line may be skipped, shortened, mumbled, or reordered" mandate
-- Run ASR on the output to verify coverage
-- Consider splitting very long verses (>15 lines) into multiple clips
-- Include a delivery cue: "jaw opening fully on vowels, lips stay in frame
-  throughout"
+For lip-sync, dense vocals, rap or exact lyric coverage, use [lyric timing and verification](references/lyric-timing.md).
+Keep approved words, original timestamps and audio tails. Check transcription
+against actual listening. Mark unmeasured cues provisional. Instrumental
+direction needs no invented lyric timeline.
 
 ### 4. Set the beat and cut-density contract
 
@@ -442,8 +343,7 @@ conflicts with the brief, source locks, readability or verified capability.
   in a prompt or as a reference; never write artist-name or copycat prompts.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
-- Generate the music master with Seed Audio (or another original source) so the
-  release stays distribution-clean.
+- Preserve the authorized original master. Record its source and permitted use.
 
 ## Exclusion rules
 

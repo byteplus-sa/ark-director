@@ -1,26 +1,17 @@
 ---
 name: seedance-avatar-news
 description: >-
-  Produce a creator-style 9:16 tech/news explainer short hosted by an approved
-  AI avatar: reference-format breakdown, sourced topic research, a hook-driven
-  25–29 s script (about 50–60 words), a Seedance 2.5 talking-head take (built with
-  seedance-ai-avatar), official B-roll acquisition with provenance and usage
-  basis, and a deterministic edit built with scripts/render_short.py that is
-  placed in Studio and rendered (split-screen, full-screen, framed-card layouts, STT-timed caption pills,
-  source and channel badges), plus parallel topic/edit variants in the
-  project's Studio review surface. Use to recreate a TikTok/Reels/Shorts talking-head news
-  format with an avatar, turn a news story into an avatar short, or batch
-  several options of the same show.
+  Produce a sourced vertical news explainer or batch of short-form options
+  with an approved avatar, official B-roll, timed captions and a Studio edit.
+  For standalone presenter takes use the avatar capability.
 ---
 
 # Seedance Avatar News
 
-The "creator explains the latest tech news" short, hosted by an AI avatar.
-One supported layout: B-roll on top, the presenter below, and word captions on the
-seam. Only the presenter is generated; product footage is real and official,
-and every caption, badge and label is added in the edit, never generated.
-
-Use the selected presenter references, voice track and reviewed talking-head take for the news edit.
+Build a **9:16 explainer** using the selected presenter and optional voice
+reference. Choose split-screen, full-screen or framed-card layouts from the
+brief. Add captions, labels and badges in post. Use real official footage for
+branded products.
 
 ## Hard rules
 
@@ -43,12 +34,12 @@ Use the selected presenter references, voice track and reviewed talking-head tak
 ## Project layout
 
 ```
-projects/<slug>/
+<project-root>/
   studio/                     HyperFrames Studio project (pre-Studio canvas: showcase.json, index.html canvas)
   task_ids.json               project task registry (main agent only)
   references/                 ref_01_<source>.mp4, frames/contact.jpg, ref_voice-isolated.wav
   elements/<id>/              avatar assets from seedance-ai-avatar
-  options/BRIEF.md            format spec + locked asset URLs (read-only for option agents)
+  options/BRIEF.md            format spec + locked asset paths and hashes (read-only for option agents)
   options/<a|b|…>/            topic.md, script.md, prompt_s01_sh010_t01_vNN.md, request_*, review_*,
                               s01_sh010_t01_vNN.mp4, qa/, broll/ (+PROVENANCE.md), edl.json,
                               s01_render_v01.mp4, contact_s01_render_v01.jpg, NOTES.md
@@ -59,8 +50,9 @@ projects/<slug>/
 ### 1. Reference format
 Use only the current supplied reference and explicitly selected avatar assets;
 do not inherit footage, voice, wardrobe or source claims from a prior run.
-Download the supplied reference short with `yt-dlp` and build a 1-frame-per-2s contact
-sheet. Write `options/BRIEF.md` covering: layout beats (split, full, card),
+Inspect the supplied local short or acquire an authorized remote copy with
+`yt-dlp`. Watch and listen to the reference. Use a 1-frame-per-2s contact
+sheet only for appearance. Write `options/BRIEF.md` covering: layout beats (split, full, card),
 caption style and position, badges, backdrop, wardrobe, framing, gestures,
 delivery, language, register, approved caption case, font, and the script shape.
 Without a supplied reference, confirm a news layout from the edit recipes rather
@@ -76,7 +68,10 @@ example is not a cross-language rate. Preserve approved wording and case in
 caption chunks.
 
 ### 3. Talking-head take (per option)
-Follow seedance-ai-avatar stages 4–5. Use a 1:1 locked take for an all
+Follow `seedance-ai-avatar` stages 4–5 for the approved script. Register each
+operation before submission and save returned IDs immediately. For new
+Seedance 2.5 takes use 480p with boolean `draft: true`, then promote only
+a selected Draft by `draft_task_id` and inspect the final. Use a 1:1 locked take for an all
 split-screen edit, or a 9:16 camera-beat take when the edit goes full-screen
 on the presenter.
 
@@ -94,10 +89,11 @@ builds layouts, the framed card, caption pills timed to the speech and badges.
 It stream-copies the take's audio unchanged, including an independent audio
 tail, and preserves silent inputs without adding sound. No normalization or
 fade is applied; incompatible audio codecs require a separately approved
-delivery adaptation. It also checks every segment's frame count, so picture and speech
-cannot drift. The deliverable is not the script's output: place that edit in
-Studio as a clip and render it with `studio_project.py render`. Make a 12-frame contact sheet and write `NOTES.md` (topic,
-script, task IDs, QA, defects).
+delivery adaptation. Check actual picture and speech sync by watching and listening even when frame counts pass. In a Studio project,
+place the edit as a clip and render with `studio_project.py render`.
+For a pre-Studio canvas project retain its existing delivery path.
+Make a 12-frame contact sheet and write `NOTES.md` (topic, script, task IDs,
+QA, defects).
 
 ### 6. Review
 The main agent records each take and render in the manifests, runs

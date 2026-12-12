@@ -1,7 +1,8 @@
 # Segment Routing
 
-Every EDL segment gets exactly one route, chosen from what the measured
-reference segment shows, not from the genre of the edit. Mixed edits are
+Each EDL segment has one primary route based on the measured action.
+Record `derived_still` as preparation for `motion_layout` and
+`label_composite` or `post_effect` as treatments on the base route. Mixed edits are
 normal: a fashion lookbook can cut sticker cutouts against walking footage, a
 music-led hero edit can drop a cutout over a collage between cinematic shots. Type and
 effects are always deterministic on top of any route.
@@ -52,7 +53,7 @@ packshot is in frame on `fresh_generation`, `motion_recast`, `object_swap` or
 | Route | Method | Notes |
 | --- | --- | --- |
 | `motion_layout` | HyperFrames composition: asset layers animated with keyframes, masks, easing, parallax, type and transitions on the EDL timeline | For posed, graphic, cutout, card and packshot segments. Supplied photos are placed as unaltered pixels. No credits |
-| `derived_still` | A Seedream edit or try-on still of a person or wardrobe built from the supplied assets (for example `seedream-character-outfit` for a model wearing a flat-lay outfit), then placed as a layer | For person and wardrobe layers the supplied photo cannot fill as it is; never for products, logos or labels, which need an authorized packshot or a reframed layer. Generative stills follow the three-sample selection set and their own review |
+| `derived_still` | A Seedream edit or try-on still of a person or wardrobe built from the supplied assets (for example `seedream-character-outfit` for a model wearing a flat-lay outfit), then placed as a layer | For person and wardrobe layers the supplied photo cannot fill as it is; never for products, logos or labels, which need an authorized packshot or a reframed layer. Review stills separately. Honor an explicit sample count, otherwise use one in default mode or three in strict mode |
 | `deterministic_graphic` | One HTML entrypoint rendered by `html-graphic-render`, animated in HyperFrames when it moves | Exact copy, fonts, UI, logos, price and CTA cards, counters, lower-thirds, captions |
 | `keep` | Place the user's own footage unchanged | Record the source hash |
 | `post_effect` | FFmpeg or HyperFrames on kept or generated footage | Speed ramps, flashes, freezes, zooms, transitions |
@@ -98,14 +99,15 @@ is drafted.
    location and light, into one window when their total fits the range.
    Otherwise generate each setup separately.
 3. A window with hard cuts is generated as one clip, then cut at the EDL times
-   in the assembly. Expect shifts of roughly 0.5–1.2 s on dense timelines;
-   retime by trimming or clone-padding rather than regenerating.
+   in the assembly. Measure actual drift and correct picture timing within
+   the approved edit scope. Preserve audio and independent tails unless an
+   audio change is authorized.
 4. A window never crosses a layered or kept segment.
 5. Record per window: member segment IDs, setup IDs, requested duration,
    resolution (480p draft first) and assigned assets in binding order.
    Cost estimates are optional.
-6. Each window's prompt is a draft for the caller's `prompt-review`, frozen
-   snapshot and registry entry; this skill never submits it.
+6. Pass each window's draft to the caller for the [handoff gates](../SKILL.md#output-contract).
+   This skill never submits it.
 
 ## Reference footage as input
 

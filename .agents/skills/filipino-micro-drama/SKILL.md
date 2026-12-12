@@ -1,6 +1,6 @@
 ---
 name: filipino-micro-drama
-description: Develop micro-drama concepts, loglines, episode briefs, series bibles and dialogue when Filipino-market support is explicitly requested. Offer genre formulas, cultural context and story beats while preserving approved words and requested language, register, code-switching and subtitle choices. Ask about material gaps; do not assume a language mix or English subtitles. This leaf writes story material only and does not generate media or submit tasks.
+description: Develop Filipino micro-drama stories and episode beats on request. Preserve approved language and register. Use for story work only, separate from dialogue delivery and production.
 ---
 
 # Filipino Micro-Drama

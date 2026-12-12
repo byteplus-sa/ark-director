@@ -9,25 +9,12 @@ description: Blender 5.x animation and rigging — keyframes, FCurves, layered a
 
 This skill provides expert guidance for Blender 5.x animation and rigging: keyframing, FCurve editing, drivers, bone constraints, armature creation, IK/FK chains, shape keys, NLA strips, and Python automation of animation workflows. Includes 5.1 changes (Smooth Gaussian FCurve modifier, Apply to Basis, layered action performance). The reference files contain the complete constraint catalog and Python API patterns.
 
-## MCP-First Approach
+## Blender session
 
-Prefer the **connected workspace Blender MCP adapter** for inserting keyframes,
-creating armatures, wiring constraints, and baking actions in a running Blender
-session. Its tools may differ from the upstream Blender Lab bundle. Fall back
-to emitting Python scripts only when the MCP server is not connected.
-
-**Detection:** at session start, look for tools prefixed `blender_` (e.g. `blender_execute_blender_code`, `blender_get_scene_info`, `blender_get_object_info`, `blender_get_viewport_screenshot`). If any are present, MCP is available.
-
-**Tools used by this skill:**
-
-- `blender_execute_blender_code` — run `bpy` Python in the live session (primary action)
-- `blender_get_scene_info`, `blender_get_object_info` — inspect scene/object state before mutating
-- `blender_get_viewport_screenshot` — verify visual results
-- Blender API docs are confirmed via a docs lookup tool (e.g. Context7); the connected Blender server does not expose the vendored `search_api_docs` tool
-
-**Workflow:** inspect with `blender_get_scene_info` / `blender_get_object_info` → mutate via `blender_execute_blender_code` → verify with `blender_get_viewport_screenshot`. Keep code blocks small and idempotent so failures are easy to localize.
-
-Setup: see [docs/blender-mcp-setup.md](../../contracts/blender-mcp-setup.md).
+Use the [workspace Blender adapter](../../contracts/blender-mcp-setup.md)
+for tool discovery, version checks and verification. Inspect the scene first,
+make small, repeatable changes and verify the result. Without a connection,
+return a self-contained `bpy` script and identify untested steps.
 
 ## Task Decision Tree
 

@@ -1,10 +1,6 @@
 ---
 name: seedance-motion-design
-description: >
-  Compose Seedance motion-design prompts for launch videos, explainers, product
-  motion, logo reveals, kinetic type and data stories. Use for text-free moving
-  footage or intentionally non-exact plate motion. Exact copy, charts and UI
-  require deterministic graphics. The caller owns generation and assembly.
+description: Write Seedance motion prompts for graphics, products, abstract plates and explainers. Route exact copy, UI or chart layers to deterministic finishing. Caller owns assembly.
 ---
 
 # Seedance Motion Design

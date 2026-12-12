@@ -9,7 +9,7 @@ import tempfile
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from srt_timestamps import parse_srt, snap_cut
+from srt_timestamps import parse_srt, snap_cuts
 
 REFERENCE_DURATION = Decimal(30)
 REFERENCE_BYTES = 10_000_000
@@ -157,7 +157,7 @@ def prepare(args):
         cuts = automatic_cuts(total, budget, overlap, cues)
     validate_cuts(cuts, total)
     if cues:
-        cuts = [snap_cut(cut, cues) for cut in cuts]
+        cuts = snap_cuts(cuts, cues)
     segments = boundaries(total, cuts, overlap, cues, budget)
     return source, segments, maximum, size_limit
 
@@ -169,8 +169,11 @@ def split(args):
     extension = 'wav' if args.wav else 'mp3'
     targets = [output / f'seg{index}.{extension}' for index in range(1, len(segments) + 1)]
     targets.append(output / 'manifest.txt')
+    inputs = {source}
+    if args.srt:
+        inputs.add(Path(args.srt).resolve())
     for target in targets:
-        if target.is_symlink() or target.resolve() == source or target.is_dir():
+        if target.is_symlink() or target.resolve() in inputs or target.is_dir():
             raise ValueError(f'unsafe output target: {target}')
     with tempfile.TemporaryDirectory(prefix='.audio-split-', dir=output) as directory:
         staging = Path(directory)

@@ -198,6 +198,25 @@ class AudioToolsTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('malformed subtitle', result.stderr)
 
+    def test_split_preserves_subtitle_input_at_manifest_path(self):
+        output = self.work / 'collision'
+        output.mkdir()
+        subtitle = output / 'manifest.txt'
+        original = '1\n00:00:00,000 --> 00:00:01,000\nFirst line.\n'
+        subtitle.write_text(original)
+        result = self.run_script('split_segments.sh', self.source, output, '-s', subtitle)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(subtitle.read_text(), original)
+
+    def test_missing_cue_separator_cannot_hide_a_line_across_a_cut(self):
+        subtitle = self.work / 'broken.srt'
+        subtitle.write_text('1\n00:00:00,000 --> 00:00:01,000\nFirst.\n'
+                            '2\n00:00:02,000 --> 00:00:04,000\nSecond.\n')
+        output = self.work / 'broken'
+        result = self.run_script('split_segments.sh', self.source, output, '3', '-s', subtitle)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((output / 'manifest.txt').exists())
+
     def test_split_subtitle_crossing_cutoff_preserves_cue_and_limits(self):
         subtitle = self.work / 'script.srt'
         subtitle.write_text('1\n00:00:29,000 --> 00:00:33,000\nA complete line.\n')

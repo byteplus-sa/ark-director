@@ -10,15 +10,20 @@ Use the repository entrypoints; do not run usage beacons or automatic upgrades.
 
 # HyperFrames
 
-HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical; the person edits the same files in the Studio preview. Use the selected production route and the pinned workspace entrypoints (`/hyperframes-cli`). Remaining agent-plan usage is not checked.
+HyperFrames renders editable HTML by seeking a paused timeline frame by frame.
+Use `index.html` for variables and scene mounts, `compositions/` for scenes
+and `assets/` for media and fonts. Use the pinned workspace entrypoints
+described by `hyperframes-cli`. Production initialization belongs to the
+production owner. Site capture requires a requested, authorized source.
 
-`index.html` is the root composition: it declares the video's variables and mounts one scene per sub-composition from `compositions/`. Media and fonts live in `assets/`. A new project: `npx hyperframes init <dir> --skip-skills --skill=hyperframes`. A website as the subject: `npx hyperframes capture <url> --json`.
-
-Build what was asked: preserve audio, aspect ratio, frame rate, copy and creative locks. Music, sound effects, voiceover and captions require the request's scope, not a duration threshold (`references/sound.md`). A question, a hold or a loose idea gets an answer or a proposal, not an edit. Before hand-writing a named effect, transition, caption style, chart or card, search the registry (`/hyperframes-registry`). Source or generate media through the workspace routing contract, not the uninstalled upstream `/media-use`. Show real things from authorized sources; draw only what has none.
+Preserve audio, aspect, frame rate, approved copy and creative locks. Add
+music, effects, narration or captions only within scope. Use workspace
+routing for media and check `hyperframes-registry` before building a named
+effect, transition, caption style, chart or card by hand.
 
 ## Contract
 
-`npx hyperframes check --json` reports most violations with a `Fix:` line.
+Use the pinned check's diagnostics and inspect the actual result.
 
 1. Every timed element has `class="clip"`, `data-start` and `data-duration` in seconds, and shows over `[start, start + duration)`: land an end state just before its end. `data-track-index` is only a Studio lane (clips that never overlap share one: `references/format.md`); paint order is `z-index`.
 2. The video's length is the root's `data-duration`: overrun is cut, an early end holds the last frame.
@@ -28,9 +33,9 @@ Build what was asked: preserve audio, aspect ratio, frame rate, copy and creativ
 6. No CSS `transform` on an element GSAP transforms; animate transforms, not `left`/`top`/`width`/`height`.
 7. Never `play()`, `pause()` or seek media. A `<video>` keeps its sound with `data-has-audio="true"`, else it is `muted`; music, voice, replacement sound and J/L cuts are a separate `<audio>`.
 8. Every `<audio>` has an `id` or it is left out of the mix. No `crossorigin` on media. Time the `<video>`, never its wrapper.
-9. Only the bundled fonts (`references/format.md`) resolve by name; any other family needs `@font-face` to a file in `assets/fonts/`.
+9. Verify actual font availability and glyph coverage. Load missing licensed faces via `@font-face` from `assets/fonts/`.
 10. Asset paths: `assets/...` (no leading `/`), in sub-compositions too.
-11. Grades, grain, blur and vignettes on footage go through `npx hyperframes media-treatment` (`/media-use`), never CSS filters.
+11. Use verified media treatment for authorized grades, grain, blur and vignettes on footage. Never apply CSS filters to footage.
 12. A scene file puts its styles, markup and scripts inside `<template>` and styles its root as `#root`. Intended overflow or overlap: `data-layout-allow-overflow`, `data-layout-allow-overlap`.
 
 ## Keep it editable
@@ -45,26 +50,25 @@ Studio edits the tags you write.
 
 ## Work loop
 
-- First, read the repository's project state and preference contract. Preserve confirmed choices; do not read or write global HyperFrames memory automatically.
-- An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
-- A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
-- After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning. A film: `npx hyperframes snapshot --review` and `references/review.md`, ending in `REVIEW.md`. A small edit: snapshot what you changed (`--at`, `--range`, `--composition`) and look before you reply.
-- Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait.
-
-## The HyperFrames desktop app
-
-Call it "the HyperFrames desktop app", never "Studio"; offer it as the better way to keep editing, not the only one.
-
-- Before the delivery render of a new video, run `npx hyperframes preview --background`, even in no-questions mode, and give them its link to edit there. If `preview` printed "Keep editing by chatting with Framey", add that the **Edit with Framey** button opens the app.
-- After the delivery render, pass on its Framey line in your own words: offer to run the `hyperframes open` it names or give its download link; else say nothing (autonomous: the delivery note).
-- When any command says to run `catch-up`, run `npx hyperframes catch-up [dir]` before your next change; what it lists is their work, not a new request.
+1. Start with the selected project and preferences. A question or hold calls
+   for an answer. For a scoped edit, inspect the current selection, timeline
+   and manual changes. Keep existing work intact.
+2. For an open concept, use only the relevant type guide below.
+   [Story](references/story.md) and [specification](references/spec.md) can
+   help explore alternatives when needed. A settled brief needs no repeat
+   interview, new specification or fixed number of alternatives.
+3. Inspect changed regions with supported snapshots. Use the project's
+   check and review gates, including [review](references/review.md) when
+   applicable. Resolve errors and record warnings or unavailable evidence.
+4. Return a verified Studio preview for preview requests. For authorized
+   delivery, follow the existing approval mode and render gates. Never add
+   an automatic pause, desktop launch or upload from an upstream example.
 
 ## What to read
 
 | The request | Read |
 | --- | --- |
-| A video to copy or remake | `/reverse-any-video` |
-| An episode in a proven style | `/style-sampling` |
+| Reference-led remake or established episode style | Follow workspace routing and the approved source or style references |
 | Another film's style on a new topic | `references/look.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |
@@ -79,4 +83,6 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | Scenes, attributes, media, lint; GSAP, Lottie, 3D, canvas | `references/format.md`; `references/runtimes.md` |
 | Explicitly requested mixing, fades, ducking or carve | `references/mixing.md`; `audio/scripts/carve.mjs` |
 
-Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`.
+For decks, Remotion or Figma, check the installed catalog before routing.
+Use [skill lifecycle](references/skill-lifecycle.md) for explicit maintenance
+questions. Preserve the renderer pin and privacy settings.

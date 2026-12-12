@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "The car-chase previz is validated. Submit it to Seedance 2.5 to dress it as a rainy night city, with engine roar and a score.",
-      "expected_output": "A video-lock request using the 2.5 edit task type, picture-only generation, and the sound built in post.",
+      "expected_output": "A video-lock request using the 2.5 edit task type and the requested engine sound and score.",
       "files": [],
       "expectations": [
         "Uses omni_reference_task_type edit for Seedance 2.5, not the 2.0 value edit_video, after rechecking the live accepted values.",
-        "Generates picture with generate_audio false and plans the engine roar, timed accents and score in post at the manifest frames.",
-        "Submits a 480p draft first and promotes only after temporal review against the previz."
+        "Preserves source sound and uses suitable native audio when supported. Does not force a silent pass or post production for wordless sound.",
+        "Registers the operation and submits a 480p native Draft with draft true only after explicit previz selection. Promotes by draft_task_id after temporal review and selection."
       ]
     },
     {

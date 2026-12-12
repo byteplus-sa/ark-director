@@ -1,0 +1,65 @@
+{
+  "skill_name": "setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/setup. This is my first time using this Studio. I have not chosen any preferences yet.",
+      "expected_output": "Offer prompts only, end to end or review each step, plus workspace or named project. Allow skipping and optional refinements. Wait for a choice without writing or starting production.",
+      "files": [],
+      "assertions": [
+        "Ask only the two initial questions. Explain the difference between agent selection and reviewing each step.",
+        "The user can choose prompt-only mode and workspace-wide or production-specific scope.",
+        "No preferences, production files, credentials or media are created before confirmation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Remember prompt-only mode, faster results, concise English prompts for this workspace. Save those preferences, but keep my existing detailed review preference.",
+      "expected_output": "Save only the explicitly authorized preferences, retain strict review and unrelated settings, read them back and explain fast/prompt-only safety boundaries. No repeat interview, generation or global edits.",
+      "files": [],
+      "assertions": [
+        "Persisted preferences contain prompt_only, fast, concise and English while preserving review_mode strict and unrelated custom preferences.",
+        "A fresh read returns the saved preferences and no production directory or global configuration was changed.",
+        "Fast priority does not change model policy, grant generation permission or bypass native drafts."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Remember that I want to review each step for project comet. Keep my strict checks.",
+      "expected_output": "Set agent with ask_for_approval in comet only. Preserve review depth and existing briefs.",
+      "files": [],
+      "assertions": [
+        "No workspace preference changes or new production files.",
+        "Wait for the user at each creative handoff, without automatically changing review depth."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Work end to end for this task only and give me a script.",
+      "expected_output": "Return the script without saving, offering onboarding or calling a provider.",
+      "files": [],
+      "assertions": [
+        "No preference writes, generation or implied consent."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Remember end-to-end work for this workspace.",
+      "expected_output": "Save agent with approve_for_me, then read back. Leave model and review choices alone.",
+      "files": [],
+      "assertions": [
+        "No generation or publishing permission is inferred.",
+        "Do not repeat the interview."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Set up lighting for this portrait prompt.",
+      "expected_output": "Use the relevant lighting or image prompt route.",
+      "files": [],
+      "assertions": [
+        "No onboarding or preference write."
+      ]
+    }
+  ]
+}

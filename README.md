@@ -13,6 +13,25 @@ Agents prefer MCP for durable generation and Ark CLI for platform administration
 
 ---
 
+## Choose a workflow
+
+Run **`/setup`** or say **"run setup"**. Pick how you want to work and where
+to remember it. Skip setup to keep the normal workflow.
+
+| Choose | What happens |
+| --- | --- |
+| **Prompts only** | Get paste-ready prompts, ordered references and settings in chat. |
+| **End to end** | The agent chooses passing creative results and continues through the work you authorized. |
+| **Review each step** | The agent recommends a choice and waits for you before the next creative stage. |
+
+Try **"Remember review each step for this workspace"** or **"Use agent mode
+for this task only."** You can also set review depth, speed, language, style,
+prompt detail and model suggestions separately. Confirmed defaults stay in
+ignored `.agents/local/` files in this checkout. A named project can override
+them. Setup leaves active briefs untouched and never grants permission to
+generate or publish. See [workspace preferences](.agents/contracts/workspace-preferences.md)
+for storage, supported systems and safe fallback.
+
 ## Model catalog
 
 Models are accessed through **BytePlus ModelArk** and the BytePlus Seed Speech surface. Credentials are resolved from the environment at runtime: `BYTEPLUS_MODELARK_API_KEY` for Seedream and Seedance, and `BYTEPLUS_SEED_AUDIO_API_KEY` for Seed Audio.
@@ -149,7 +168,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 ### Quick start
 
 1. **Clone the repo** and open it in your agent-compatible editor.
-2. **Set the environment variables** above in a `.env` file (gitignored).
+2. **Choose the scope.** For prompts or `/setup`, skip the remaining production steps. For authorized generation, use the selected connection’s secure runtime configuration.
 3. **Start a project and its Studio project** — create `projects/<your-project>/project.md`, then run `uv run python .agents/scripts/studio_project.py init <your-project>` and `stage <your-project> start brief-development`.
 4. **Break into scenes and shots** — write `scene.md` and `shot.md` manifests, plan each scene's camera and light with `seedance-shot-design`, and run `studio_project.py sync` so every planned shot has a Studio frame.
 5. **Build Elements** — acquire authorized real brand/product assets, use `html-graphic-render` for exact static graphics, and use the `seedream-*` skills for synthesized character, location, prop, or illustrative sheets; record source/provenance and review state in the element manifests (Studio shows shot takes only).
@@ -161,7 +180,7 @@ BYTEPLUS_SEED_AUDIO_API_KEY=your_seed_audio_key  # Seed Audio
 
 ## Skills
 
-The workspace ships with **71 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
+The workspace ships with **72 skills** locally. Independent skills package creative and tooling capabilities; declared orchestrators compose them. Installed bundles and operational contracts ship with the repository; Ark MCP guidance uses the global skill.
 
 ### Production Orchestration
 
@@ -175,6 +194,7 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 | **brief-intake** | Shape intent-led briefs and treatments; hand off brand-ad / footage inspiration for watchable-media analysis; preserve confirmed decisions. |
 | **prompt-review** | Detailed hash-bound prompt reviews for strict review_mode or explicit requests; routine default-mode preflight skips full checklist reports. |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
+| **setup** | Remember prompts only, end to end or review each step for this workspace or a named project. |
 | **update** | Updates the repository from its remote, resolves merge conflicts while preserving local work, and re-runs validation and catalog refresh. |
 | **blender-to-seedance** | End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video. |
 | **seedance-ai-avatar** | Create a presenter avatar and lip-synced takes from selected portrait and voice references. |
@@ -281,7 +301,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 | Skill | Description |
 |---|---|
-| **ffmpeg** | Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for editing and assembly. Covers converting GIF to MP4, resizing video, extracting audio, compressing files, and any media transformation task. |
+| **ffmpeg** | Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Use the transition and comparison skills for multi-clip layouts. |
 | **ffmpeg-scene-transitions** | Assembles multiple video clips into one film with crossfade scene transitions and correct audio/video sync. Handles clips of mixed durations and clips whose audio is shorter or longer than their video, plus fade in/out, hard cuts, boundary contact-sheet verification, and A/V drift fixes. Use to combine scenes, stitch clips with dissolves, crossfade between shots, compile locked videos into a highlight film, or fix A/V drift in an assembled film. |
 | **ffmpeg-side-by-side-comparison** | Assembles two or more videos into a single side-by-side (or N-up) comparison clip — before/after, A/B, or a review grid. Handles uniform scaling, pixel-aspect alignment, duration sync, optional labels, and audio. Use for before-and-after split screens, A/B comparisons of takes, or compare/review grids. |
 
