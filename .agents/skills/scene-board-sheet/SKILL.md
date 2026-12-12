@@ -1,16 +1,6 @@
 ---
 name: scene-board-sheet
-description: >-
-  Assemble and time a scene's storyboard from existing sketch panels. Derives the
-  scene board record from the shot plan at a per-scene level (L1, L2 or L3, L2 by
-  default), validates it, registers generated and edited panel files with lineage,
-  plans panel-only repairs so only failed panels are edited, and builds annotated
-  sheet pages, a floor-plan overview, a timed animatic and a static review page.
-  Use for scene-based storyboards that must be granular and detailed, scene board
-  review sheets, animatics, stale-board checks after a shot plan or panel change,
-  and repair planning for failed panels. Planning and assembly only: it never
-  generates images or produces a Seedance reference, and the only approval it records
-  is a panel's scope as the input of a repair edit.
+description: Plan, validate and assemble scene boards, annotated sheets and timed animatics. Use for panel lineage, stale boards and scoped repairs. Never generates images or supplies video references.
 ---
 
 # Scene Board Sheet
@@ -176,12 +166,18 @@ Fix failed panels, not the board.
    Studio project when the decision comes from the user's chat words (`--user-words`
    makes the actor the user in either mode). Use its `ref` output as the request
    reference. The decision cannot later approve the final panel.
-4. **Edit** with `seedream_generate_image`: the failed panel as `@Image 1`, the approved
-   element sheet as `@Image 2` when identity or a prop changes, HTTPS URLs from
-   `media_upload` or `media_presign` immediately before the call, and a bounding box
-   (the tool rejects an edit with no point or bounding box; `repair-plan` defaults to
+4. **Edit** only through an authorized, verified image-edit binding. Treat
+   tool names in a repair plan as schema-specific hints. For legacy Ark jobs,
+   use `ark_job_submit` targeting the discovered `seedream_generate_image` with
+   ordered `images`. With a different supported binding, use its actual schema
+   and accepted reference types. Use `media_upload` or `media_presign` only
+   when available and required for authorized references.
+   Bind the failed panel as `@Image 1` and the approved element sheet as
+   `@Image 2` for identity or prop changes. Supply a supported bounding box
+   for this localized repair. If required controls are missing, stop at the
+   plan. The `repair-plan` command defaults to
    the full frame and warns, and a global change usually drifts, so prefer a box or
-   regeneration). Put the box in the request params as the object printed in
+   regeneration. Put the box in the request params as the object printed in
    `bbox_request_format`, not as the comma string. One failed dimension per edit. An edit is a paid call: state the
    count, report costs when known, and register the operation before submitting. If the tool
    returns an explicit validation error before it queues anything, no provider task

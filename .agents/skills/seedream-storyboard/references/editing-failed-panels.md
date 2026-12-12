@@ -28,13 +28,12 @@ other panel's file, hash and approval unchanged. See [Scene Board](scene-board.m
 `seedream_generate_image` accepts HTTPS URLs or schema-supported base64 in
 `images`, never local filepaths. Put the panel or grid being edited first,
 then any approved donor references, and match all `@Image N` bindings.
-For the HTTPS route:
+Use an approved, reachable HTTPS URL for the selected image. Only on
+connections that expose the legacy tools, use an authorized `media_upload`
+or refresh a cached `object_key` with `media_presign`. Keep signed URLs
+out of durable records. If no supported input is available, pause for one.
 
-1. Upload the grid image via `media_upload` (if not already cached), or
-2. Call `media_presign` on an existing `object_key` from `ref_cache.json` to
-   get a fresh presigned URL.
-
-Presigned URLs expire, so the caller submits promptly through `ark_job_submit`
+Presigned URLs expire, so the caller submits promptly via the selected transport
 after verifying the selected model and tool support the edit. Keep the selected
 model; unresolved support does not authorize a full-frame substitute.
 

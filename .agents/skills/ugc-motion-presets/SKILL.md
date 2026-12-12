@@ -1,14 +1,6 @@
 ---
 name: ugc-motion-presets
-description: >
-  Turn a named UGC motion preset into a canonical Seedance 2.5 prompt block.
-  Use when the user names one of the 45 presets (Atomic, Outfit Switch,
-  Eating Zoom, Group Photo, Yacht, ...) or asks for
-  preset-style UGC motion — reaction, selfie, fashion, eating, VFX spectacle,
-  action, timelapse, or multi-shot formats. Persuasion angle, claims, and CTA
-  belong to ugc-ad-modes; prompt grammar belongs to seedance-prompt. Presets
-  with a locked-off camera block record `format_static_by_design`; multi-shot
-  presets take a shot plan. Never generates media.
+description: Write Seedance 2.5 motion blocks for named UGC presets, selfies, reactions, fashion, food, timelapses and multi-shot formats. Keep locked-off shots static. Exclude persuasion strategy and ad claims.
 ---
 
 # UGC Motion Presets

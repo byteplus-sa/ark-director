@@ -10,9 +10,12 @@ mode selection and caller responsibilities.
 
 ## Step 5 — Download and save the asset
 
-On `succeeded`, the MCP response includes `artifacts` with the generated video
-(and optionally the last frame image). The MCP server's artifact store
-(`persist_output: true`) has already persisted the asset.
+On `succeeded`, retrieve the video and any requested last frame via the
+[verified transport](submission.md#step-4--poll-for-completion). Download
+hosted outputs before expiry. If server persistence was requested, check
+the returned artifact and persistence status. Verify local bytes and hashes
+before claiming delivery. Recover failed transfers without regenerating.
+Record only returned IDs and durable URIs. Keep signed URLs out of manifests.
 
 Save the video in its shot directory:
 
@@ -170,7 +173,7 @@ After completion, report to the user:
 |---|---|
 | **Status** | `succeeded` / `failed` |
 | **Local file path** | `projects/<project>/scenes/scene-NN/sNN_shNNN/<file>.mp4` |
-| **Artifact URI** | `seed-media://artifacts/<id>` (MCP artifact store) |
+| **Artifact URI** | `seed-media://artifacts/<id>` (only for a returned stored artifact) |
 | **Task ID** | From MCP response |
 | **Cost** | `cost_usd` from MCP response |
 | **Tokens** | `completion_tokens` from MCP response |

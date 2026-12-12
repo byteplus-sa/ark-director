@@ -1,6 +1,6 @@
 ---
 name: seedream-character-outfit
-description: Write Seedream image-to-image prompts that change the outfit on an approved three-panel character sheet while keeping face, hair, build, layout, background and lighting identical. Always-worn accessories such as glasses, hats, jewelry and shoes are part of the outfit. Use for a new look, costume or wardrobe for an existing character, from a text description or garment photos. Not for handheld props, scene-only wearables, new identities, or face, hair or body changes.
+description: Write Seedream wardrobe edits for an approved character sheet, including always-worn accessories. Keep identity, hair, build and layout. Exclude scene-only props and new characters.
 ---
 
 # Seedream Character Outfit
@@ -122,8 +122,8 @@ is rarely enough; see [outfit QA](references/outfit-qa.md) for the retry order.
 
 For a bounded edit, put the sheet being repaired first in `images` and pass
 a structured `bbox` in integer 0-999 coordinates; do not duplicate raw tags in
-the prompt. The caller verifies support on the selected model and submits via
-`ark_job_submit`. Image inputs accept HTTPS URLs or schema-supported base64,
+the prompt. The caller verifies support on the selected model and uses
+the connected `seedream_generate_image` operation. Image inputs accept HTTPS URLs or schema-supported base64,
 not local filepaths.
 
 ## Garment text and logos

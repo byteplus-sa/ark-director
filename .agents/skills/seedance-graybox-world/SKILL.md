@@ -1,17 +1,6 @@
 ---
 name: seedance-graybox-world
-description: >
-  Write Seedance 2.5 prompts for the Blender gray look — an untextured gray
-  graybox / blockout 3D world with matcap-style shading, ambient-occlusion
-  depth, a neutral gray viewport background, and clean mechanical motion, like
-  Blender's Solid viewport or Material Preview on default gray materials. Use
-  whenever the user asks for a "Blender-like world", "gray world", graybox,
-  blockout, untextured 3D, previs or previz look, whitebox, layout pass,
-  matcap gray, neutral gray studio, or a video that must look like a default
-  Blender viewport render — even if they never say "graybox". Use only when
-  gray IS the desired final look; when the user wants a coarse or fine
-  blockout reference to re-render into final materials, use
-  seedance-prompt's blockout-reference mode instead.
+description: Write Seedance 2.5 edits to finish, relight or resurface Blender playblasts, graybox or rendered video. Preserve authored geometry, motion, camera, cuts and timing. Exclude new shots and general footage.
 ---
 
 # Seedance Graybox World

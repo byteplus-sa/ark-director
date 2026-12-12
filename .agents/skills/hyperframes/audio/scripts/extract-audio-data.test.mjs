@@ -19,6 +19,32 @@ const scripts = fileURLToPath(new URL(".", import.meta.url));
 const python = ["python3", "python"].find(
   (name) => spawnSync(name, ["-c", "import sys; assert sys.version_info >= (3, 8)"]).status === 0,
 );
+
+test("audio analysis keeps the last 24 fps sample and handles clips shorter than a frame", { skip: !python }, (t) => {
+  const run = `import runpy, sys
+try:
+    import numpy as np
+except ModuleNotFoundError as error:
+    if error.name == "numpy":
+        sys.exit(77)
+    raise
+sys.path.insert(0, sys.argv[1])
+extract = runpy.run_path(sys.argv[1] + "/extract-audio-data.py")["extract"]
+samples = np.zeros(44100, dtype=np.float32)
+samples[-1] = 1
+extract.__globals__["decode_audio"] = lambda _: samples
+result = extract("synthetic", 24, 4)
+assert result["totalFrames"] == 24
+assert result["frames"][-1]["rms"] == 1
+samples = samples[:10]
+result = extract("synthetic", 24, 4)
+assert result["totalFrames"] == 0 and result["frames"] == []
+`;
+  const result = spawnSync(python, ["-B", "-c", run, scripts], { encoding: "utf8" });
+  if (result.status === 77) return t.skip("audio analysis requires NumPy");
+  assert.equal(result.status, 0, result.stderr);
+});
+
 // main() as the script runs it, with the analysis stubbed: numpy and ffmpeg are not what is under test.
 const RUN = `import runpy, sys, types
 sys.modules.setdefault("numpy", types.SimpleNamespace(ndarray=object))

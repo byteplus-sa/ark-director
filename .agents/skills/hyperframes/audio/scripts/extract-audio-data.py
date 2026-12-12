@@ -126,8 +126,7 @@ def extract(path: str, fps: int, n_bands: int) -> dict:
     print(f"Decoding audio from {path}...", file=sys.stderr)
     samples = decode_audio(path)
     duration = len(samples) / SAMPLE_RATE
-    frame_step = SAMPLE_RATE // fps
-    total_frames = int(duration * fps)
+    total_frames = len(samples) * fps // SAMPLE_RATE
 
     print(f"Duration: {duration:.1f}s, {total_frames} frames at {fps}fps", file=sys.stderr)
     print(f"FFT window: {FFT_SIZE} samples ({SAMPLE_RATE / FFT_SIZE:.1f} Hz/bin)", file=sys.stderr)
@@ -145,15 +144,16 @@ def extract(path: str, fps: int, n_bands: int) -> dict:
     band_values = np.zeros((total_frames, n_bands))
 
     for f in range(total_frames):
-        # RMS from the frame's audio slice
-        rms_start = f * frame_step
-        rms_end = rms_start + frame_step
-        frame_slice = samples[rms_start:min(rms_end, len(samples))]
+        # Derive each boundary independently to avoid accumulating fractional
+        # sample errors (44.1 kHz at 24 fps has 1837.5 samples per frame).
+        rms_start = f * SAMPLE_RATE // fps
+        rms_end = (f + 1) * SAMPLE_RATE // fps
+        frame_slice = samples[rms_start:rms_end]
         if len(frame_slice) > 0:
             rms_values[f] = np.sqrt(np.mean(frame_slice ** 2))
 
         # FFT from a centered 4096-sample window
-        center = rms_start + frame_step // 2
+        center = (rms_start + rms_end) // 2
         win_start = center - half_fft
         win_end = center + half_fft
 
@@ -172,14 +172,15 @@ def extract(path: str, fps: int, n_bands: int) -> dict:
         band_values[f] = compute_fft_bands(window, freq_per_bin, n_bins, band_edges, n_bands)
 
     # Pass 2: normalize
-    peak_rms = rms_values.max() if total_frames > 0 else 1.0
-    if peak_rms > 0:
-        rms_values /= peak_rms
+    if total_frames:
+        peak_rms = rms_values.max()
+        if peak_rms > 0:
+            rms_values /= peak_rms
 
-    # Per-band normalization so treble is visible alongside louder bass
-    band_peaks = band_values.max(axis=0)
-    band_peaks[band_peaks == 0] = 1.0
-    band_values /= band_peaks
+        # Per-band normalization so treble is visible alongside louder bass
+        band_peaks = band_values.max(axis=0)
+        band_peaks[band_peaks == 0] = 1.0
+        band_values /= band_peaks
 
     # Build output
     frames = []

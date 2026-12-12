@@ -1,58 +1,22 @@
 ---
 name: ffmpeg-scene-transitions
-description: >
-  Assemble multiple video clips into one film with crossfade scene transitions and
-  correct audio/video sync using FFmpeg. Use whenever the user wants to combine
-  multiple scenes into a single video, stitch clips with dissolves, crossfade
-  between shots, join AI-generated video scenes into one file, or fix audio/video
-  drift in an assembled film. Also trigger on phrases like "assemble the scenes",
-  "combine multiple clips into one video", "add transitions between scenes", "the
-  audio is out of sync after combining", "crossfade the takes together", "compile
-  all the locked videos into one highlight", or "combine all the scene videos
-  into one film". Handles clips of mixed durations and clips whose audio is
-  either shorter or longer than their video.
-  Single-clip fade in/out belongs to the base `ffmpeg` skill, not this one.
+description: >-
+  Assemble video clips in sequence using FFmpeg. Plan hard cuts, requested
+  crossfades or fades, and diagnose drift when combining scenes of mixed
+  durations. Excludes single-clip edits and side-by-side comparisons.
 ---
 
 # FFmpeg Scene Transitions
 
-Assemble an ordered set of video clips within the requested edit scope.
-Preserve native generated or supplied audio unchanged by default. Compatible
-hard cuts can stream-copy; crossfades, fades, padding, trimming and resampling
-are audio edits requiring explicit authorization, not finalization steps.
-The processing examples below are only for specifically approved edits.
+**Start with hard cuts and unchanged audio.** Preserve source masters and
+independent picture and sound tails. Stream-copy compatible clips where
+possible. Disclose the consequences and obtain explicit scope for audio
+crossfades, fades, padding, trimming, mixing or resampling.
 
-## When to use
-
-- Combine several scene/clip files into one deliverable film.
-- Add crossfades (dissolves) between shots, or a hard cut at a chosen boundary.
-- Add a fade-in at the open and a fade-out at the close.
-- Diagnose or fix audio drifting out of sync after clips were joined.
-
-For single-clip operations (trim, resize, speed, extract audio), the
-`ffmpeg` skill covers those. This skill is for the multi-clip assembly.
-
-## Why sync drifts (read this first)
-
-AI-generated clips frequently carry an audio stream whose length differs from
-the video stream, and the direction is not guaranteed:
-
-- audio **shorter** than video (for example, tens of milliseconds from AAC
-  padding), or
-- audio **longer** than video (some generators emit audio a few tens of
-  milliseconds longer per clip).
-
-When you crossfade, the video chain advances by each clip's *video* duration
-while the audio chain advances by each clip's *audio* duration. Either
-mismatch accumulates at every boundary — a visible lip-sync drift by the last
-scene after several joins. Report the mismatch and resolve the independent
-picture/sound spans and offsets before choosing a repair. Do not force equal
-durations or discard final words or tails.
-
-- For an explicitly approved padding edit, `apad=whole_dur=<D>` pads to `D`.
-- For an explicitly approved trim, `atrim=0:<D>` trims to `D`.
-
-Probe both stream durations in Step 1 to learn which case each clip is in.
+Picture and sound advance by their own stream durations. A small difference
+in either direction can accumulate across joins. Measure the offsets before
+selecting a repair. Keep the last words and independent tails unless the
+approved plan explicitly changes them. Use a new output path for each edit.
 
 ## Step 1 — Preflight the clips
 
@@ -65,10 +29,13 @@ ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate
 
 Confirm:
 
-- same video codec, resolution, and frame rate across all clips (else re-encode
-  them to a common spec first);
+- compatible streams for direct concatenation, or matching picture size,
+  format, frame rate and time base for crossfades;
 - each clip's **video duration** and **audio duration** (they may differ);
-- the audio sample rate (all clips should match, or `acrossfade` will resample).
+- audio presence, channel layout and sample rate. The examples assume
+  compatible audio on each clip and approved re-encoding at 48 kHz. For
+  silent sources omit audio branches. Resolve mixed sound/silence placement
+  before the edit.
 
 Record the video duration `D` of each clip (for the offset math) and note any
 clip whose audio is shorter *or* longer than its video.
@@ -87,55 +54,31 @@ duration, e.g. `cut, 0.5s, 0.5s, 0.5s` for four boundaries.
 
 ## Step 3 — Compute xfade offsets
 
-For N clips of equal video duration `D`, transition durations `d1..d(N-1)`
-(d1 is between clip 1 and clip 2, etc.), the `xfade` offset for transition `i`
-is:
+Use one cumulative calculation for both equal and mixed durations. At
+each boundary subtract its overlap from the combined picture length so far
+to get the next offset. A hard cut has zero overlap. Add the next clip's
+duration to that offset. The final length is the sum of durations less all
+overlaps. Verify that the overlaps fit both clips without consuming more
+than a shared clip's length.
 
-```
-offset_i = i * D - (d1 + d2 + ... + di)
-```
+For five 30.041667 s clips with overlaps of 0.3, 0.5, 0.5 and 0.5 s, the
+offsets round to 29.74, 59.28, 88.83 and 118.37 s. The expected duration
+is 148.41 s. Use the measured values at frame precision.
 
-Final duration = `N * D - sum(d)`.
-
-Example: `D = 30.041667`, transitions `[0.3, 0.5, 0.5, 0.5]`:
-
-| Boundary | offset | Combined so far |
-|---|---|---|
-| 1 | 29.74 | 59.78 |
-| 2 | 59.28 | 89.33 |
-| 3 | 88.83 | 118.87 |
-| 4 | 118.37 | 148.41 |
-
-### Mixed-duration clips (cumulative method)
-
-Real films often mix durations (e.g. 30s action + 14s dialogue + 12s
-title card + 30s outro). Equal-duration formulas do **not** apply.
-Instead, walk the timeline cumulatively. After transition `i` (duration `d_i`,
-between clip `i` and clip `i+1`):
-
-```
-offset_i     = cumulative_combined_duration - d_i
-cumulative_combined_duration -= d_i
-cumulative_combined_duration += duration(clip_{i+1})
-```
-
-Final duration = `sum(durations) - sum(d_i)`.
-
-To keep this exact and reproducible, compute offsets with a short script
-rather than by hand:
+For the mixed-duration example at the end, compute offsets like this.
 
 ```python
 durations = [30.041667, 14.041667, 30.041667, 30.041667, 14.041667,
              12.041667, 14.041667, 12.041667, 30.041667, 30.041667,
              30.041667, 30.041667]
-trans = 0.5
-cum = 0.0
+overlaps = [0.5] * (len(durations) - 1)
+combined = durations[0]
 offsets = []
-for d in durations[:-1]:
-    cum += d
-    offsets.append(round(cum - trans, 6))
-    cum -= trans
-final_dur = round(cum + durations[-1], 6)
+for duration, overlap in zip(durations[1:], overlaps, strict=True):
+    offset = combined - overlap
+    offsets.append(round(offset, 6))
+    combined = offset + duration
+final_dur = round(combined, 6)
 print('offsets:', offsets)
 print('final_dur:', final_dur)
 print('fade_out_st:', round(final_dur - 0.5, 6))
@@ -144,8 +87,8 @@ print('fade_out_st:', round(final_dur - 0.5, 6))
 For the 12-clip mixed film above this yields offsets
 `[29.541667, 43.083334, 72.625001, 102.166668, 115.708335, 127.250002,
 140.791669, 152.333336, 181.875003, 211.41667, 240.958337]`, final duration
-`271.000004`, fade-out start `270.500004`. Use these exact offsets in the
-`xfade` chain below.
+`271.000004`, fade-out start `270.500004`. These offsets apply only to the
+12-clip example.
 
 ## Step 4 — Build the command
 
@@ -235,7 +178,9 @@ ffmpeg -y -v error \
 
 Each strip should show the two neighboring scenes visibly mixing — never black,
 never a hard jump. Also spot-check the opening, the ending, and any hard-cut
-boundary. Then open the film to eyeball the cuts.
+boundary. Watch and listen at full speed. Check distinct audible events against
+the picture near the start and end of each segment, reporting unresolved
+alignment where silence or repetition makes measurement inconclusive.
 
 ## Troubleshooting
 
@@ -308,8 +253,8 @@ ffmpeg -y -v error -stats \
  film_v01.mp4
 ```
 
-Result: 271.000004 s total, video and audio durations match to the
-millisecond after 11 crossfades.
+Expected picture duration is 271.000004 s before frame rounding. Verify
+actual timings and sync with Step 5.
 
 ## Reference
 

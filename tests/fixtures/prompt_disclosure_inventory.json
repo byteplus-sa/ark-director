@@ -4,9 +4,9 @@
     {
       "skill": "seedance-prompt",
       "before_lines": 1336,
-      "after_lines": 202,
+      "after_lines": 200,
       "before_bytes": 62913,
-      "entry_bytes": 11654,
+      "entry_bytes": 11578,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,21 +30,22 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22532,
+        "loaded_bytes": 22456,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedance-prompt-25-filipino",
       "before_lines": 1128,
-      "after_lines": 112,
+      "after_lines": 130,
       "before_bytes": 54248,
-      "entry_bytes": 6218,
+      "entry_bytes": 7357,
       "references": [
         ".agents/skills/seedance-prompt-25-filipino/references/audio-first.md",
         ".agents/skills/seedance-prompt-25-filipino/references/delivery-and-register.md",
         ".agents/skills/seedance-prompt-25-filipino/references/dialogue-repairs.md",
         ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/observed-failures.md",
         ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md",
         ".agents/skills/seedance-prompt-25-filipino/references/quick-reference.md",
         ".agents/skills/seedance-prompt-25-filipino/references/vocabulary.md",
@@ -60,21 +61,24 @@
           ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
           ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md"
         ],
-        "loaded_bytes": 12061,
+        "loaded_bytes": 14354,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedream-prompt",
       "before_lines": 689,
-      "after_lines": 139,
+      "after_lines": 154,
       "before_bytes": 31538,
-      "entry_bytes": 7796,
+      "entry_bytes": 8931,
       "references": [
         ".agents/skills/seedream-prompt/references/image-editing.md",
         ".agents/skills/seedream-prompt/references/image-generation.md",
+        ".agents/skills/seedream-prompt/references/layout-and-typography.md",
         ".agents/skills/seedream-prompt/references/photographic-detail.md",
         ".agents/skills/seedream-prompt/references/quick-reference.md",
+        ".agents/skills/seedream-prompt/references/transparent-assets.md",
+        ".agents/skills/seedream-prompt/references/woodblock-print-posters.md",
         ".agents/skills/seedream-prompt/references/worked-examples.md"
       ],
       "retained_section_count": 3,
@@ -86,7 +90,7 @@
           ".agents/skills/seedream-prompt/SKILL.md",
           ".agents/skills/seedream-prompt/references/image-generation.md"
         ],
-        "loaded_bytes": 17543,
+        "loaded_bytes": 21555,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -95,13 +99,14 @@
       "before_lines": 963,
       "after_lines": 271,
       "before_bytes": 41972,
-      "entry_bytes": 16366,
+      "entry_bytes": 16111,
       "references": [
         ".agents/skills/seedream-storyboard/references/context-and-preflight.md",
         ".agents/skills/seedream-storyboard/references/editing-failed-panels.md",
         ".agents/skills/seedream-storyboard/references/generation-and-persistence.md",
         ".agents/skills/seedream-storyboard/references/panel-and-grid-prompts.md",
-        ".agents/skills/seedream-storyboard/references/review-and-selection.md"
+        ".agents/skills/seedream-storyboard/references/review-and-selection.md",
+        ".agents/skills/seedream-storyboard/references/scene-board.md"
       ],
       "retained_section_count": 12,
       "extracted_section_count": 21,
@@ -113,7 +118,7 @@
           ".agents/skills/seedream-storyboard/references/context-and-preflight.md",
           ".agents/skills/seedream-storyboard/references/panel-and-grid-prompts.md"
         ],
-        "loaded_bytes": 38408,
+        "loaded_bytes": 38551,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -122,13 +127,15 @@
       "before_lines": 524,
       "after_lines": 151,
       "before_bytes": 31755,
-      "entry_bytes": 9819,
+      "entry_bytes": 9583,
       "references": [
         ".agents/skills/seed-audio-prompt/references/api-reference.md",
         ".agents/skills/seed-audio-prompt/references/dialogue-and-voices.md",
+        ".agents/skills/seed-audio-prompt/references/preservation-and-timing.md",
         ".agents/skills/seed-audio-prompt/references/references-and-modes.md",
         ".agents/skills/seed-audio-prompt/references/soundscape-arrangement.md",
         ".agents/skills/seed-audio-prompt/references/templates-and-quality.md",
+        ".agents/skills/seed-audio-prompt/references/visual-conversion.md",
         ".agents/skills/seed-audio-prompt/references/worked-examples.md"
       ],
       "retained_section_count": 5,
@@ -141,16 +148,16 @@
           ".agents/skills/seed-audio-prompt/references/references-and-modes.md",
           ".agents/skills/seed-audio-prompt/references/soundscape-arrangement.md"
         ],
-        "loaded_bytes": 23986,
+        "loaded_bytes": 23745,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seed-audio-commercial",
       "before_lines": 487,
-      "after_lines": 350,
+      "after_lines": 344,
       "before_bytes": 21653,
-      "entry_bytes": 16703,
+      "entry_bytes": 16475,
       "references": [
         ".agents/skills/seed-audio-commercial/references/commercial-sound-patterns.md",
         ".agents/skills/seed-audio-commercial/references/worked-examples.md"
@@ -163,17 +170,18 @@
         "files": [
           ".agents/skills/seed-audio-commercial/SKILL.md"
         ],
-        "loaded_bytes": 16703,
+        "loaded_bytes": 16475,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedance-music-video",
       "before_lines": 510,
-      "after_lines": 495,
+      "after_lines": 390,
       "before_bytes": 23387,
-      "entry_bytes": 25685,
+      "entry_bytes": 21096,
       "references": [
+        ".agents/skills/seedance-music-video/references/lyric-timing.md",
         ".agents/skills/seedance-music-video/references/music-repairs.md",
         ".agents/skills/seedance-music-video/references/music-video-recipes.md",
         ".agents/skills/seedance-music-video/references/output-templates.md",
@@ -187,7 +195,7 @@
         "files": [
           ".agents/skills/seedance-music-video/SKILL.md"
         ],
-        "loaded_bytes": 25685,
+        "loaded_bytes": 21096,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },

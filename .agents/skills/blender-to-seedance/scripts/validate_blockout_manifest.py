@@ -21,13 +21,12 @@ class Finding:
 
 
 def finite_number(value: Any) -> float | None:
-    if (
-        not isinstance(value, (int, float))
-        or isinstance(value, bool)
-        or not math.isfinite(value)
-    ):
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
         return None
-    return float(value)
+    try:
+        return float(value) if math.isfinite(value) else None
+    except OverflowError:
+        return None
 
 
 def schema_findings(value: Any) -> list[Finding]:
@@ -44,23 +43,26 @@ def schema_findings(value: Any) -> list[Finding]:
 
 
 def valid_relative_path(value: Any) -> bool:
-    if not isinstance(value, str) or not value.strip() or "\\" in value:
+    if not isinstance(value, str) or not value.strip() or "\\" in value or "\0" in value:
         return False
     path = PurePosixPath(value)
-    return not path.is_absolute() and ".." not in path.parts
+    return bool(path.parts) and not path.is_absolute() and ".." not in path.parts
 
 
 def duplicate_values(items: Any, field: str) -> set[str]:
     if not isinstance(items, list):
         return set()
-    values: list[str] = []
+    seen: set[str] = set()
+    duplicates: set[str] = set()
     for item in items:
         if not isinstance(item, dict):
             continue
         value = item.get(field)
         if isinstance(value, str):
-            values.append(value)
-    return {value for value in values if values.count(value) > 1}
+            if value in seen:
+                duplicates.add(value)
+            seen.add(value)
+    return duplicates
 
 
 def validate_timeline(value: dict[str, Any]) -> list[Finding]:
@@ -73,8 +75,8 @@ def validate_timeline(value: dict[str, Any]) -> list[Finding]:
     frame_start = timeline.get("frame_start")
     frame_end = timeline.get("frame_end")
     duration = finite_number(timeline.get("duration_seconds"))
-    if fps is None or fps_base is None or fps_base <= 0:
-        return findings
+    if fps is None or fps <= 0 or fps_base is None or fps_base <= 0 or duration is None:
+        return [Finding("previz.timeline", "timeline", "FPS, base and duration must be positive finite numbers")]
     effective_fps = fps / fps_base
     if abs(effective_fps - 24.0) > 1e-6:
         findings.append(
@@ -84,13 +86,7 @@ def validate_timeline(value: dict[str, Any]) -> list[Finding]:
                 "The Seedance previz master must have an effective frame rate of 24 fps",
             )
         )
-    if (
-        isinstance(frame_start, int)
-        and not isinstance(frame_start, bool)
-        and isinstance(frame_end, int)
-        and not isinstance(frame_end, bool)
-        and duration is not None
-    ):
+    if isinstance(frame_start, int) and isinstance(frame_end, int) and effective_fps > 0:
         if frame_end < frame_start:
             findings.append(
                 Finding(
@@ -100,8 +96,8 @@ def validate_timeline(value: dict[str, Any]) -> list[Finding]:
                 )
             )
         else:
-            measured = (frame_end - frame_start + 1) / effective_fps
-            if abs(measured - duration) > 0.05:
+            count = finite_number(frame_end - frame_start + 1)
+            if count is None or abs(count / effective_fps - duration) > 0.05:
                 findings.append(
                     Finding(
                         "previz.timeline",
@@ -232,7 +228,7 @@ def validate_cuts(value: dict[str, Any]) -> list[Finding]:
         )
     for position, cut in enumerate(valid_cuts):
         frame = cut.get("frame")
-        if cut.get("camera") not in camera_ids:
+        if not isinstance(cut.get("camera"), str) or cut["camera"] not in camera_ids:
             findings.append(
                 Finding(
                     "blockout.cuts",
@@ -263,14 +259,14 @@ def motion_expectation_error(check: dict[str, Any]) -> str | None:
     if not isinstance(expectation, dict):
         return None
     if check_type == "world_displacement" and not (
-        expectation.get("axis") in {"X", "Y", "Z"}
-        and expectation.get("direction") in {"positive", "negative"}
+        expectation.get("axis") in ("X", "Y", "Z")
+        and expectation.get("direction") in ("positive", "negative")
         and finite_number(expectation.get("minimum_delta")) not in (None, 0.0)
     ):
         return "world_displacement requires axis, direction, and positive minimum_delta"
     if check_type == "distance_trend" and not (
         isinstance(target, str)
-        and expectation.get("trend") in {"decreasing", "increasing", "stable"}
+        and expectation.get("trend") in ("decreasing", "increasing", "stable")
     ):
         return "distance_trend requires target and trend"
     if check_type == "ground_contact" and not (
@@ -325,7 +321,7 @@ def validate_motion(value: dict[str, Any]) -> list[Finding]:
         if not isinstance(check, dict):
             continue
         path = f"motion_checks.{position}"
-        if check.get("subject") not in subject_ids:
+        if not isinstance(check.get("subject"), str) or check["subject"] not in subject_ids:
             findings.append(
                 Finding(
                     "blockout.motion",
@@ -334,7 +330,7 @@ def validate_motion(value: dict[str, Any]) -> list[Finding]:
                 )
             )
         target = check.get("target")
-        if target is not None and target not in subject_ids:
+        if target is not None and (not isinstance(target, str) or target not in subject_ids):
             findings.append(
                 Finding(
                     "blockout.motion",

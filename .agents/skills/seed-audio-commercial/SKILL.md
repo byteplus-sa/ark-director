@@ -1,6 +1,6 @@
 ---
 name: seed-audio-commercial
-description: Compose dramatic, story-driven audio commercial prompts for BytePlus Seed Audio 1.0, then generate and verify them through the workspace transport. Writes full-soundscape T2A prompts (dialogue + music + SFX + ambience in one pass) with a five-act story arc, multi-character voice profiles, and commercial SFX/music patterns; the generation lifecycle (submission, verification, manifests) is a separated stage. Invoke when the user asks to create an audio commercial, radio spot, brand audio ad, dramatic story ad, voice-over commercial, or any multi-character narrative audio spot using Seed Audio.
+description: Write Seed Audio 1.0 prompts for radio spots, voice-over ads and narrative audio commercials. Use for brand stories, multi-character casting, music, SFX and tagline timing.
 ---
 
 # Seed Audio Commercial
@@ -35,14 +35,12 @@ mentioned in prose are relative to this skill directory unless a link says other
 
 ## Submission boundary and failure behavior
 
-The caller owns production authorization, the exact request preflight, and the
-complete hash-bound prompt review. The caller reviews inline by default and
-uses a sub-agent only when the user explicitly requests sub-agent prompt review
-for the project or specific generation. A leaf returns its prompt package without
-loading sibling skills. An explicitly declared orchestrator may coordinate the
-review and submission stages. Missing required inputs remain unresolved; a draft
-or technical success does not establish approval. Preserve optional timing,
-the three-image sampling default where applicable, and the requested delta.
+The caller owns generation authorization, mode-appropriate preflight and
+submission. A prompt-only task ends after composition. For production, check
+the exact request inline. Strict mode or explicit review requests require
+hash-bound prompt review. Honor any required rules in both modes. Delegate
+prompt review only on explicit request for the project or generation.
+Unresolved inputs, drafts and technical success never constitute approval.
 
 ## What this skill produces
 
@@ -91,13 +89,15 @@ flowchart TD
   G[Brief: brand, product, tone, language] --> H[Story arc design]
   H --> P[Prompt composition: T2A full soundscape]
   P --> V[Validate: char count, safety, format]
-  V --> R[prompt-review gate]
+  V --> S{"Authorized generation?"}
+  S -->|No| T["Return prompt"]
+  S -->|Yes| R["Apply configured review and register"]
   R -->|findings| P
   R -->|clean| GEN[Generation stage - transport-owned]
   GEN --> D[Download to shot/scene folder]
   D --> Q[Verify: ffprobe + full decode]
   Q --> M[Update output metadata + manifests]
-  M --> R2[Present for user review]
+  M --> R2["Review under project approval mode"]
 ```
 
 ### Step 1 — Gather the brief
@@ -192,13 +192,13 @@ Check these constraints before handing the prompt to the generation stage:
 |---|---|---|
 | `text_prompt` length | 3,000 characters | Trim redundant descriptions, shorten stage directions |
 | Target duration | 120 seconds max per call | Split into multiple calls and chain via TA2A |
-| Output format | MP3 at 24000 Hz recommended | WAV at 44100 Hz can exceed the 10 MB artifact limit |
+| Output format | MP3 at 24000 Hz recommended | Check long WAV output against any verified storage limit |
 | Non-English dialogue | Content safety filter may reject | See [Multilingual guidance](SKILL.md#multilingual-guidance) |
 | Reference audio | Not needed for T2A | Omit `audio_references` and all `<<TGT_SPKN>>` tags |
 
-**Format recommendation**: Always use `mp3` at `24000` Hz for commercials. A
-100-second WAV at 44100 Hz is ~18 MB and exceeds the 10 MB artifact store limit;
-the same clip as MP3 at 24000 Hz is ~800 KB.
+When a legacy store limits artifact size, prefer MP3 at 24000 Hz if
+compatible with the brief. Confirm the selected transport's actual limits
+and preserve explicit format choices.
 
 ### Step 5 — Generate (generation stage, transport-owned)
 
@@ -206,17 +206,23 @@ Everything in this step belongs to the workspace transport, not to prompt
 composition. Before calling the tool, write the immutable exact prompt snapshot
 beside the planned output and record its SHA-256, ordered references,
 parameters, model, operation ID, request hash, and `submission_status: prepared`
-in `task_ids.json`. Obtain a complete prompt-review result for that exact
-request. Persist each variation as its own operation before submission. Then mark the operation submitting and pass this envelope to `ark_job_submit`:
+in `task_ids.json`. Perform the required preflight and register each
+variation separately. Mark it submitting before the provider call.
+
+On hosted Seed MCP, call `seed_audio_generate` directly in the foreground.
+Check the live schema and use the approved output settings. For example,
 
 ```json
-{"input":{"tool_name":"seed_audio_generate","arguments":{"input":{"text_prompt":"<approved prompt>","output":{"format":"mp3","sample_rate":24000,"subtitle":true,"subtitle_type":"utterance"},"persist":true}}}}
+{"input":{"text_prompt":"<approved prompt>","output":{"format":"mp3","sample_rate":24000,"subtitle":true,"subtitle_type":"utterance"},"persist":false}}
 ```
 
-Use `ark_job_get` with the returned job ID and the advertised polling interval.
-For multiple takes set `variations` on the same creator (1–5) and supply a
-matching `variation_prompts` list only when distinct prompts are authorized.
-Record each successful result and each partial failure independently.
+The direct call returns results, not a pollable job. Only for a legacy
+transport offering `ark_job_submit`, wrap the provider input in its advertised
+job envelope, request persistence where supported, record the job ID and
+poll `ark_job_get` at the advertised interval. For multiple authorized takes
+set `variations` (1–5) and supply one `variation_prompts` entry per take only
+when distinct prompts are authorized. Record successes and errors individually.
+Recover completed artifacts without another generation.
 
 **Timeouts**: a local timeout is not completion evidence. Record any provider
 ID at once, set `submission_status: submission_unknown` when acceptance is
@@ -236,16 +242,16 @@ mitigation strategies.
 
 After generation succeeds:
 
-1. **Save** the audio to the project asset path from the durable artifact the
-   tool returns (set `output_path` on `seed_audio_generate`, or export the
-   artifact with `seed_media_export_artifact`); do not rely on a provider URL,
-   which expires.
+1. **Save** each successful audio result to its project asset path. On
+   hosted MCP, download the temporary URL before expiry. Use a local
+   `output_path` or `seed_media_export_artifact` only where supported and
+   permitted by the selected transport. Keep signed URLs out of manifests.
 2. **Verify with ffprobe** — record duration, format, sample rate, channels,
    bit rate, and file size.
 3. **Full decode check** — run `ffmpeg -v error -i <file> -f null -` to confirm
    no decode errors.
-4. **SHA-256** — compute and record the hash; verify it matches the artifact
-   record.
+4. **SHA-256** — compute and record the hash; compare against the returned
+   artifact hash when supplied.
 5. **Verify the prepared snapshot** — retain the pre-submission prompt file and
    confirm its SHA-256 still matches the request; add output metadata only.
 

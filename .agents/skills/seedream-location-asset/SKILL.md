@@ -1,6 +1,6 @@
 ---
 name: seedream-location-asset
-description: Write structured Seedream prompts for cinematic location assets, reusable environment sheets, day and night lighting-state locks, and same-place environment plates for video restyles. Invoke when the user asks to create a location, interior, exterior, set reference, night version of a location, or establishing still with Seedream.
+description: Write Seedream prompts for reusable location plates, interiors, exteriors, establishing stills or lighting variants. Preserve set geography. Exclude video restyling and character or object sheets.
 ---
 
 # Seedream Location Asset

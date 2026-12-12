@@ -73,9 +73,10 @@ it and includes it in the 4000-character prompt limit. See
 endpoint conversion and reference reordering.
 
 The current MCP uses `seedream_generate_image` for generation and editing;
-the caller submits it through `ark_job_submit`. It exposes neither layer
-decomposition nor rich-text OCR. Its `variations` makes independent calls,
-not a native sequential batch; 5.5 and Pro do not support `max_images` batches.
+the caller uses the advertised operation directly on hosted Seed MCP.
+Use a legacy job wrapper only when advertised. The image operation exposes
+neither layer decomposition nor rich-text OCR. Treat `variations` as independent
+calls. Versions 5.5 and Pro do not support `max_images` batches.
 Do not send provider-only options through an unverified wrapper.
 
 ### Layer decomposition (separate operation)

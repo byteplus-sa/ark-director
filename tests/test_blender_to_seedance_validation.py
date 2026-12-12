@@ -134,6 +134,22 @@ class BlenderToSeedanceValidationTests(unittest.TestCase):
         self.assertIn("blockout.cuts", rules)
         self.assertIn("blockout.motion", rules)
 
+    def test_invalid_timing_returns_findings_instead_of_dividing_or_passing(self):
+        for key, value in (("fps", 0), ("fps_base", float("inf")),
+                           ("duration_seconds", float("nan")), ("fps", 10**400)):
+            with self.subTest(key=key):
+                manifest = copy.deepcopy(self.manifest)
+                manifest["timeline"][key] = value
+                self.assertIn("previz.timeline", self.rule_ids(validation.validate_manifest(manifest)))
+
+    def test_malformed_bindings_and_empty_paths_return_all_affected_rules(self):
+        self.manifest["cuts"][0]["camera"] = []
+        self.manifest["motion_checks"][0]["subject"] = {}
+        self.manifest["motion_checks"][0]["expectation"]["axis"] = []
+        self.manifest["source"]["blend_path"] = "."
+        rules = self.rule_ids(validation.validate_manifest(self.manifest))
+        self.assertTrue({"blockout.schema", "blockout.paths", "blockout.cuts", "blockout.motion"} <= rules)
+
     def test_selected_conditioning_requires_current_hash_and_evidence(self):
         self.manifest["conditioning"] = {
             "control_only": False,

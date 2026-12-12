@@ -6,10 +6,13 @@ before relying on a field.
 
 ## Project
 
-Every submission lives in `projects/<name>/` with `project.md` (frontmatter
-independent `review_mode: default` and `approval_mode: approve_for_me`),
-`task_ids.json` and, once a take
-exists, the Studio project (`studio_project.py sync`). Use `uv run python` for
+For new work, prepare `projects/<name>/` with `project.md` and `task_ids.json`.
+Initialize Studio with `studio_project.py init PROJECT` before registering
+the first operation, including a generated start frame. Run
+`studio_project.py sync PROJECT` once a take exists.
+Preserve the active brief's independent `review_mode` and `approval_mode`.
+For a new brief, apply the current task and [workspace preferences](../../../contracts/workspace-preferences.md)
+before falling back to the [production policy](../../../contracts/production-policy.md). Use `uv run python` for
 the repo scripts. Local state follows the repo naming contract: prompt snapshot
 `prompt_<stem>.md` beside the output, `<stem>.mp4` for the take.
 
@@ -17,8 +20,8 @@ the repo scripts. Local state follows the repo naming contract: prompt snapshot
 
 | Need | How |
 | --- | --- |
-| Photo as `first_frame`, `last_frame` or `reference_image` | `ark_job_submit` with `tool_name: "media_upload"`, `arguments.input: {media_type, mime_type, file_path, key_prefix, expires_in_seconds}`. The result URL is a signed, expiring transport value: pass it into the request, never write it to a file or a message |
-| Missing start frame (giant frame, destination image, water wall, palm-up frame) | `seedream_generate_image` through `ark_job_submit`, the user's photo as `@Image 1` bound for identity only, size matching the target ratio. Do not pass `output_path` through the job |
+| Photo as `first_frame`, `last_frame` or `reference_image` | Use a supported image input. Where `media_upload` is available and can read the file, follow its schema for media type, MIME type, path, storage scope and expiry. The result URL is a signed, expiring transport value: pass it into the request, never write it to a file or a message |
+| Missing start frame (giant frame, destination image, water wall, palm-up frame) | `seedream_generate_image` via the selected transport, the user's photo as `@Image 1` bound for identity only, size matching the target ratio. Do not pass `output_path` through the job |
 | Source clip for `v2v-restyle` | Follow the video-to-video inputs contract and `seed-genjutsu` (restyle mode); preserve source audio and use selected identity references where applicable |
 
 A generated or edited image is not usable as a reference until it is saved
@@ -69,7 +72,7 @@ candidate/final sanity records for the existing decision writer.
 The following detailed checklist applies to strict review; the native Draft
 parameters apply in both modes. Explicit `--required-rule` values require genuine matching
 review evidence in either mode; a supplied failing or stale report always blocks.
-Review is bound to the request hash, so the order is hash first.
+Review is bound to the exact request hash, so compute it first.
 
 1. Write the prompt to its snapshot path and resolve capability evidence into
    `capabilities/<name>.json` (model, source, `verified_at`, parameter schemas,
@@ -122,13 +125,13 @@ Review is bound to the request hash, so the order is hash first.
 
 ### Start frames are operations too
 
-A Seedream start frame (giant frame, destination image, water wall, palm-up
-frame) follows the same sequence: prompt snapshot, hash, mode-appropriate preflight, registry entry
-(`--model dola-seedream-5-0-pro-260628 --operation generate`, the user's photo
-as a `reference_image` bound as `@Image 1`), submission, local copy, hash, an
-inspection record and an approval decision. One sample is enough for a start
-frame; record that choice and offer three samples when the user wants
-alternatives. Only an approved start frame may be passed to Seedance.
+For a missing start frame, freeze the prompt, hash inputs, run the
+applicable review and register the operation. Use
+`--model dola-seedream-5-5-261028 --operation generate` for the workspace
+default, preserving explicit pins. Bind the user's photo as `@Image 1`
+in the `reference_image` role. Honor the requested count, otherwise use one
+sample in default mode and three in strict mode. Save, hash and inspect
+results locally. Only an approved start frame may be passed to Seedance.
 
 ## Submit a draft
 
@@ -136,34 +139,36 @@ This path applies in both review modes. New Seedance 2.5 generations require
 native Draft before selected promotion. The state transitions,
 provider-ID persistence, polling and reconciliation below apply in either mode.
 
-Move the operation to `submitting` before the call
-(`operation_store.transition_operation`), then:
+Move the registered operation to `submitting` before the call
+(`operation_store.transition_operation`). On hosted Seed MCP call
+`seedance_create_task` directly. For example, the first frame locks ratio.
 
 ```text
-ark_job_submit {input: {tool_name: "seedance_create_task",
-  arguments: {input: {prompt, images: [{kind: "url", role: "first_frame", url}],
-    resolution: "480p", duration, ratio?, generate_audio, watermark: false,
-    draft: true}}}}
+{input: {model: selected_exact_model, prompt,
+  images: [{kind: "url", role: "first_frame", url}],
+  resolution: "480p", duration, generate_audio, watermark: false, draft: true}}
 ```
 
-- The job result carries the provider task ID (`cgt-...`). **Wait for the job to
-  finish and register that ID**; the provider ID is write-once, so do not store
-  the Ark job ID in its place. Keep the Ark job ID in `extensions.ark_job_id`.
-- A draft is a normal 480p billing; the model has no `camera_fixed` or seed
-  field. Express a locked camera in the prompt.
-- Poll with `ark_job_submit {input: {tool_name: "gen_task_get", arguments: {input:
-  {task_ids: [provider_task_id], persist_output: true}}}}`. After a timeout keep the ID and resume
-  the same task.
+- Use `ark_job_submit` only on an advertised legacy job route. Save the
+  wrapper ID in `extensions.ark_job_id` and retrieve its result with
+  `ark_job_get`. Never substitute that ID for the write-once provider ID.
+- Persist every accepted provider ID immediately before polling.
+  Poll `gen_task_get` with `task_ids: [provider_task_id]` and
+  `persist_output: false` for hosted MCP. Resume known IDs after timeouts.
+  Use `persist_output: true` only when supported by the transport.
+- Express a locked camera in the prompt. Confirm supported fields and
+  report actual usage separately from estimates.
 - Two images use roles `first_frame` and `last_frame` and no `ratio`; the first
   frame locks it.
 - Never resubmit after an ambiguous timeout; reconcile first.
 
 ## Persist and inspect
 
-The persisted video lives under `.artifacts/<id[:2]>/<artifact_id>.mp4`
-(`seed_media_export_artifact` with a destination is disabled unless output roots
-are configured). Copy it to the take path, check SHA-256 against the artifact
-record, and read stream properties with `ffprobe`. Record artifact ID, bytes,
+Download a successful hosted result before URL expiry. For a local store,
+use the returned artifact or supported `seed_media_export_artifact` route
+within allowed output roots. Verify the saved take and compare hashes when
+available. Retry persistence without regenerating. Read stream properties
+with `ffprobe`. Record any artifact ID, bytes,
 SHA-256, duration, resolution, whether an audio stream exists, and the usage
 tokens (estimated cost stays separate from confirmed billing).
 
@@ -177,11 +182,10 @@ ffmpeg -v error -ss 3.6 -i take.mp4 -frames:v 1 count_check.png
 Default mode uses actual playback and brief-focused sanity; strict mode checks
 each QA item of the recipe. Sheets support but do not replace temporal
 inspection or actual listening. Count people and copies on a
-full-size frame at the timestamp the recipe names. For a native-audio take,
-extract the track (`-vn -ac 1 -ar 16000`), upload it with `media_upload` and ask
-`seed_audio_understand` what is audible; treat the answer as a flag for a human
-listen, not proof. Check for music, singing and speech even though the prompt
-forbade them.
+full-size frame at the timestamp the recipe names. Listen to the native track for
+music, singing and speech. Use authorized playback or an approved local
+analysis copy. Where available and authorized, `seed_audio_understand`
+can flag moments for human listening. Report any unverified audio.
 
 ## Decide and promote
 

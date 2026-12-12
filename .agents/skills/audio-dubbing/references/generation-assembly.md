@@ -8,10 +8,15 @@ Resolve the current Seed Audio tool schema and supported limits before submissio
 text_prompt: the exact reviewed prompt string
 audio_references: [{kind: "url", url: "...", mime_type: "audio/mpeg"}]
 output: {format: "wav", sample_rate: 44100}
-persist: true
+persist: false
 ```
 
-Before calling the generation tool, save the exact prompt snapshot beside its planned output and record prompt hash, reference paths/hashes/order, parameters, transport, and local operation ID. Record that operation in the existing project task registry; do not create a second registry. The caller completes the workspace prompt-review gate before spending credits.
+Hosted Seed MCP returns results directly. Download successful items before
+expiry. Use `persist: true` only on a transport with supported storage.
+
+Complete the [preflight and registration steps](../SKILL.md#procedure-and-gates).
+Record prompt and reference hashes, paths and order, parameters, transport
+and operation ID in the existing project registry.
 
 Save every returned request/task/artifact ID immediately. A timeout with a known provider ID resumes polling that ID. A timeout or broken response without an ID is `submission_unknown`: reconcile provider state from the operation evidence; never automatically submit again or change transports. MCP-to-CLI fallback is permitted before submission, or after a verified terminal failure with a separately authorized new operation. A completed generation whose download failed needs another download, not another generation.
 
@@ -34,7 +39,7 @@ scripts/mix_segments.sh 68.074671 final.wav \
 
 The helper accepts literal filenames, including spaces, quotes, colons, and shell metacharacters. Quote each whole `file:offset_ms` argument in the invoking shell; the final colon separates the offset. Durations must be positive finite decimal seconds. Offsets must be nonnegative finite decimal milliseconds before the target end. Scientific notation and filter expressions are rejected.
 
-It uses explicit process arguments, `adelay` on every input channel, and `amix normalize=0:dropout_transition=0`. This preserves input levels through overlap rather than changing gain as inputs end. Overlapping speech can still double, phase, or clip: listen to each seam and choose nonduplicated dialogue boundaries or an intentional crossfade when needed. The helper is a timing assembly tool, not a semantic seam repairer.
+It uses explicit process arguments, `adelay` on every input channel, and `amix normalize=0:dropout_transition=0`. This preserves input levels through overlap rather than changing gain as inputs end. Overlapping speech can still double, phase, or clip: listen to each seam and choose nonduplicated dialogue boundaries. Apply a crossfade only if authorized. The helper is a timing assembly tool, not a semantic seam repairer.
 
 Output is stereo PCM WAV at 44.1kHz, padded or trimmed to the target duration. The helper probes and decodes its owned temporary output and requires duration accuracy within one output sample before replacing the destination. Existing output remains untouched if rendering or validation fails. Concurrent calls use separate scratch directories; choose distinct final output paths for independent takes.
 
@@ -62,4 +67,4 @@ The copied video frames retain their original mouth movements. Check dialogue ti
 | Output decode or duration validation fails | Retain evidence and prior output; investigate source timing/codecs |
 | Provider outcome is unknown | Reconcile the existing operation; do not submit a duplicate |
 
-These helpers validate technical media properties. User review is still needed for voice identity, pronunciation, complete dialogue, and acceptable seams.
+These helpers validate technical media properties. Verify voice identity, pronunciation, complete dialogue and seams by listening. Apply the project approval mode and honor explicit user locks.

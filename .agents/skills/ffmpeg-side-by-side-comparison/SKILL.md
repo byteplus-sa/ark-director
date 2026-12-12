@@ -1,16 +1,9 @@
 ---
 name: ffmpeg-side-by-side-comparison
-description: >
-  Assemble two or more videos into a single side-by-side (or N-up) comparison
-  clip with FFmpeg — before/after, A/B, or a review grid. Handles uniform
-  scaling, pixel-aspect alignment, duration sync, optional labels, and audio.
-  Use whenever the user wants a before-and-after split screen, an A/B
-  comparison of two takes or versions, a compare or review grid, a
-  side-by-side demo, or asks to put clip X and clip Y next to each other —
-  even if they never say "side-by-side". For chronological assembly with
-  crossfades, consider `ffmpeg-scene-transitions`; this skill places clips
-  simultaneously (or staggered one-at-a-time with a frozen second half).
-  Complements the `ffmpeg` skill.
+description: >-
+  Build an FFmpeg before/after split screen, A/B comparison or labeled N-up
+  video grid. Use for simultaneous or staggered comparisons, not chronological
+  scene assembly.
 ---
 
 # FFmpeg Side-by-Side Comparison
@@ -18,6 +11,11 @@ description: >
 Build a single comparison video from two or more source clips. The canonical
 use is **before/after**: two versions of the same shot, placed left and right
 in one frame, so a viewer can compare them at the same moment in time.
+
+Use fresh output paths. The core recipes stream-copy the selected soundtrack
+if present and preserve its independent tail. If the codec is incompatible,
+choose a compatible container or obtain scope for a transcode. Trimming,
+mixing, resampling or normalizing sound requires explicit authorization.
 
 ## Core recipe (2-up before/after)
 
@@ -29,9 +27,8 @@ ffmpeg -y \
   -filter_complex \
     "[0:v]${tile}[a]; \
      [1:v]${tile}[b]; \
-     [a][b]hstack[v]; \
-     [1:a]anull[aud]" \
-  -map "[v]" -map "[aud]" -c:v libx264 -crf 23 -preset fast \
+     [a][b]hstack[v]" \
+  -map "[v]" -map "1:a:0?" -c:a copy -c:v libx264 -crf 23 -preset fast \
   compare.mp4
 ```
 
@@ -67,7 +64,7 @@ closest to a landscape ratio:
 
 | N | Layout | Canvas ratio | Example resolution |
 |---|---|---|---|
-| 2 | 1×2 side-by-side | 32:9 | 2560×720 |
+| 2 | 2×1 side-by-side | 32:9 | 2560×720 |
 | 4 | 2×2 | 16:9 | 2560×1440 |
 | 6 | **3×2** | **8:3** | **2880×1080** |
 | 8 | 4×2 | 32:9 | 3840×1080 |
@@ -119,14 +116,13 @@ ffmpeg -y -v error \
 [v0l][v1l][v2l]hstack=inputs=3[r1];\
 [v3l][v4l][v5l]hstack=inputs=3[r2];\
 [r1][r2]vstack=inputs=2[v]" \
-  -map "[v]" -map 0:a -c:v libx264 -crf 20 -preset medium -c:a aac -b:a 192k -movflags +faststart \
+  -map "[v]" -map "0:a:0?" -c:v libx264 -crf 20 -preset medium -c:a copy -movflags +faststart \
   grid.mp4
 ```
 
 Notes:
 - Each cell stays native 16:9 with no distortion — just scaled down.
-- `-map 0:a` keeps one shared audio track (the first input's) so the whole
-  grid plays in sync; mute with `-an` if a silent comparison is wanted.
+- `-map "0:a:0?"` keeps the first input’s first audio track when present; mute with `-an` if a silent comparison is wanted.
 - Label only when the cells are not self-evident; skip the PIL/label steps for
   an unlabeled grid.
 
@@ -141,9 +137,8 @@ ffmpeg -y \
      [1:v]${tile}[b]; \
      [2:v]${tile}[c]; \
      [3:v]${tile}[d]; \
-     [a][b][c][d]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0[v]; \
-     [3:a]anull[aud]" \
-  -map "[v]" -map "[aud]" -c:v libx264 -crf 23 -preset fast \
+     [a][b][c][d]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0[v]" \
+  -map "[v]" -map "3:a:0?" -c:a copy -c:v libx264 -crf 23 -preset fast \
   grid.mp4
 ```
 
@@ -160,7 +155,7 @@ libfreetype and many builds omit it.
 
 **`drawtext` variant (requires libfreetype):** this follows documented filter
 syntax; on builds without libfreetype it will not run, so the PIL `overlay`
-variant below is the always-available path.
+variant below requires Pillow.
 
 ```bash
 tile="scale='max(2,trunc(min(640,360*dar)/2)*2)':'max(2,trunc(min(360,640/dar)/2)*2)',setsar=1,pad=640:360:(ow-iw)/2:(oh-ih)/2"
@@ -169,19 +164,17 @@ ffmpeg -y \
   -filter_complex \
     "[0:v]${tile},drawtext=text='BEFORE':x=10:y=10:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=8[a]; \
      [1:v]${tile},drawtext=text='AFTER':x=10:y=10:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.5[b]; \
-     [a][b]hstack[v]; \
-     [1:a]anull[aud]" \
-  -map "[v]" -map "[aud]" -c:v libx264 -crf 23 -preset fast \
+     [a][b]hstack[v]" \
+  -map "[v]" -map "1:a:0?" -c:a copy -c:v libx264 -crf 23 -preset fast \
   compare_labeled.mp4
 ```
 
 - If `drawtext` cannot find a font, pass one explicitly:
   `drawtext=fontfile=/path/to/font.ttf:...` (path varies by platform). A colon inside the label text must be escaped as `\:`.
 
-**Overlay variant (no libfreetype needed, always available):** generate label
-PNGs with Python PIL (requires `pip install pillow` if not present), then
-`overlay` them onto the stacked canvas. Note PIL's default bitmap font is small
-(≈8px); for larger labels set a font via `ImageFont.truetype`:
+**Overlay variant.** When Pillow is available, generate label PNGs in an
+owned scratch directory. For larger labels, select a readable font with
+`ImageFont.truetype`. Otherwise use existing label PNGs or omit optional labels.
 
 ```python
 from PIL import Image, ImageDraw
@@ -202,9 +195,8 @@ ffmpeg -y \
      [1:v]${tile}[b]; \
      [a][b]hstack[v]; \
      [v][2:v]overlay=10:10[vl]; \
-     [vl][3:v]overlay=650:10[v]; \
-     [1:a]anull[aud]" \
-  -map "[v]" -map "[aud]" -c:v libx264 -crf 23 -preset fast \
+     [vl][3:v]overlay=650:10[v]" \
+  -map "[v]" -map "1:a:0?" -c:a copy -c:v libx264 -crf 23 -preset fast \
   compare_labeled.mp4
 ```
 
@@ -228,12 +220,12 @@ tile’s padding filter so both halves advance frame-for-frame.
 
 ## Audio
 
-By default the comparison **keeps the AFTER clip's audio** — the final (last)
-input, so you hear the finished result while the before half is visual only.
-The core recipe already maps `[1:a]` (the after stream). To pick a different
-source, swap the index (`[0:a]` keeps the BEFORE soundtrack); to hear both
-combined, use `amix` (below); to mute entirely, drop the `[aud]` lines and the
-`-map "[aud]"`, and pass `-an`.
+The core recipe maps the first audio stream from AFTER with
+`-map "1:a:0?" -c:a copy`. The optional map keeps a silent AFTER silent
+without substituting BEFORE. Use `"0:a:0?"` to select BEFORE instead.
+For an intentionally silent review copy remove the audio map and pass
+`-an`. Use the following example only for a requested blend with both
+tracks present, level normalization and audio ending at the shorter track.
 
 ```bash
 # BEFORE + AFTER audio mixed together
@@ -249,11 +241,8 @@ ffmpeg -y \
   compare_mixed.mp4
 ```
 
-Notes:
-- `[0:a]` / `[1:a]` assume the source carries an audio stream. If a clip is
-  silent (common for blockout or proxy takes), drop the audio mapping and pass
-  `-an` — do not guess a stream that is not there.
-- `amix` normalizes by default. Two equal, in-phase tracks retain their level. Disabling normalization sums amplitudes and can clip.
+This example sets `normalize=1`. Turning off normalization adds amplitudes
+and can clip. Inspect levels and listen to the result.
 
 ## Staggered side-by-side (one plays at a time)
 
@@ -293,8 +282,10 @@ How it works:
   the halves are visually identical and the story is "watch the original, then
   the edited version" — with the other half visibly paused.
 
-Trim both inputs to the same `D` with `-t` so `tpad` produces equal-length
-halves only when that trim is authorized. By default `hstack` holds the shorter input’s final frame until the longer stream ends. Set `shortest=1` only when that shortened duration is intended.
+The staggered recipe assumes both tracks exist for the full selected window.
+Use it only for an approved cut to `D`, resampling and concatenation.
+For simultaneous comparisons `hstack` holds the shorter picture by default.
+Use `shortest=1` only for intentional shortening and check audio independently.
 
 ## Quality / size knobs
 
@@ -304,26 +295,6 @@ halves only when that trim is authorized. By default `hstack` holds the shorter 
 - Match the deliverable: review proxy → `640:360` / `720p`; presentation →
   scale to `960:540` or `1280:720` halves and `-crf 18`.
 
-## Worked example
-
-```bash
-# BEFORE — original render; AFTER — edited render (audio retained)
-tile="scale='max(2,trunc(min(640,360*dar)/2)*2)':'max(2,trunc(min(360,640/dar)/2)*2)',setsar=1,pad=640:360:(ow-iw)/2:(oh-ih)/2"
-ffmpeg -y \
-  -i before.mp4 \
-  -i after.mp4 \
-  -filter_complex \
-    "[0:v]${tile}[a]; \
-     [1:v]${tile}[b]; \
-     [a][b]hstack[v]; \
-     [1:a]anull[aud]" \
-  -map "[v]" -map "[aud]" -c:v libx264 -crf 23 -preset fast -t 30 \
-  compare_before_after.mp4
-```
-
-Both sources were already 1280x720 / 30s, so `-t 30` just caps the length; the
-output is 1280x360 with the AFTER clip's audio.
-
 ## Self-check
 
 1. Every tile preserves the input display aspect, uses square pixels and fills
@@ -332,9 +303,8 @@ output is 1280x360 with the AFTER clip's audio.
 3. The target duration is explicit when lengths differ (`-t`, `-shortest`, or
    `tpad`); no silent truncation surprises.
 4. Frame rates are synced (`fps=` filter) when inputs differ.
-5. Audio keeps the AFTER clip's track by default (`[1:a]`, the last input);
-   `-an` is used only when a source is silent or a silent review proxy is
-   wanted.
+5. Confirm the selected soundtrack (AFTER by default) or intentional
+   silence. Inspect the actual streams and any independent audio tail.
 6. Output codec is `libx264` (or requested), `crf` tuned to the deliverable.
 7. The output was decoded (`ffmpeg -v error -i out.mp4 -f null -`) and
    inspected for seam alignment before shipping.

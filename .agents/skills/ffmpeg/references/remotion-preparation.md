@@ -1,5 +1,7 @@
 # Remotion-Specific Patterns
 
+Use audio changes and silent outputs only when specifically requested.
+
 ### Video Speed Adjustment for Remotion
 
 **When to use FFmpeg vs Remotion `playbackRate`:**
@@ -9,7 +11,7 @@
 | Constant speed (1.5x, 2x) | Either works | ✅ Simpler |
 | Extreme speeds (>4x or <0.25x) | ✅ More reliable | May have issues |
 | Variable speed (accelerate over time) | ✅ Pre-process | Complex workaround needed |
-| Need perfect audio sync | ✅ Guaranteed | Usually fine |
+| Audio sync matters | Measure and listen after retiming | Check the rendered output |
 | Demo needs to fit voiceover timing | ✅ Pre-calculate | Runtime adjustment |
 
 **Remotion limitation:** `playbackRate` must be constant. Dynamic interpolation like `playbackRate={interpolate(frame, [0, 100], [1, 5])}` won't work correctly because Remotion evaluates frames independently.
@@ -17,7 +19,7 @@
 ```bash
 # Speed up demo to fit a scene (e.g., 60s demo into 20s = 3x speed)
 ffmpeg -i demo-raw.mp4 \
-  -filter_complex "[0:v]setpts=0.333*PTS[v];[0:a]atempo=3.0[a]" \
+  -filter_complex "[0:v]setpts=PTS/3[v];[0:a]atempo=1.5,atempo=2.0[a]" \
   -map "[v]" -map "[a]" \
   public/demos/demo-fast.mp4
 
@@ -36,10 +38,11 @@ ffmpeg -i long-demo.mp4 -filter:v "setpts=0.1*PTS" -an public/demos/timelapse.mp
 
 **Calculate speed factor:**
 - To fit X seconds of video into Y seconds of scene: `speed = X / Y`
-- setpts multiplier = `1 / speed` (e.g., 3x speed = setpts=0.333*PTS)
-- atempo value = `speed` (e.g., 3x speed = atempo=3.0)
+- setpts multiplier = `1 / speed` (e.g., 3x speed = setpts=PTS/3)
+- atempo value = `speed` (e.g., 3x speed = atempo=1.5,atempo=2.0)
 
-**Extreme speed (>2x audio):** Chain atempo filters (each limited to 0.5-2.0 range):
+**Above 2x**, chain factors between 0.5 and 2 to avoid skipping samples.
+Their product is the target speed.
 ```bash
 # 4x speed audio
 -filter_complex "[0:a]atempo=2.0,atempo=2.0[a]"

@@ -4,14 +4,18 @@ For a requested voice clone, use the selected reference in the form the audio op
 
 ## Isolate the voice
 
-1. `media_upload` the reference video (`media_type: video`, TTL ≥ 3600s; VOD
-   fetches asynchronously).
-2. `ark_job_submit` → `vod_separate_audio` with `video_url`, `scene: "Audio"`,
-   `output_format: "wav"`.
-3. Poll by submitting `vod_get_audio_separation` through `ark_job_submit`
-   (`persist_output: true` needs background execution), then read it with
-   `ark_job_get`. Download the `voice` track to
-   `references/ref_voice-isolated.wav` and check that its SHA-256 matches
+Check that the selected connection supports upload and VOD separation.
+If unavailable, use an authorized isolated clip or report the missing
+capability. Do not assume that a generation connection includes VOD.
+
+1. Where available, use `media_upload` with `media_type: video` and TTL
+   of at least 3600s for asynchronous fetching.
+2. Call `vod_separate_audio` with `video_url`, `scene: "Audio"` and
+   `output_format: "wav"`. Save the returned task ID immediately.
+3. Poll `vod_get_audio_separation` by that ID. Use a legacy
+   `ark_job_submit` / `ark_job_get` wrapper only where the connected
+   schema offers it and requires it for persistence. Download the `voice`
+   track to `references/ref_voice-isolated.wav` and check SHA-256 against
    the persisted artifact.
 
 ## Cut the clip
@@ -45,7 +49,8 @@ Put the full new script in the `{}` dialogue block and state the language
 
 ## QA
 
-- Run `speech_to_text` on the generated take and diff it against the script.
+- Compare the take with the approved script. Use authorized ASR when
+  available and verify by listening. Report unresolved words.
   No words from the reference clip may appear.
 - Compare median pitch as a rough check (e.g. with a `librosa`/`parselmouth`
   one-off). A human listen is still required, so say so in the take report.

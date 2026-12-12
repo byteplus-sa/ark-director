@@ -29,4 +29,5 @@ observations and approvals with the current production, not in this skill.
   the Ark job ID.
 - `camera_fixed` and a seed are not exposed by `seedance_create_task`.
 - `seed_media_export_artifact` with a destination path is disabled without
-  configured output roots; copy from the artifact store path.
+  configured output roots. Use a verified local store when available or
+  download the hosted result before expiry.

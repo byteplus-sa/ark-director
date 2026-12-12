@@ -71,7 +71,7 @@ Record `sha256`, `duration_s`, `fps` (evaluate `r_frame_rate`), `width`,
 `height`, and `audio` (true when any stream has `codec_type` `audio`).
 
 For the `seed_understand` input, prefer a public HTTPS URL the provider can
-fetch as video. Otherwise call `media_upload` with `media_type: "video"`, the
+fetch as video. Otherwise, where available, call `media_upload` with `media_type: "video"`, the
 file's `mime_type` (for example `video/mp4`), and an absolute `file_path`;
 reuse an existing `ref_cache.json` entry for the same hash and storage scope.
 If only a URL was supplied, download it locally first so it can be hashed and
@@ -79,10 +79,11 @@ probed. Page or platform links are not video inputs.
 
 ### 2. Understanding pass
 
-Submit `seed_understand` through `ark_job_submit` (it requires background
-execution) with the fixed question set as `prompt`, the clip in `videos` as
-`{"kind": "url", "url": ...}`, `reasoning_effort: "high"`,
-and a low `temperature`. Poll `ark_job_get` no faster than `poll_after_ms`.
+Submit `seed_understand` only when available, with the fixed question set as `prompt` and the clip
+in `videos` as `{"kind": "url", "url": ...}`. Use `reasoning_effort: "high"`
+and low `temperature` only if supported. If the tool is absent, follow
+the permitted inspection route or report the gap. On a legacy connection
+requiring `ark_job_submit`, poll `ark_job_get` no faster than `poll_after_ms`.
 Save the exact prompt and raw answer to `subject_map_understand.md`. Long
 clips and uncertain timestamps follow the reference.
 
@@ -133,8 +134,8 @@ from further frame inspection, never from guessing; record each in its
 
 - This mode submits only analysis calls. It never submits generation, and it
   does not decide what to change; consumers add dispositions later.
-- If `seed_understand` fails or times out, reconcile the existing job with
-  `ark_job_get` before resubmitting. Never retry with a shorter prompt to work
+- If `seed_understand` fails or times out, reconcile the original request
+  using its available IDs before retrying. Never retry with a shorter prompt to work
   around a client timeout.
 - If the provider refuses the clip, record the refusal and stop. Do not crop,
   blur, or re-encode the source to get past a moderation decision.

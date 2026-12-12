@@ -23,7 +23,7 @@ The max-duration, count, and explicit-cut strategies are mutually exclusive. Dur
 
 ## Limits and encoded media
 
-The existing Seed Audio reference workflow uses **at most 30 seconds and 10,000,000 bytes per encoded clip**, with up to three reference clips per request. Some Seed Audio versions also enforce a **minimum of about 2 seconds** per reference clip and allow more clips; this helper does not check the minimum, so inspect the manifest durations of short final segments before uploading. Confirm the current provider/tool requirements before uploading.
+The existing Seed Audio reference workflow uses **at most 30 seconds and 10,000,000 bytes per encoded clip**, with up to three reference clips per request. The helper enforces neither minimum duration nor request count. Verify the selected operation’s limits and inspect short final segments in the manifest before upload.
 
 `--reference` enforces those per-clip limits in every strategy. A maximum of 30 seconds or less also enables reference-size checks, matching the established `-m 30` upload-preparation workflow. A generic explicit/count split may create longer clips; it reports reference-limit warnings without changing the requested cut.
 
@@ -58,7 +58,9 @@ Quote paths in the calling shell. Files are passed as literal process arguments 
 
 ## Subtitle boundaries
 
-For explicit/count cuts, a cut inside a subtitle moves to the nearest safe cue edge. Overlapping cues are treated together so snapping cannot cut a second overlapping speaker. Collapsed, reordered, or out-of-range cuts fail clearly.
+Use UTF-8 SRT with a blank line between cues. Convert VTT first. Keep the
+subtitle path separate from the output clips and `manifest.txt`. For explicit
+or count-based cuts, a boundary inside a subtitle moves to the nearest safe cue edge. Overlapping cues are treated together so snapping cannot cut a second overlapping speaker. Collapsed, reordered, or out-of-range cuts fail clearly.
 
 For automatic max-duration splitting, choose the latest safe cue edge that fits the budget. An overlap start inside a cue moves earlier to preserve the full cue; that extra overlap must still fit the cap. If a cue cannot fit with the requested overlap and codec padding, reduce overlap or revise the source/subtitle segmentation. Do not silently cut a line or exceed the limit.
 

@@ -1,6 +1,6 @@
 ---
 name: seedream-storyboard
-description: Create, revise, and optionally generate production-ready cinematic storyboards—from one hero panel with alternatives to a multi-panel continuity sequence—with BytePlus Seedream. Supports two delivery modes — single-image grid (one image containing all panels, default) and separate images (one image per panel). Boards are planning and review artifacts, never Seedance references. Use whenever the user asks for storyboards, shot boards, continuity boards, storyboard frames, visual sequences, previsualization, scene panels, or image planning for film, advertising, animation, games, or AI video.
+description: Write or revise Seedream storyboard prompts for panels, shot sequences, continuity boards and previsualization. Default to one grid or use separate images on request. Exclude assembling existing panels.
 ---
 
 # Seedream Storyboard

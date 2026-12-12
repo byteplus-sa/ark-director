@@ -9,26 +9,12 @@ description: Blender 5.x scene setup, render engines (Cycles/EEVEE), output form
 
 This skill provides expert guidance for Blender 5.x scene setup, render configuration, output pipelines, file import/export, linking/appending, viewport settings, and project-level Python automation. The reference files contain the complete settings catalog and Python API patterns.
 
-## MCP-First Approach
+## Blender session
 
-Prefer the **connected workspace Blender MCP adapter** for changing render
-settings, importing files, configuring color management, and starting renders
-in a running Blender session. Its tools may differ from the upstream Blender
-Lab bundle. Fall back to emitting Python scripts only when the MCP server is not
-connected.
-
-**Detection:** at session start, look for tools prefixed `blender_` (e.g. `blender_execute_blender_code`, `blender_get_scene_info`, `blender_get_object_info`, `blender_get_viewport_screenshot`). If any are present, MCP is available.
-
-**Tools used by this skill:**
-
-- `blender_execute_blender_code` — run `bpy` Python in the live session (primary action)
-- `blender_get_scene_info`, `blender_get_object_info` — inspect scene/object state before mutating
-- `blender_get_viewport_screenshot` — verify visual results
-- Blender API docs are confirmed via a docs lookup tool (e.g. Context7); the connected Blender server does not expose the vendored `search_api_docs` tool
-
-**Workflow:** inspect with `blender_get_scene_info` / `blender_get_object_info` → mutate via `blender_execute_blender_code` → verify with `blender_get_viewport_screenshot`. Keep code blocks small and idempotent so failures are easy to localize.
-
-Setup: see [docs/blender-mcp-setup.md](../../contracts/blender-mcp-setup.md).
+Use the [workspace Blender adapter](../../contracts/blender-mcp-setup.md)
+for tool discovery, version checks and verification. Inspect the scene first,
+make small, repeatable changes and verify the result. Without a connection,
+return a self-contained `bpy` script and identify untested steps.
 
 ## Task Decision Tree
 
@@ -140,7 +126,8 @@ render = bpy.context.scene.render
 render.filepath = "//output/render_"  # // = relative to .blend file
 
 # Image format
-# Image format
+if hasattr(render.image_settings, 'media_type'):
+    render.image_settings.media_type = 'IMAGE'
 render.image_settings.file_format = 'PNG'  # PNG, JPEG, OPEN_EXR, OPEN_EXR_MULTILAYER, TIFF, BMP, HDR, FFMPEG, AVIF (5.1)
 render.image_settings.color_mode = 'RGBA'  # BW, RGB, RGBA
 render.image_settings.color_depth = '16'   # 8, 16 (PNG/TIFF), 16/32 (EXR)
@@ -152,6 +139,8 @@ render.image_settings.exr_codec = 'DWAA'  # NONE, PXR24, ZIP, PIZ, RLE, ZIPS, DW
 render.image_settings.color_depth = '32'
 
 # Video (FFmpeg)
+if hasattr(render.image_settings, 'media_type'):
+    render.image_settings.media_type = 'VIDEO'
 render.image_settings.file_format = 'FFMPEG'
 render.ffmpeg.format = 'MPEG4'        # MPEG4, MKV, WEBM, AVI, QUICKTIME
 render.ffmpeg.codec = 'H264'          # H264, MPEG4, WEBM, PNG, HUFFYUV, DNXHD, FFV1
@@ -165,8 +154,9 @@ render.ffmpeg.audio_codec = 'AAC'     # NONE, AAC, AC3, FLAC, MP2, MP3, OPUS, PC
 3. Better compression ratios than DWAA/DWAB for multi-layer EXR output
 
 ### Video Custom CRF (5.1)
-1. FFmpeg `constant_rate_factor` now supports integer values for finer control
-2. Example: `render.ffmpeg.constant_rate_factor = 'HIGH'` or set numeric CRF directly
+Check the live RNA type of `render.ffmpeg.constant_rate_factor`. For an
+enum use an advertised value such as `'HIGH'`. Use a numeric CRF only when
+the installed version exposes a compatible numeric control.
 
 # AVIF format (new in 5.1)
 render.image_settings.file_format = 'AVIF'

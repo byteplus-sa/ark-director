@@ -10,7 +10,7 @@ content for it.
 
 ```text
 ACTIVE REFERENCES
-@Video 1 = <previz role: blocking master, 30s, frame-aligned>. It defines the
+@Video 1 = <previz role: blocking master, measured duration, frame-aligned>. It defines the
 ENTIRE camera path, cut timing, blocking, and the position/role of every figure.
 It is the SOLE authority for motion and placement. Do NOT take material,
 texture, color, lighting, or set design from it.
@@ -27,19 +27,16 @@ placement, @Video 1 wins. Re-dress, never re-imagine: no added, dropped, merged,
 or re-timed shots.
 
 DUMMY MAPPING
-Sphere dummies are always people. The <red box> = <hero>. Colored proxies =
-<identity by color>. <cabin blocks> = <luggage>. The <low-poly flyer> =
-<helicopter>. Proxies give position, scale, and motion only, never surface or
-design.
+<Manifest proxy ID, geometry, color and facing> = <mapped subject and
+appearance reference>. Repeat for each proxy. Inherit only position, scale
+and motion from the proxies.
 
 LOCATION MAP
-<Location 1> 00:00-00:06.7. <Location 2> 00:06.7-00:13.3. Each location appears
-exactly once; a dark dip / hard reset = transition to the NEXT location, never a
-replay.
+<Time range> = <location and transition from the cut plan>. Preserve the
+recorded order including any intentional returns.
 
 RULES
-Exactly <N subjects>, and only <N>. They attack one at a time, in order. <Falls
-at 12 / 13 / 14 / 16 / 20 / 26s — one man per fall>. The downed stay down.
+Exactly <N subjects>. <Ordered events and persistent visible states>.
 Nobody enters frame except where @Video 1 stages an entrance.
 
 ACTION TIMING
@@ -57,13 +54,12 @@ Spoken lines happen inside @Video 1's takes exactly as blocked — no cutaways, 
 reverse shots, no new close-ups. A line marked off-screen stays off-screen.
 
 ENDING LOCK
-The film ends on @Video 1's final frame. The last five seconds follow the source
-exactly.
+The film ends on @Video 1's final frame. Preserve the blocked final state.
 
-AUDIO (only when native audio carries lip-synced dialogue)
-[Dialogue] <verbatim lines, with forbidden-phrase list where relevant>.
-[Sound design] <room tone under the dialogue>.
-[Timed accents] <one impact each at 12 / 13 / 14 / 16 / 20 / 26s>.
+AUDIO (when relevant)
+[Dialogue] <approved verbatim lines with speaker and timing>.
+[Sound design] <authorized ambience, effects or score>.
+[Timed accents] <cue and timestamp from the motion plan>.
 
 HOLD FOR THE FULL TIMELINE
 @Video 1 camera path 1:1. <Countable rules repeated>. <Identity> constant.
@@ -78,11 +74,11 @@ HOLD FOR THE FULL TIMELINE
   and the tiebreak ("the video wins"). This is the block that stops the model
   re-choreographing.
 - **DUMMY MAPPING** — the model must never guess which proxy is which subject.
-- **LOCATION MAP** — timestamps make "seven locations, each once" enforceable.
+- **LOCATION MAP** — use measured times for each location.
 - **RULES** — only numbers the model can count. Avoid vibes; use counts and
   orders.
 - **ACTION TIMING** — one primary event + one visible end state per stage; end
-  states carry running counts ("bodies 4, all behind him").
+  states carry running counts when relevant.
 - **MOTION ACCEPTANCE** — copy observable rules from the current validated
   blockout manifest. Do not invent measurements or replace subject movement
   with camera movement. Use motion criteria as review targets, not a claim that
@@ -90,12 +86,10 @@ HOLD FOR THE FULL TIMELINE
 - **DIALOGUE NEVER CREATES SHOTS** — critical for multi-character scenes; the
   model's reflex is to cut to the speaker.
 - **ENDING LOCK** — prevents the model inventing a new closing shot.
-- **AUDIO** — include this block only when the request keeps native audio
-  (`generate_audio: true`) for dialogue that must lip sync; then accents align
-  to the same timestamps as ACTION TIMING. For ambience, SFX or score, generate
-  picture only and drop the block: lay the bed in post and place each timed
-  accent at its manifest frame, because a "no music" line on native audio often
-  leaks speech or score.
+- **AUDIO** — preserve source audio and keep suitable native sound, including
+  wordless effects, ambience or score. Align accents to the action timestamps.
+  Use picture-only generation only for an authorized silent, exact-master
+  or separate-post route with verified controls. Inspect the actual audio.
 - **HOLD** — the compact seal that re-pins video lock, counts, identity, and
   world against late drift.
 

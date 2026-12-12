@@ -28,10 +28,11 @@ references. No additional provider or workflow skill is installed.
 - `readComposition` also recognizes filesystem aliases of the working folder
   before checking child symlinks. This fixes the upstream regression test on
   macOS, where `/tmp` and `/private/tmp` can name the same working folder.
-- The audio extractor has lint-only import, explicit subprocess-check and
-  context-manager adaptations, and an executable mode matching its shebang.
-  Regression tests preserve colliding temporary files and original outputs
-  when publication fails.
+- The audio extractor uses exact frame boundaries to avoid drift at 24 fps
+  and returns zero frames for clips shorter than one frame. Its NumPy test
+  covers both cases. Other local changes cover imports, subprocess checks,
+  context managers and executable mode. Publication tests protect colliding
+  temporary files and original outputs on failure.
 - The upstream-only `scripts/literal-media-paths.test.mjs`,
   `scripts/lib/main-module.test.mjs` and
   `scripts/lib/windows-exe-search.test.mjs` require absent monorepo packages

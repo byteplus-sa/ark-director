@@ -1,6 +1,6 @@
 ---
 name: seedream-character-sheet-cleanup
-description: Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face. Invoke when a Seedance-bound sheet violates the requested single-face reference policy, or when the user requests this cleanup; inspect before editing.
+description: Write a Seedream edit prompt for a single readable face on a character sheet. Inspect the sheet first. Use for requested cleanup or a violated single-face constraint, separate from identity design.
 ---
 
 # Seedream Character Sheet Cleanup
@@ -85,8 +85,8 @@ become stale.
 
 ## Recommended Editing Mode
 
-Return a `seedream_generate_image` edit package for the caller's
-`ark_job_submit`: source sheet first in `images`, with a structured `bbox`
+Return a `seedream_generate_image` edit package to the caller.
+Put the source sheet first in `images`, with a structured `bbox`
 around the entire head in the full-body panel. Verify selected-model and tool
 support; do not switch models or substitute a full-frame regeneration.
 
@@ -219,13 +219,15 @@ Recommended sequence:
 1. Assumes a three-panel sheet exists (e.g. from `seedream-character-sheet`).
 2. Inspect the full-body panels for duplicate readable faces.
 3. If an extra face violates the requested single-face policy, apply this cleanup.
-4. The caller submits `seedream_generate_image` through `ark_job_submit`
-   with `persist: true`, the source sheet first in `images` (an HTTPS URL or
+4. The caller uses `seedream_generate_image` with the source sheet
+   first in `images` (an HTTPS URL or
    schema-supported base64; never a local filepath), the structured bbox and
    cleanup prompt. Use `asset://` only when asset resolution is enabled.
-   Poll `ark_job_get`, then export the artifact with `seed_media_export_artifact`
-   to a new versioned file. Never pass `output_path` or `output_dir` through
-   `ark_job_submit`; reconcile uncertain submission before retrying.
+   On hosted Seed MCP call directly with `persist: false` and download the
+   result before expiry. Only where a legacy `ark_job_submit` wrapper is
+   offered, request persistence, omit `output_path` and `output_dir`, poll
+   `ark_job_get` and export via `seed_media_export_artifact` when available.
+   Verify the new versioned file. Reconcile uncertain acceptance before retrying.
 5. Compare original and edited panels directly against the approved visible
    descriptors: target body panel headless, close-up intact. Unavailable visual
    verification stays unresolved; re-edit only

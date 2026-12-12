@@ -13,42 +13,38 @@ before submission. Bind the completed review to its request hash, model, edit
 mode, and change contract. Submit through the selected tool only after preflight.
 This example uses the unified creator for a reviewed native 2.5 Draft. Resolve the selected exact model and edit operation against the connected schema before submission.
 
-**MCP request structure** (submit through `ark_job_submit`, the default path):
+On hosted Seed MCP, call `seedance_create_task` directly in the foreground
+with the supported provider input. For example,
 
 ```json
 {
   "input": {
-    "tool_name": "seedance_create_task",
-    "arguments": {
-      "input": {
-        "prompt": "<full VFX prompt text from Step 1>",
-        "videos": [
-          {
-            "kind": "url",
-            "url": "<presigned source video URL>",
-            "role": "reference_video"
-          }
-        ],
-        "images": [
-          {
-            "kind": "base64",
-            "data": "<base64-encoded character/location sheet>",
-            "mime_type": "image/png",
-            "role": "reference_image"
-          }
-        ],
-        "model": "dreamina-seedance-2-5-260628",
-        "omni_reference_task_type": "edit",
-        "draft": true,
-        "resolution": "480p",
-        "generate_audio": true,
-        "watermark": false,
-        "return_last_frame": true,
-        "execution_expires_after": 3600,
-        "priority": 0,
-        "safety_identifier": "<project>-<scene>-<shot>"
+    "prompt": "<full VFX prompt text from Step 1>",
+    "videos": [
+      {
+        "kind": "url",
+        "url": "<presigned source video URL>",
+        "role": "reference_video"
       }
-    }
+    ],
+    "images": [
+      {
+        "kind": "base64",
+        "data": "<base64-encoded character/location sheet>",
+        "mime_type": "image/png",
+        "role": "reference_image"
+      }
+    ],
+    "model": "dreamina-seedance-2-5-260628",
+    "omni_reference_task_type": "edit",
+    "draft": true,
+    "resolution": "480p",
+    "generate_audio": true,
+    "watermark": false,
+    "return_last_frame": true,
+    "execution_expires_after": 3600,
+    "priority": 0,
+    "safety_identifier": "<project>-<scene>-<shot>"
   }
 }
 ```
@@ -83,12 +79,12 @@ request cannot switch the model or waive its required Draft.
 - **`safety_identifier`** — set to `<project>-<scene>-<shot>` for
   traceability.
 
-`ark_job_submit` returns an Ark job ID; the finished job result carries the
-provider task ID (`cgt-...`). Store the task, shot, take, version, model,
-status, intended asset path, and submission time in
-`projects/<project>/task_ids.json` as soon as the provider ID exists and before
-polling, and keep the Ark job ID beside it (`extensions.ark_job_id`). A local timeout never
-authorizes a duplicate submission; resume the recorded task until terminal.
+Only on a legacy connection advertising `ark_job_submit`, wrap the input
+in the job envelope. Save its job ID in `extensions.ark_job_id` and retrieve
+the result with `ark_job_get`. In either mode, store the provider task ID
+with the registered shot, take, version, model, status, intended asset path
+and submission time in `task_ids.json` immediately before polling. Resume
+the same task after timeouts. Reconcile unknown acceptance without resubmitting.
 
 ## Step 4 — Poll for completion
 
@@ -99,25 +95,18 @@ the `recommended_poll_after_ms` from creation between calls:
 {"input": {"task_ids": ["<provider task ID from Step 3>"], "persist_output": false}}
 ```
 
-Once the status is terminal and succeeded, persist the output once through a
-background job:
-
-```json
-{
-  "input": {
-    "tool_name": "gen_task_get",
-    "arguments": {"input": {"task_ids": ["<provider task ID from Step 3>"], "persist_output": true}}
-  }
-}
-```
+Check each ID for status and errors. On hosted MCP, download successful
+outputs before the URLs expire. Where the transport supports storage,
+retrieve the successful task with `persist_output: true` using its supported
+direct or legacy job route. A failed transfer requires recovery of that
+output, never a new generation.
 
 Task states transition through: `queued` → `running` → `succeeded` / `failed`
 / `cancelled` / `expired`.
 
 Poll until the status is terminal:
-- **`succeeded`** — proceed to Step 5. The response includes `artifacts` (the
-  generated video, and optionally the last frame image if
-  `return_last_frame=true`), `usage` (token counts, cost), and `settings`.
+- **`succeeded`** — proceed to Step 5 after verifying the returned media.
+  Save any requested last frame, reported usage and effective settings.
 - **`failed`** — check the `error` field. Common causes: content safety
   rejection, invalid reference format, prompt too long. Report the error and
   retry guidance to the user.

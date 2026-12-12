@@ -1,11 +1,6 @@
 ---
 name: ugc-ad-modes
-description: >
-  Write Seedance video ad prompts for nine UGC, demonstration, review, showcase,
-  broadcast, experimental, and try-on modes. Ground hooks in supplied product
-  facts, audience objections, and the requested CTA; develop distinct persuasive
-  angles with coherent visual direction. Use for branded video prompts and
-  scoped revisions. Does not generate media or invoke other skills.
+description: Write or revise UGC video ad prompts for demos, reviews, try-ons and other formats. Use for hooks, persuasive angles, audience objections and CTAs grounded in supplied product facts.
 ---
 
 # UGC Ad Modes

@@ -17,7 +17,7 @@ report cannot be ignored; never fabricate a pass.
 
 The detailed workflow below applies only after that trigger. The main agent
 writes and reviews prompts against the
-repo's skill best practices, then fixes any issues found. Sub-agent prompt review
+repo's skill best practices, then makes authorized repairs. Sub-agent prompt review
 is optional and requires an explicit user request for the project or specific
 generation. A general prompt-review request or parallel-production policy does
 not authorize delegation. Preserve that choice across revisions within its
@@ -32,7 +32,7 @@ Main agent writes/updates prompts
     matching checklist file it indexes
   → review inline, or delegate only within an explicit user-requested scope
   → record structured findings (issues by severity with suggested fixes)
-  → main agent applies fixes to the prompt files
+  → main agent applies only authorized fixes to editable drafts
   → re-review only the changed prompts if any fixes were applied
 ```
 
@@ -191,114 +191,9 @@ review record. The reviewer uses:
 
 ### Step 4 — Review template
 
-Use this template for the inline review record or, when explicitly requested,
-the sub-agent's task prompt. Replace the bracketed placeholders with actual content.
-
-```text
-You are a prompt quality reviewer for BytePlus generative AI models.
-Your job is to review prompt(s) against a specific checklist of best practices
-and return structured findings. You do NOT fix the prompts — you only identify
-issues and suggest fixes.
-
-## Review input and request identity
-prompt_type: <explicit type>
-model: <resolved model>
-operation: <generate/edit/extend>
-language: <requested language>
-requested_axes: <named axes>
-request_sha256: <canonical request hash>
-required_rule_ids: <IDs supplied by caller>
-reference_evidence: <ordered paths, hashes, roles, and approvals>
-shot_intent: <what the audience should see or hear, with any requested coverage>
-performance_plan: <current source path/hash, beat IDs, intentions, triggers, listener tasks and critical criteria; or applicability reason>
-fight_plan: <participant/prop state and exchange ledger when applicable>
-project_axes: <only confirmed choices and their sources, where applicable>
-
-## Change contract (may change / must preserve)
-
-- MAY CHANGE: <list from the user's request, e.g. "spoken language + lip sync">
-- MUST PRESERVE: <list, e.g. "character identity, environment, timing, camera">
-
-## Prompts to review
-
-### Prompt 1: <filename or identifier>
-<full prompt text>
-
-### Prompt 2: <filename or identifier>
-<full prompt text>
-
-## Review checklist
-
-<paste the severity guide, the universal items and the applicable checklist file(s) here>
-
-## Your task
-
-For each prompt, go through every item in the checklist. For each item:
-1. Determine if the prompt satisfies the requirement.
-2. If it does not, record a finding.
-
-Return a machine-readable review record, then optional human-readable details:
-
-{
-  "schema_version": 1,
-  "request_sha256": "<same request hash>",
-  "reviewer_status": "complete",
-  "checks": [
-    {"rule_id": "revision.declared_delta", "status": "pass",
-     "evidence": "<specific preserved locks and permitted change checked>"}
-  ]
-}
-
-Use one check per required rule ID. Status is pass, fail, or not_applicable.
-Every not_applicable result needs a concrete applicability reason. Missing
-inputs, unchecked required rules, or unusable reviewer output mean incomplete.
-For failures include severity, applicability, exact evidence, and suggested fix
-in the human-readable details. Do not invent evidence from missing assets.
-
-Report any human-readable findings in this format:
-
-### Review Findings
-
-#### Prompt: <filename or identifier>
-
-**PASS** — no issues found.
-
-OR
-
-**ISSUES FOUND:**
-
-1. [CRITICAL] <Checklist item name>
-   - Problem: <what is wrong>
-   - Evidence: <quote the relevant part of the prompt>
-   - Suggested fix: <specific, actionable fix>
-
-2. [MAJOR] <Checklist item name>
-   - Problem: <what is wrong>
-   - Evidence: <quote the relevant part of the prompt>
-   - Suggested fix: <specific, actionable fix>
-
-3. [MINOR] <Checklist item name>
-   - Problem: <what is wrong>
-   - Evidence: <quote the relevant part of the prompt>
-   - Suggested fix: <specific, actionable fix>
-
-Severity follows the guide in the checklist index; an item that names its
-own severity overrides the MAJOR default.
-
-## Rules
-- Check every item in the checklist. Do not skip items.
-- Quote the exact text from the prompt as evidence.
-- Suggested fixes must be specific and actionable — not "improve the prompt".
-- If a checklist item does not apply to this prompt type, note "N/A" and move on.
-- Do not rewrite the prompt. Only identify issues and suggest fixes.
-- Be precise and honest. Do not invent problems that don't exist.
-- If the prompt passes all items, say so clearly.
-- An item listed under MAY CHANGE is a deliberate instruction — do NOT flag it
-  as "modifying the subject" or "not preserving the source". Only flag:
-  (a) a breakage of something under MUST PRESERVE, or (b) a real quality defect
-  in how the changed thing is described (missing guards, missing numeric
-  anchors, missing language reinforcement, ambiguity).
-```
+Use the [full review record template](references/review-record-template.md)
+for full inline or explicitly delegated review. For a narrow check, keep
+the required request identity, rule evidence, status and findings.
 
 ### Step 5 — Receive and triage findings
 
@@ -324,14 +219,17 @@ For findings from either execution method:
 
 ### Step 6 — Apply fixes
 
-The main agent applies fixes directly to the prompt files:
+Apply targeted fixes only within authorized editing scope. For review-only
+requests, report findings. Preserve frozen snapshots and prepare an authorized
+new version for any change. For editable drafts:
 
 1. For each finding to be fixed, edit the prompt file with the suggested fix.
 2. Preserve the prompt's structure and formatting conventions.
 3. Do not rewrite the entire prompt — apply only the targeted fix.
 4. After applying fixes, note what was changed.
 
-Record each complete review with
+Return findings inline by default for review-only requests. Only when the
+scope includes a project review record, save each complete review with
 `uv run python .agents/skills/prompt-review/scripts/record_review.py --project projects/<p> --request requests/request_<asset>.json --input <reviewer-output|-> --required-rule <id> ... --write`.
 It extracts the JSON block, checks the request hash and required rules, and
 writes `reviews/review_<asset>.json`. For a text-only request with no request
@@ -357,8 +255,8 @@ Summarize the review results:
 - <prompt file> — <prompt type> — <PASS | N issues fixed>
 
 ### Findings summary
-- CRITICAL: <count> (all fixed)
-- MAJOR: <count> (all fixed)
+- CRITICAL: <count> (<resolved count> resolved, <open count> open)
+- MAJOR: <count> (<resolved count> resolved, <open count> open)
 - MINOR: <count> (<fixed count> fixed, <remaining count> remaining)
 
 ### Changes made
@@ -380,7 +278,7 @@ When reviewing multiple prompts (e.g., all prompts for a scene's shots):
 2. Review each group inline by default. Only for explicitly requested sub-agent
    review, delegate one batch per type within the host's concurrency limit.
 3. Review all prompts of each type against the shared checklist in one pass.
-4. Collect all findings, deduplicate, and apply fixes.
+4. Deduplicate findings across prompts. Apply only authorized fixes.
 5. Re-review only the prompts that had CRITICAL or MAJOR fixes applied.
 
 ## Universal directing principles
@@ -416,69 +314,10 @@ note in its evidence and the human-readable details.
 
 ## Element completeness review
 
-In addition to checking prompt quality, the reviewer **must** review the
-complete set of prompts for a scene or project against the **Element
-identification checklist** in AGENTS.md. This is a separate pass from the
-per-prompt quality review — it checks whether the plan or prompt set is
-*missing* elements that should exist, not whether existing prompts are
-well-written.
-
-### How to run the element completeness pass
-
-When reviewing a set of prompts, collect these additional inputs:
-
-1. The beat structure / scene description for each shot.
-2. The full Elements table from the project's `project.md` or plan (if
-   available).
-
-The reviewer walks every beat of every scene/shot and checks whether every
-required visible element has a corresponding reference. Incidental objects
-do not automatically require a sheet, and generated native sound does not
-require a separate library asset. Canonical inputs may be unresolved during
-draft breakdown; dependent production submission requires their evidence:
-
-| Check | What to look for |
-|---|---|
-| On-camera characters | Do recurring or identity-critical on-camera characters have approved canonical references, while incidental people use approved descriptors? For screen-only callers, lock the visible call UI and describe moving callers/dialogue in text; do not attach character sheets as static screen content. |
-| Locations / settings | Do recurring or geography-critical spaces have approved canonical location references? Incidental settings may use scene-level direction or keyframes; a distinct transitional or screen-only setting alone does not require a location sheet. |
-| Props (held/operated) | Do branded, recurring, story-critical objects and scene-variant wearables have an approved `prop_` reference? Incidental objects may remain text-only; always-worn outfit items stay in the character sheet. Is independently relevant packaging accounted for? |
-| Screen / UI surfaces | Does every phone screen, laptop screen, tablet, monitor, signage, or text-heavy surface that shows specific content have a `screen_` reference? |
-| Brand / title cards | Does every ad/scene that needs a brand end card, lower third, or logo plate have a `card_` image defined? |
-| Audio assets | Does every explicitly separate or reusable audio asset have a defined source? Native full-soundscape generation does not require separate sound-bed assets. |
-| Costume variants | If a character wears a different outfit in different scenes, is a full-outfit variant a derivative character sheet linked to its parent hash, and is a scene-only wearable a separate prop sheet? |
-
-### Reporting element findings
-
-```text
-### Element Completeness Review
-
-#### Missing elements
-1. [CRITICAL] <Element description> — appears in <ad/scene> beat <timestamp>
-   but a required canonical reference is missing; fidelity cannot be verified.
-   Suggested action: Generate a <char_/loc_/prop_/screen_/card_> reference.
-
-2. [MAJOR] <Element description> — referenced in <ad/scene> but not in the
-   Elements table. May need a dedicated sheet.
-
-#### Element coverage
-- Characters: <count> defined, <count> referenced, <list any gaps>
-- Locations: <count> defined, <count> referenced, <list any gaps>
-- Props: <count> defined, <count> referenced, <list any gaps>
-- Screen UIs: <count> defined, <count> referenced, <list any gaps>
-- Title cards: <count> defined, <count> referenced, <list any gaps>
-- Audio assets: <count> defined, <count> referenced, <list any gaps>
-```
-
-### Severity for element findings
-
-- **CRITICAL:** A required identity/product/text reference is absent from a
-  production request, preventing its fidelity requirements from being checked.
-  Resolve the required input before dependent submission.
-- **MAJOR:** An explicitly required production input is insufficiently defined
-  to check its requested quality or continuity. Incidental people/settings and
-  native sound do not become missing-reference findings solely from visibility.
-- **MINOR:** An element could enhance the production but isn't strictly
-  required (e.g. ambient SFX library for a quiet scene).
+For a scene or project set, follow the [element completeness pass](references/element-completeness.md)
+against [element identification](../../contracts/element-identification.md).
+Record missing required references separately from prompt quality. Keep
+incidental objects and native sound within the brief's actual requirements.
 
 ## Reference files
 

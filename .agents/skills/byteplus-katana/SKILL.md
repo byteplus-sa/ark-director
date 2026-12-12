@@ -1,49 +1,24 @@
 ---
 name: byteplus-katana
 description: >-
-  Plan a reference video edit rebuilt with the user's own characters, products
-  or clothing. Measures the reference into an edit decision list (shot order,
-  cut times, cut driver: beat, speech, action or none, motion inventory,
-  text), maps up to five assets to slots, and routes each segment by what it
-  shows: live-action footage becomes kept, recast or generated shots; posed
-  cutouts, cards and graphics become HyperFrames layers; exact type stays
-  deterministic. Scales shots to the reference and
-  tracks per-segment refinements. Use for "make this edit with my product"
-  in any format: fashion lookbooks, product launches, food, travel montages,
-  talking-head explainers, music-led hero and aura-farming edits. Planning
-  only. Not for direct-reference adaptations (template-factory), single-clip
-  recasts or one-element swaps (seed-genjutsu)
-  or single shot prompts (seedance-prompt).
+  Plan a multi-shot reference edit rebuilt with the user's own characters,
+  products or clothing. Preserve measured cuts, motion design and timing, and
+  plan targeted segment fixes. Excludes direct-reference adaptation, single
+  clip edits and generation.
 ---
 
 # Reference Edit Rebuild
 
-The reference edit supplies **structure**: shot order, shot length, cut
-placement and what drives it (music, speech or action), pacing, transitions,
-motion design and on-screen text timing. The user's assets supply **who and
-what appears**. This skill turns that split into a Rebuild Plan that a
-production run can execute segment by segment and refine without rebuilding
-the whole edit.
+Use the **measured reference** for shot order, timing, transitions and motion
+design. The user's assets determine who and what appears. Route moving
+photographic subjects to footage and posed cutouts or graphics to layers.
+Plan type and effects as editable HyperFrames layers. In inspiration-only
+work extract the grammar and leave out source identities, taglines, typography
+and trade dress.
 
-**Two layers, chosen per segment from the measured reference, never from a
-genre label.**
-
-- **Footage layer.** What each reference segment shows decides its route. A
-  segment that shows photographic footage of a subject moving through space
-  (walking, turning, pouring, a camera moving around a person) needs footage:
-  the user's own clip kept, a requested recast or swap, or a generated shot.
-  A segment that shows a subject posed on a graphic (cutout, sticker, card,
-  collage, screenshot, packshot) is built from the supplied assets as layers.
-  Most edits mix both. Animating a still to stand in for a moving-footage
-  segment reads as cheap; animating a cutout for a cutout segment is the
-  faithful rebuild.
-- **Type-and-effects layer.** Always code-built in HyperFrames: words on the
-  cut driver, masks, flashes, split screens, insets, grain. Typography follows
-  the reference (or an original equivalent in grammar-only mode).
-  Deterministic, exact, cheap and editable per segment.
-
-It is a prompt-and-plan leaf. It never calls MCP tools, the Ark API or any
-generator. Composition hints below are prose for the caller.
+This planning skill returns a Rebuild Plan. It never calls MCP, the Ark API
+or generators. The caller supplies media inspection and measurement evidence,
+executes approved steps and brings back results for refinement.
 
 ## Boundary
 
@@ -90,10 +65,12 @@ A **Rebuild Plan** returned to the caller:
 5. Audio route: keep, replace, dialogue or silent, per part.
 6. Generation windows, draft resolution, version count and cost estimates when known.
 7. Refinement ledger with hashes, ready for targeted fixes.
-8. Handoff gates: every generation-bound prompt is a draft until the caller
-   runs `prompt-review`, freezes the prompt snapshot and registers the request
-   with `prepare_request.py --register`; takes are saved and assembled in the
-   project's HyperFrames Studio project, which renders the final cut.
+8. Handoff gates under the [production policy](../../contracts/production-policy.md).
+   The caller freezes each generation-bound prompt, runs inline preflight
+   (plus `prompt-review` in strict mode or when requested), satisfies required
+   rules and registers with `prepare_request.py --register` before submission.
+   A Studio project renders the final cut. Existing pre-Studio projects retain
+   their canvas checkpoints.
 
 ## Workflow
 
@@ -123,16 +100,10 @@ A **Rebuild Plan** returned to the caller:
    moves and transitions, with timings. This is the template the layers
    inherit. Use the [treatment vocabulary](references/treatment-vocabulary.md)
    for common treatments and their HyperFrames equivalents.
-6. **Route each segment** from what it shows
-   ([segment routing](references/segment-routing.md)). Then cluster the
-   footage segments into **setups**: one setup per distinct subject, location,
-   shot size and angle, and action in the reference. The setup count follows
-   the reference, from one long take to dozens of setups in a long fast edit.
-   Do not merge distinct setups to fit an invented spending limit.
-   Each setup is generated once and cut into its appearances at the
-   EDL times; its take duration is the longest continuous use plus handles,
-   never below the live minimum and split or chained above the live maximum.
-   The EDL stays the cut authority.
+6. **Route each segment** with the [segment routing and setup rules](references/segment-routing.md).
+   Record the primary route, any prerequisites or treatments, the deciding
+   signals and the setup/window assignments. Reuse matching takes without
+   merging distinct shots. Keep the measured EDL as the cut authority.
 7. **Audio decision.** Follow the brief for each source audio layer. If the user
    identifies a track they cannot clear or whose origin is unknown, leave that
    track out of the rebuild and propose replacement music against the measured cuts.
@@ -147,8 +118,9 @@ A **Rebuild Plan** returned to the caller:
    A segment that needs its own sync sound (a meme reaction, a pour, a door)
    gets an explicit choice of native or post sound rather than a silent
    default.
-8. **Draft and select.** Generated shots draft at 480p first.
-   Promote only the shots that made the cut to the delivery resolution under
+8. **Plan draft selection.** For each new Seedance 2.5 shot require
+   `resolution: "480p"` and boolean `draft: true` in every review mode.
+   Promote selected drafts by `draft_task_id` to a supported resolution under
    the project approval mode. Re-check each promoted shot, because the final
    render is a new picture, not an upscale of the draft. Estimated and
    confirmed costs stay separate when known; missing estimates do not block.
@@ -207,18 +179,3 @@ Before delivery, compare the assembled edit with the EDL:
 | Motion | Easing, travel and timing of each layer match the motion inventory within tolerance |
 | Layer fidelity | Supplied photos and labels are unaltered pixels, cut cleanly, no halos or stretched edges |
 | Duration, ratio, fps | Match the reference unless the user changed them or a recorded re-time did |
-
-## Design basis
-
-Every mapping here is a design choice, not a claim about how any product
-works internally:
-
-1. Structure comes from a measured edit decision list, not from a model's
-   description of the reference.
-2. Each segment is routed by what it shows: layered motion design for posed
-   cutouts, cards and graphics; footage for subjects moving through space; type
-   and effects always code-built.
-3. A refinement ledger keyed by segment and dependency lets a correction redo
-   only the affected shots.
-4. The cut grid is enforced in assembly, because generated timelines drift.
-5. The five-asset default is a plan limit, not a model limit.

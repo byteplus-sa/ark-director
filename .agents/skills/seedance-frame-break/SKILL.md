@@ -1,17 +1,6 @@
 ---
 name: seedance-frame-break
-description: >-
-  Write and QA Seedance 2.5 prompts for the frame-break pop-out effect (3D
-  billboard look): two solid black bars at the top and bottom of a 16:9 frame
-  with the subject's nearest limbs or clothing drawn in front of the bars in
-  full colour, so the subject bursts toward the viewer. Covers the three-layer
-  prompt contract, four timed stages with observable End states, a fixed
-  camera, scenic backdrops, a product-hero variant, failure repairs and a
-  frame-based pixel check of bar thickness and overlap. Use for pop-out,
-  frame-break, 3D billboard, a character bursting out of black bars, or a
-  product hero ad whose product breaks the frame. Not for ordinary cinematic
-  letterbox, general camera moves (seedance-camera-presets), the base prompt
-  grammar (seedance-prompt), edits to existing footage, or task submission.
+description: Write Seedance 2.5 pop-out or 3D billboard prompts for a subject or product crossing black bars in a fixed frame. Exclude ordinary letterboxing, source edits, text and submission.
 ---
 
 # Seedance Frame Break
