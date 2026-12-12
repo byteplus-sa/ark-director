@@ -46,7 +46,7 @@ if necessary. A file size cutoff can silently truncate the ending.
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 24 \
   -profile:v main -level 3.1 \
-  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease" \
+  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 128k -ar 44100 \
   -movflags +faststart \
   out/video-twitter.mp4
@@ -66,7 +66,7 @@ LinkedIn prefers MP4 with AAC audio, max 10 minutes:
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 22 \
   -profile:v main \
-  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease" \
+  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 192k -ar 48000 \
   -movflags +faststart \
   out/video-linkedin.mp4
