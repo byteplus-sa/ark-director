@@ -409,7 +409,7 @@
     ".agents/skills/seedance-character-sheet/references/review-and-handoff.md": "20d9c357245dffc81f2272943f1f90352322f7d0133981ae81d5fc412fa38555",
     ".agents/skills/seedance-character-sheet/references/source-notes.md": "fad12681244d32518af837e17aa5f0297b2cf0495cb6ada4546598bc3a138875",
     ".agents/skills/seedance-character-sheet/references/state-studies.md": "9d0ab876035f05bc3fd5417e95a419641f80be33af7effcfb2ea250f52e62edb",
-    ".agents/skills/seedance-effects-studio/SKILL.md": "d292f560e5c900f7d7d3a17a4c563a2a7444ee133700dc4c6fd9c892c100c4f5",
+    ".agents/skills/seedance-effects-studio/SKILL.md": "fc5a91852e8df6ffb4e95225d623cdb5bb3b7aaee8476cb38d8d6878fcc90024",
     ".agents/skills/seedance-effects-studio/agents/openai.yaml": "8c7cf58a17bf8ecf5336baf7fac161a2fa31f156b6f04c5c3bb89620521c3ef3",
     ".agents/skills/seedance-effects-studio/evals/evals.json": "a7f81ba39fe0213c856967073eede378e5281409fc1c242f670cb996279b6194",
     ".agents/skills/seedance-effects-studio/references/effects-art-and-style.md": "e46fca22e8dc34f724803864ba595bfabfe0b3473d37a50b6447a65e5f908833",
