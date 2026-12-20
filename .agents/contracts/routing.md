@@ -54,12 +54,12 @@ exact graphic layer.
 
 Resolve the actual tool schema/model binding before selecting operation, resolution, duration, reference roles/counts, or optional flags. A capability record contains model, source, verified_at, operations, parameter JSON Schemas, required_parameters, reference_roles, max_references, and supports_first_frame_with_reference_images. Recheck when the tool, binding, or operation changes; cached evidence is historical, not a live guarantee.
 
-New Seedance 2.5 and Premium requests require `resolution: "480p"` and boolean
+New regular Seedance 2.5 and covered Premium requests require `resolution: "480p"` and boolean
 `draft: true` in every review mode. A connected schema that omits or rejects
 either field is a capability/transport conflict to resolve before submission,
 not permission to drop `draft` or submit plain 480p. An equivalent transport
 must preserve both fields and the existing authorization, review and registry
-gates. Other video models without native Draft use ordinary 480p tests.
+gates. For other models follow the verified stage. Ordinary previews use evidenced settings and cannot be promoted.
 
 The workspace default remains Seedance 2.5; legacy 2.0 may be selected for a verified capability such as an available lower-cost variant. Check ordinary generation, native Draft, and promotion limits separately for the exact selected model, operation, and transport. The current MCP schema can accept ordinary 4K on regular 2.5, while its native Draft preview is 480p and promotion is 1080p. Local schema acceptance alone does not prove account support. Preserve the required native Draft route, selected model and explicit pins. If no verified route satisfies delivery, surface the conflict before changing any requirement. A face in a shot is a QA concern, not an automatic model switch. Chaining does not override unsupported mixed frame/reference inputs.
 
@@ -67,7 +67,7 @@ Credential names are BYTEPLUS_MODELARK_API_KEY and BYTEPLUS_SEED_AUDIO_API_KEY. 
 
 ## Operation names
 
-New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. The provider tool is identified by `model` and `transport`. For hosted Seed MCP, discover models with the offered `ark_list_models` binding and invoke the supported provider operation directly in the foreground. Resolve the submission and status tools (for example `seedance_create_task` and `gen_task_get`) on the same connected provider, using its advertised namespace. Use a legacy job wrapper only when the connected schema offers it. Preserve the historical transport label and exact model pin. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
+New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. For a new Seedance profile, use the exact verified verb in [execution profiles](seedance-execution-profiles.md), including `text_to_video` when applicable. Resolve the provider tool from the bound destination. For hosted Seed MCP, discover models with the offered `ark_list_models` binding and invoke the supported provider operation directly in the foreground. Resolve the submission and status tools (for example `seedance_create_task` and `gen_task_get`) on the same connected provider, using its advertised namespace. Use a legacy job wrapper only when the connected schema offers it. Preserve the historical transport label and exact model pin. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
 
 ## Directorial axes
 

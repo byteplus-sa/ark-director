@@ -33,8 +33,8 @@ review_mode. Legacy projects with neither retain their original hash behavior.
   one image unless the user specifies a count. Native Draft remains required
   for every new Seedance 2.5 generation, independently of review depth.
 - **Strict:** retain the detailed prompt-review/checklist workflow, three-image
-  selection sets and 480p draft-first video with verified capabilities.
-  New Seedance 2.5 generations have no skip-draft override. Detailed review instructions below apply to
+  selection sets and video stages governed by verified capabilities.
+  These exact bindings have no skip-draft override. Detailed review instructions below apply to
   strict mode or an explicitly requested review, not automatically to default.
 
 Both modes preserve capability validation, hashes, containment, canonical
@@ -441,7 +441,7 @@ For reference-input errors, follow the [provider error guidance](video-to-video-
 
 ## Generation and review defaults
 
-**Seedance 2.5 is native draft-first in every review mode.** Set both
+**Regular Seedance 2.5 and covered Premium are native draft-first in every review mode.** Set both
 `resolution: "480p"` and boolean `draft: true` for every new generation,
 including revised drafts, edits, extensions, probes and independent variants.
 Plain 480p is never a fallback for 2.5 or 2.5 Premium. If the connected schema
@@ -453,11 +453,12 @@ and shot manifests; Studio canvas dimensions follow the delivery target.
 Initialize Studio with `init --resolution <delivery-target>` before syncing
 480p shots when the target differs; do not let draft resolution define the
 delivery canvas by accident.
-New Seedance 2.5 generations have no skip-draft override, including explicit
-user requests or delivery targets. Other video models without native Draft use an
-ordinary 480p test with no invented `draft` parameter. If such a model cannot
-produce 480p, record current capability evidence and the reason for the lowest
-suitable supported resolution. Do not switch models solely to avoid native Draft.
+These exact bindings have no skip-draft override, including explicit
+user requests or delivery targets. Other models follow their verified
+[execution profiles](seedance-execution-profiles.md). Ordinary previews omit
+Draft controls, require selection where applicable and need a fresh final.
+Allow direct finals only with scope and policy permitting them. The following
+480p and promotion rules apply to the retained native bindings.
 
 Inspect draft playback and audio, motion, continuity and the shot plan. Record a
 passing, hash-bound draft selection under the project's approval mode before

@@ -1,7 +1,7 @@
 ---
 name: seedance-frame-break
 description: >-
-  Write and QA Seedance 2.5 prompts for the frame-break pop-out effect (3D
+  Write and QA Seedance prompts for the frame-break pop-out effect (3D
   billboard look): two solid black bars at the top and bottom of a 16:9 frame
   with the subject's nearest limbs or clothing drawn in front of the bars in
   full colour, so the subject bursts toward the viewer. Covers the three-layer
@@ -88,8 +88,8 @@ Input:
   not in prompt text. The ratio is 16:9.
 
 Output: a prompt package with ordered `@Image N` bindings and roles, the seven
-prompt blocks below, suggested parameters (`16:9`, a 480p draft before the
-delivery resolution, `generate_audio` per the audio intent, `watermark: false`
+prompt blocks below, suggested parameters (`16:9`, delivery target and verified preview
+settings, `generate_audio` per the audio intent, `watermark: false`
 where supported), a one-row shot plan (duration, full-body wide size, angle,
 locked-off camera with its recorded reason that the bars need a fixed frame,
 wide-angle lens intent, and the named key light of the backdrop), the

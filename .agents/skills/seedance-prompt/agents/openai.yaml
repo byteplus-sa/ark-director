@@ -1,4 +1,4 @@
 interface:
   display_name: "Seedance Prompt"
-  short_description: "2.5-based Seedance prompts, edits and extensions"
-  default_prompt: "Use $seedance-prompt for 2.5-based composition, reference guidance, source-preserving edits or extensions while preserving the selected exact model and source locks."
+  short_description: "Seedance composition, references, edits and extensions"
+  default_prompt: "Use $seedance-prompt to compose or refine a prompt with ordered references, source edits or extensions. Preserve the selected exact model, source locks and sound ownership. Keep settings separate and return the prompt without generating media."

@@ -147,8 +147,10 @@ A **Rebuild Plan** returned to the caller:
    A segment that needs its own sync sound (a meme reaction, a pour, a door)
    gets an explicit choice of native or post sound rather than a silent
    default.
-8. **Draft and select.** Generated shots draft at 480p first.
-   Promote only the shots that made the cut to the delivery resolution under
+8. **Plan draft selection.** Use verified stages for the selected operation.
+   For each new regular Seedance 2.5 shot require
+   `resolution: "480p"` and boolean `draft: true` in every review mode.
+   Promote only eligible selected native drafts by `draft_task_id` to a supported resolution under
    the project approval mode. Re-check each promoted shot, because the final
    render is a new picture, not an upscale of the draft. Estimated and
    confirmed costs stay separate when known; missing estimates do not block.

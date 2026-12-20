@@ -1,9 +1,8 @@
 # Model And Operation Boundaries
 
-Creative intent is reusable across Seedance models. Execution facts are not.
-The single prompt skill uses 2.5-based composition and useful earlier practices
-for any selected model. Reusing that craft does not transfer 2.5 syntax,
-reference roles, timing controls or API limits to another model.
+Preserve creative intent across releases. Resolve settings separately for
+the selected model, operation and tool. A similar name or a prior successful
+take cannot establish current syntax, access, input roles or output limits.
 Keep the following authorities separate:
 
 | Authority | Controls |
@@ -41,6 +40,12 @@ Planning-only boards are a workspace policy, not a claim that a provider cannot
 accept them. Provider examples do not override that policy.
 
 ## Preview And Promotion
+
+A request for one finished clip does not authorize an extra paid test.
+For an ordinary take, omit native Draft controls. Even an approved ordinary
+preview cannot become a promotion source. A separate final needs its own
+authorization and review, and the performance can vary. When the brief asks
+for an unavailable mode, preserve the target and explain the conflict.
 
 Native Draft, an ordinary preview and a final target are different stages.
 Preserve applicable mandatory native-Draft policy for existing exact standard

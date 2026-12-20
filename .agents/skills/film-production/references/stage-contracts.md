@@ -237,13 +237,14 @@ when the user explicitly requests sub-agent prompt review for the project or
 specific generation. The ordered `references:` array is verified 1:1
 against `shot.md` (same files, same order, same `@Image N` / `@Video N` /
 `@Audio N` bindings); the request's `generate_audio` matches the brief's audio
-route; no storyboard image is bound; and every new Seedance 2.5 request uses
+route; no storyboard image is bound; and each new regular Seedance 2.5 or covered Premium request uses
 `resolution: "480p"` and boolean `draft: true` in every review mode, including
 edits, extensions, probes and variants. Resolve capability or transport
 conflicts before submission; never fall back to plain 480p.
-Initialize Studio at the delivery target, not the draft resolution. New Seedance
-2.5 generations have no skip-draft override. Other models without native Draft
-use ordinary 480p tests.
+Initialize Studio at the delivery target. Retained native bindings have no
+skip-draft override. For other bindings use the [execution profile](../../../contracts/seedance-execution-profiles.md).
+Omit Draft controls from ordinary takes. Select required previews before a
+fresh final. Use a direct final only within verified policy and scope.
 
 Required output in either mode: task registry entry, local media, exact prompt snapshot,
 provider metadata, actual media properties, cost fields, SHA-256, semantic QA

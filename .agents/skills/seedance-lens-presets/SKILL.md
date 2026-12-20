@@ -125,8 +125,8 @@ background instead.
 | Change | Status | What to write |
 |---|---|---|
 | Face sharp, then focus left behind on the background (rack away from a face, focus loss during a move) | Historical 2.5 uncertainty, not a family prohibition | Preserve the requested sharp plane and transition endpoints; inspect the selected model/operation result. A post defocus, move or cut is only an authorized alternative |
-| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check a 480p draft | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
-| Between two objects with no face | Unverified hypothesis; check a 480p draft | The same template with both planes named as visible objects |
+| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check an authorized preview | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
+| Between two objects with no face | Unverified hypothesis; check an authorized preview | The same template with both planes named as visible objects |
 
 Do not spend more tries on wording when a draft keeps the face sharp; the
 repair is in post. An attention shift inside one frame can also be staged: a

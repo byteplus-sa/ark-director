@@ -5,7 +5,9 @@ scope and current workspace contracts take precedence over these recipes.
 Internal mode links load guidance; they do not invoke another skill.
 
 End-to-end pipeline for producing a Seedance VFX shot from a source clip
-(default Seedance 2.5; use 2.0 for Fast/Mini variants, and for 4K output follow the 4K routing in `.agents/contracts/routing.md`).
+using the selected model. Keep explicit pins. The default remains regular
+Seedance 2.5. Resolve duration, 4K delivery and variant-specific controls
+through the [routing contract](../../../contracts/routing.md).
 This mode combines the selected internal prompt guide with the connected
 generation tools to produce a saved, manifested asset under the workspace's
 `projects/<project>/` conventions. Seed Genjutsu owns this orchestration;
@@ -149,7 +151,11 @@ request files, registration or submission.
 
 ## Before/after demo recipe (turnkey)
 
-The workspace's recurring pattern for a text-only before/after VFX demo:
+This example uses the retained regular 2.5 route. For other models, verify
+the source generation and the edit separately using their [execution
+profiles](../../../contracts/seedance-execution-profiles.md). An ordinary
+preview cannot be promoted. Bind the actual selected BEFORE output to the
+AFTER edit. Never add a paid comparison pass without authorization.
 
 1. BEFORE — Seedance 2.5 T2V draft, `resolution: "480p"`, boolean `draft: true`, `16:9`, natural duration (4–30s), optional selected character references, written with a shot plan (one action and its intent per shot, a
    lens intent, a stated camera move and a named light source). Save + manifest.
@@ -187,7 +193,7 @@ The workspace's recurring pattern for a text-only before/after VFX demo:
 | `scene` | Yes | Scene ID (e.g. `scene-01`) |
 | `shot` | Yes | Shot ID (e.g. `s01_sh010`) |
 | `element_refs` | No | List of element reference paths (characters, locations, props) |
-| `resolution` | No | Explicit `"480p"` and boolean `draft: true` for every new 2.5 request in every review mode. Resolve capability or transport conflicts without dropping `draft`; promote after passing review and selection. Other models without native Draft use ordinary 480p tests. New 2.5 generations have no skip-draft override |
+| `resolution` | No | Exact standard 2.5 and covered Premium require `"480p"` and boolean `draft: true` first in both review modes. Resolve conflicts without dropping the flag. Other routes use verified stage settings. Ordinary previews and direct finals omit both Draft fields. |
 | `duration` | No | For 2.5 edit, validate source length and omit auto-locked duration; legacy limits require live operation evidence |
 | `ratio` | No | Inherit the source in edit modes where ratio auto-locks; use supported explicit values only |
 | `return_last_frame` | No | Default `true` (enables shot chaining) |

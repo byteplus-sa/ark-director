@@ -1,7 +1,7 @@
 ---
 name: ugc-motion-presets
 description: >
-  Turn a named UGC motion preset into a canonical Seedance 2.5 prompt block.
+  Turn a named UGC motion preset into a Seedance prompt block.
   Use when the user names one of the 45 presets (Atomic, Outfit Switch,
   Eating Zoom, Group Photo, Yacht, ...) or asks for
   preset-style UGC motion — reaction, selfie, fashion, eating, VFX spectacle,
@@ -14,8 +14,8 @@ description: >
 # UGC Motion Presets
 
 This skill turns a named UGC motion preset into a canonical, drop-in
-prompt block for Seedance 2.5: the preset's motion grammar (timestamped action,
-camera treatment, audio direction) plus reference bindings, duration, and
+prompt block for the selected Seedance model. Include timestamped action,
+camera treatment, audio direction, reference bindings, duration and
 constraint flags. It is a **prompt-composition-only** skill: it never calls MCP
 tools or the Ark API, and it never runs generation. The base grammar — the
 six-part formula, `@Image N` / `@Video N` reference-role syntax, `At Ns`
@@ -69,11 +69,15 @@ Every recipe in the three recipe files provides:
 | Motion block | Timestamped, cue-level action — fills the Action slot |
 | Camera block | Named technique — fills the Camera slot |
 | Audio | Native audio direction |
-| Duration | Integer seconds, 4–30 single-pass |
+| Duration | Preserve exact timings and verify single-pass limits per operation |
 | Flags | Provider constraints, QA cautions or creative heuristics, labeled by kind in the output notes |
 | Persuasion hint | Optional one-line hook idea; angle/CTA stay with `ugc-ad-modes` |
 
 ## Composition rules
+
+The 2.5 examples are historical. Keep the selected model, source timing and
+sound. Verify the operation before using reference syntax, chained frames,
+extension or native sound. Flag an unsupported lock without changing it.
 
 - Resolve sound ownership: requested native dialogue, synchronized effects or
   ambience stay native when supported, including wordless clips. Exact masters

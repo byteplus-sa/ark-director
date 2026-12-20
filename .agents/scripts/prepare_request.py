@@ -20,6 +20,8 @@ from operation_store import (
 )
 from ruamel.yaml.error import YAMLError
 from validate_request import (
+    EXECUTION_STAGES,
+    LEGACY_SEEDANCE_MODELS,
     Finding,
     capability_digest,
     compute_request_hash,
@@ -236,7 +238,7 @@ def build_ordinary_final_intent(
     }
 
 
-def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
+def _assemble_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
     if not ASSET_PATTERN.fullmatch(args.asset):
         raise ValueError("Asset ID must contain only letters, digits, _ and -")
     prompt_file = relative_path(args.prompt)
@@ -261,11 +263,15 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
             raise ValueError("Destination binding requires version-2 capability evidence")
     elif args.provider or args.tool_schema_revision:
         raise ValueError("Destination binding requires --capabilities")
+    stage = getattr(args, "execution_stage", None)
     final_source = getattr(args, "ordinary_final_source", None)
     final_selection = getattr(args, "ordinary_final_selection", None)
     if final_source is not None or final_selection is not None:
         if not final_source or not final_selection or profile is None:
             raise ValueError("Ordinary final requires --ordinary-final-source, --ordinary-final-selection and version-2 capabilities")
+        if (stage is None and "seedance" in args.model.lower()
+                and args.model not in LEGACY_SEEDANCE_MODELS):
+            stage = "ordinary_final"
         profile["ordinary_final"] = build_ordinary_final_intent(
             root, final_source, final_selection
         )
@@ -306,7 +312,7 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         "prompt_sha256": hashlib.sha256(prompt_bytes).hexdigest(),
         "request_sha256": compute_request_hash(
             prompt_bytes, references, args.model, args.operation, params,
-            capability_profile=profile, **mode
+            capability_profile=profile, execution_stage=stage, **mode
         ),
         "references": references,
         "params": params,
@@ -317,10 +323,19 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         "cost": {"estimated": None, "confirmed": None, "currency": "USD"},
         "extensions": {
             "expected_output": relative_path(args.expected_output),
+            **({"execution_stage": stage} if stage is not None else {}),
             **({"capability_profile": profile} if profile is not None else {}),
         },
         **mode,
     }
+
+
+def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
+    request = _assemble_request(root, args)
+    findings = prepared_evidence_findings(root, request)
+    if findings:
+        raise ValueError("; ".join(finding.message for finding in findings))
+    return request
 
 
 def serialize(document: dict[str, Any]) -> str:
@@ -373,12 +388,14 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], list[Finding]]:
     adopting = bool(args.adopt_provider_task_id)
     provider_status = args.adopt_provider_status
     if adopting:
+        if not (args.register and args.write and args.capabilities):
+            raise ValueError("Adoption requires registration, a request file and capabilities")
         if provider_status is None and not args.adopt_terminal:
             provider_status = "submitted"
         require_provider_result(
             args.adopt_provider_task_id, provider_status, args.adopt_terminal
         )
-    request = build_request(root, args)
+    request = _assemble_request(root, args)
     findings = schema_findings(request, "generation-request.schema.json")
     result: dict[str, Any] = {"request_sha256": request["request_sha256"]}
     review = capabilities = None
@@ -443,11 +460,12 @@ def parser() -> argparse.ArgumentParser:
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--operation", required=True)
+    parser.add_argument("--execution-stage", choices=EXECUTION_STAGES)
     parser.add_argument("--param", action="append", default=[])
     parser.add_argument("--ref", action="append", default=[])
     parser.add_argument("--expected-output", required=True)
     parser.add_argument(
-        "--transport", choices=("ark-mcp", "arkcli", "curl"), default="ark-mcp"
+        "--transport", choices=("ark-mcp", "seed-mcp", "arkcli", "curl"), default="ark-mcp"
     )
     parser.add_argument("--operation-id")
     parser.add_argument("--schema-version", type=int, choices=(1, 2))

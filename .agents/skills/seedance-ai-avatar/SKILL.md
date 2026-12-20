@@ -62,9 +62,14 @@ Write the prompt from
 - **1:1 locked** take when the presenter will sit in a split-screen or card.
 - **9:16 camera-beat** take when the edit goes full-screen on the presenter.
 
-Settings: `generate_audio: true`, `watermark: false`, `resolution: "480p"` and
-boolean `draft: true` first, then promote the selected draft by `draft_task_id`
-to a supported final resolution. Duration: measured delivery or a native-language-informed read,
+Verify speech, audio reference and watermark controls for the selected route.
+Retained regular 2.5 and covered Premium bindings require `resolution: "480p"`
+and boolean `draft: true` first. Other models follow the execution profile.
+Ordinary takes omit all Draft controls and cannot be promoted. Use a fresh
+final after selection where preview is required. Promote by `draft_task_id`
+only for a selected eligible native task with verified promotion support.
+
+Estimate duration from measured delivery or a native-language-informed read,
 including pauses, onset and tail, within the supported clip length. About
 2.2 words/s is an English planning estimate, not a universal gate; allow roughly
 1 s for onset and at least 0.4 s of tail initially, then check actual delivery.
@@ -78,8 +83,8 @@ request JSON, a single submission and polling the provider task.
   wardrobe, accessories, props.
 - Run `speech_to_text` on the take audio and diff it against the script. No
   words from the voice clip may appear. Keep the word timings for captions.
-  Repeat the transcript and lip-sync checks on the promoted final: its audio is
-  not byte-identical to the draft's.
+  Repeat the transcript and lip-sync checks on the actual final. Its sound
+  and timing may differ from the preview.
 - Check lip-sync on close frames and on plosives, and that the last word ends
   before the clip does.
 - Listen for music or a second voice: native audio can add them despite a

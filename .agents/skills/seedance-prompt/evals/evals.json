@@ -420,6 +420,39 @@
         "Treats actor energy separately from camera and edit rhythm and requires readable action and delivery.",
         "Keeps 2.0 request limits and does not invent native Draft promotion."
       ]
+    },
+    {
+      "id": 2901,
+      "prompt": "Write a single continuous shot for dreamina-seedance-2-6-261215. The potter turns the cracked cup until the seam faces us. Keep the wheel squeak. I want a 1080p final. Can I promote my ordinary 720p test? Prompt only.",
+      "expected_output": "The wheel slows as the seam turns into view. Preserve the sound and 1080p target. Explain that an ordinary test cannot be promoted and a new render can vary.",
+      "files": [],
+      "expectations": [
+        "Keeps the exact model and requested continuous movement without adding cuts or speech.",
+        "Separates delivery intent from execution. No 480p Draft, promotion ID or automatic new test.",
+        "Keeps the wheel squeak and 1080p target, and explains that a fresh final may vary."
+      ]
+    },
+    {
+      "id": 2902,
+      "prompt": "Use dreamina-seedance-2-6-flash-261215 for the same cup turn. Write a prompt for a single quiet take. Discovery lists Flash but I have no verified endpoint or operation limits. Do not run it.",
+      "expected_output": "One usable, restrained prompt under the Flash pin. Leave unverified controls and access unresolved.",
+      "files": [],
+      "expectations": [
+        "Does not borrow reference, resolution, audio or Draft controls from another model.",
+        "Avoids a model switch, uploads, project setup or paid checks.",
+        "Produces a usable quiet cup-turn prompt while preserving the exact Flash pin."
+      ]
+    },
+    {
+      "id": 2903,
+      "prompt": "Prompt only for the fictional fixture-seedance-future-v1. Our verified edit profile has a 40 second limit, no Draft and no voice reference. Preserve my 32.5 second source, room tone and camera path. Change only the cup glaze to blue.",
+      "expected_output": "Describe the glaze change with the exact source timing, room tone and camera path intact. Keep the fictional selection and its supplied limits.",
+      "files": [],
+      "expectations": [
+        "Does not truncate, split or round to match an older duration range.",
+        "Uses no voice reference, automatic Draft or inferred promotion. No execution.",
+        "Limits the change to the blue glaze and preserves room tone and camera movement."
+      ]
     }
   ],
   "evaluation_note": "Judge semantic effectiveness. Exact delimiters remain checks only where the selected model grammar requires them; headings and paraphrases are not quality proxies."

@@ -407,12 +407,21 @@ references and UI metadata. Do not refresh hashes to hide unexplained changes.
   variation. Deterministic renders produce one exact version per specification.
   Explicit requested count or creative alternatives override the generative
   default.
-- Every new Seedance 2.5 generation starts with explicit `resolution: "480p"`
+- **Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+  `dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+  `draft` entirely, including false, and never use `draft_task_id`. Verify
+  the exact operation, output and access on the chosen route. Flash needs
+  project-specific access evidence beyond discovery. Keep explicit pins and
+  the existing unpinned default. Future Draft and promotion support must each
+  be verified separately.
+  Bind fresh nonlegacy Seedance execution to verified v2 evidence and an
+  explicit stage. Require a selected source when policy calls for preview.
+- Every new regular Seedance 2.5 or covered Premium generation starts with explicit `resolution: "480p"`
   and boolean `draft: true` in every review mode, including edits, extensions,
   probes and variants. Plain 480p is not a native Draft fallback: resolve
   conflicting capability evidence or transport before submission. Other models
-  without native Draft use an ordinary 480p test. Review and select before
-  advancing. New Seedance 2.5 generations have no skip-draft override.
+  use verified stage settings. Inspect and select required previews before
+  advancing. Retained native generations have no skip-draft override.
   Follow the production policy for promotion and final QA.
   Studio canvas size follows the delivery target.
 - Use the lowest suitable cost/resolution within the request. Set watermark

@@ -195,7 +195,7 @@ For new projects, record `review_mode: default` independently of
 means default for new actions, invalid values block production. Default means
 minimal inline preflight and actual output sanity, not a full prompt-review
 checklist or mandatory report. Plan one image unless a count is requested and
-native 480p Draft-first Seedance 2.5 video in both review modes.
+native 480p Draft-first regular Seedance 2.5 video in both review modes.
 Strict retains the detailed workflow. Neither review mode grants approval or
 changes existing user locks or requested scope.
 

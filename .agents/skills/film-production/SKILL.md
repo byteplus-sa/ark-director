@@ -114,11 +114,11 @@ department workflow.
 Read [production defaults](references/production-defaults.md) before the first
 paid video submission and again at assembly. In short:
 
-1. **Native Draft in both review modes.** Generate one image by default unless
-   the user specifies a count; strict uses three-image sets. Every new
-   Seedance 2.5 video uses boolean `draft: true` and `resolution: "480p"`.
-   Select before promotion and
-   re-check final audio; edit inputs only before a native Draft.
+1. **Verified stage in both review modes.** Generate one image by default
+   unless the user specifies a count. Strict uses three-image sets. Exact
+   standard Seedance 2.5 and Premium require boolean `draft: true` and
+   `resolution: "480p"`. Select before promotion. Other routes use verified
+   settings. An ordinary preview needs a fresh final. Check final audio again.
 2. **Audio route from sound ownership.** Native generated audio is sufficient
    unchanged when supported, including wordless
    pieces. Exact supplied masters or explicitly controlled post sound use

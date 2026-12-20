@@ -2,20 +2,20 @@
 
 Read [the entrypoint](../SKILL.md). Load this reference when planning a project's
 stage flow, before the first paid video submission, at assembly, and whenever a
-take needs a fix. These defaults are working practice, not provider guarantees. An explicit user instruction overrides any of them.
-Exact tool parameters live in the `ark-mcp` Seedance reference; this file says
-when to use them.
+take needs a fix. These defaults are working practice, not provider guarantees. Creative instructions override creative defaults. Required execution checks still apply.
+Verify controls against the live destination and the selected
+[execution profile](../../../contracts/seedance-execution-profiles.md).
 
 ## 1. Review depth and generation target
 
 Read `review_mode` from `project.md` independently of approval mode. Default
 uses minimal inline preflight and actual output sanity, no full checklist
-reports, and one image unless a count is requested. Every new Seedance 2.5
+reports, and one image unless a count is requested. Every new regular Seedance 2.5
 generation uses native Draft in both modes. Do not invent an inspection or approval.
 
 ### Native draft workflow
 
-Both modes plan Seedance 2.5 as a 480p Draft followed by a promotion.
+Both modes plan exact standard 2.5 and Premium as a 480p Draft followed by a promotion.
 
 1. Freeze and preflight the full request (prompt, ordered references, duration,
    ratio, `generate_audio`, task type) and submit it with boolean `draft: true`
@@ -33,11 +33,11 @@ Both modes plan Seedance 2.5 as a 480p Draft followed by a promotion.
    soundtrack is not byte-identical to the Draft's, and words or timing can
    move.
 
-Other models without native Draft use ordinary 480p tests; their finals are
-new paid requests that may change picture, timing or audio and need their own
-registration and mode-appropriate preflight. This is not a plain-480p fallback for 2.5. New 2.5
-generations have no skip-draft override. When a fix requires a prompt
-change, write a new Draft rather than promoting the old one.
+For other models use the verified execution profile. Ordinary previews omit
+Draft controls and need selection before a fresh, registered final with
+mode-appropriate preflight. Allow direct finals only within verified policy
+and scope. A prompt change needs a new take. A missing required Draft control
+blocks that route.
 
 ## 2. Choose the audio route at the brief
 

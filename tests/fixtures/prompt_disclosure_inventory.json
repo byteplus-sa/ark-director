@@ -4,9 +4,9 @@
     {
       "skill": "seedance-prompt",
       "before_lines": 1336,
-      "after_lines": 202,
+      "after_lines": 200,
       "before_bytes": 62913,
-      "entry_bytes": 11654,
+      "entry_bytes": 11528,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,21 +30,22 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22532,
+        "loaded_bytes": 22406,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedance-prompt-25-filipino",
       "before_lines": 1128,
-      "after_lines": 112,
+      "after_lines": 133,
       "before_bytes": 54248,
-      "entry_bytes": 6218,
+      "entry_bytes": 7768,
       "references": [
         ".agents/skills/seedance-prompt-25-filipino/references/audio-first.md",
         ".agents/skills/seedance-prompt-25-filipino/references/delivery-and-register.md",
         ".agents/skills/seedance-prompt-25-filipino/references/dialogue-repairs.md",
         ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/observed-failures.md",
         ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md",
         ".agents/skills/seedance-prompt-25-filipino/references/quick-reference.md",
         ".agents/skills/seedance-prompt-25-filipino/references/vocabulary.md",
@@ -60,7 +61,7 @@
           ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
           ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md"
         ],
-        "loaded_bytes": 12061,
+        "loaded_bytes": 14765,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -170,9 +171,9 @@
     {
       "skill": "seedance-music-video",
       "before_lines": 510,
-      "after_lines": 495,
+      "after_lines": 490,
       "before_bytes": 23387,
-      "entry_bytes": 25685,
+      "entry_bytes": 25341,
       "references": [
         ".agents/skills/seedance-music-video/references/music-repairs.md",
         ".agents/skills/seedance-music-video/references/music-video-recipes.md",
@@ -187,7 +188,7 @@
         "files": [
           ".agents/skills/seedance-music-video/SKILL.md"
         ],
-        "loaded_bytes": 25685,
+        "loaded_bytes": 25341,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },

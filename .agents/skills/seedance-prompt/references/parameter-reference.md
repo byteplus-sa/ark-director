@@ -3,6 +3,15 @@
 Focused reference for `seedance-prompt`. Read [the entrypoint](../SKILL.md) for
 mode selection and caller responsibilities.
 
+**Release check, 20 December 2026.** On ModelArk, regular Seedance 2.6
+(`dreamina-seedance-2-6-261215`) offers 720p, 1080p and 4K. For this release
+and Flash (`dreamina-seedance-2-6-flash-261215`), omit `draft` and
+`draft_task_id`. Neither has native Draft or promotion. Flash discovery is
+provisional. Verify its operation, limits and access independently. For later
+revisions check the [capability table](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
+and the active tool before using any new controls. Keep this check outside
+the creative prompt.
+
 These historical API snapshots describe named exact bindings, not live
 capability evidence or generic creative defaults. They are not inherited by
 Flash, Fast, Mini or unknown variants. Verify every control, duration, resolution,

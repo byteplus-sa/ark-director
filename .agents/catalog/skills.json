@@ -4,7 +4,7 @@
     "seedance-prompt": {
       "kind": "leaf",
       "description": "Write and refine Seedance video prompts, including reference, edit and extension briefs. Use for any Seedance model. Do not use for image prompts, media execution or account setup.",
-      "readme_summary": "Compose Seedance prompts with 2.5-based conventions for any selected exact model, including reference-guided shots, source-preserving edits and extensions, with focused action, staging, audio, keyframe and repair guidance.",
+      "readme_summary": "Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -120,8 +120,8 @@
     },
     "blender-to-seedance": {
       "kind": "orchestrator",
-      "description": "End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video. Builds a graybox previz in Blender (primitives, color-coded proxies, spline camera), renders it to a 24fps MPEG-4 viewport-style clip, uploads it, and submits a video-to-video task where the previz is the locked motion and camera master and the prompt only dresses the world (characters, locations, materials, style). Composes the blender-* skills (build), seedance-prompt blockout grammar (prompt), ark-mcp (submit/poll/download), and seed-genjutsu's save/manifest pattern. This is an orchestrator skill: it delegates the build to the blender-* skills, the grammar to seedance-prompt, submission to ark-mcp, and stage review to the project's Studio project. Use whenever the user wants to direct a shot from 3D \u2014 \"blockout to video\", \"graybox previz to Seedance\", \"3D to Seedance\", \"previz the camera then render\", \"Blender blocking to Seedance\" \u2014 or wants camera, cuts, and timing locked down before spending video credits.",
-      "readme_summary": "End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video.",
+      "description": "End-to-end pipeline that turns a Blender blockout into a Seedance video. Builds a graybox previz in Blender (primitives, color-coded proxies, spline camera), renders it to a 24fps MPEG-4 viewport-style clip, uploads it, and submits a video-to-video task where the previz is the locked motion and camera master and the prompt only dresses the world (characters, locations, materials, style). Composes the blender-* skills (build), seedance-prompt blockout grammar (prompt), ark-mcp (submit/poll/download), and seed-genjutsu's save/manifest pattern. This is an orchestrator skill: it delegates the build to the blender-* skills, the grammar to seedance-prompt, submission to ark-mcp, and stage review to the project's Studio project. Use whenever the user wants to direct a shot from 3D \u2014 \"blockout to video\", \"graybox previz to Seedance\", \"3D to Seedance\", \"previz the camera then render\", \"Blender blocking to Seedance\" \u2014 or wants camera, cuts, and timing locked down before spending video credits.",
+      "readme_summary": "End-to-end pipeline that turns a Blender blockout into a Seedance video with the selected model and verified motion controls.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -273,7 +273,7 @@
     },
     "seedance-camera-presets": {
       "kind": "leaf",
-      "description": "Turn a named camera move or preset \u2014 dolly, pan, tilt, orbit, crane, jib, tracking, handheld, FPV, aerial, bullet time, dolly zoom, crash zoom, whip pan, optical zoom, Dutch angle, one-take, or static \u2014 or a shot framing (single, two-shot, over-the-shoulder, over-the-hip, point of view, insert) \u2014 into a canonical, drop-in Camera block for the Seedance 2.5 six-part prompt formula. Use when the user asks for a camera preset, camera movement style, shot framing, or a shot's camera treatment, and when a shot plan names a move or framing to word. Bullet time here is the camera-orbit technique (freeze + orbit); speed-ramp and slow-mo timing belong to seedance-pacing-presets. One-take here is the pass-through camera path; single-shot no-cuts pacing belongs to seedance-pacing-presets. Lens and focal-length optics belong to seedance-lens-presets.",
+      "description": "Turn a named camera move or preset \u2014 dolly, pan, tilt, orbit, crane, jib, tracking, handheld, FPV, aerial, bullet time, dolly zoom, crash zoom, whip pan, optical zoom, Dutch angle, one-take, or static \u2014 or a shot framing (single, two-shot, over-the-shoulder, over-the-hip, point of view, insert) \u2014 into a canonical, drop-in Camera block for the selected Seedance model. Use when the user asks for a camera preset, camera movement style, shot framing, or a shot's camera treatment, and when a shot plan names a move or framing to word. Bullet time here is the camera-orbit technique (freeze + orbit); speed-ramp and slow-mo timing belong to seedance-pacing-presets. One-take here is the pass-through camera path; single-shot no-cuts pacing belongs to seedance-pacing-presets. Lens and focal-length optics belong to seedance-lens-presets.",
       "readme_summary": "Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -300,8 +300,8 @@
     },
     "seedance-frame-break": {
       "kind": "leaf",
-      "description": "Write and QA Seedance 2.5 prompts for the frame-break pop-out effect (3D billboard look): two solid black bars at the top and bottom of a 16:9 frame with the subject's nearest limbs or clothing drawn in front of the bars in full colour, so the subject bursts toward the viewer. Covers the three-layer prompt contract, four timed stages with observable End states, a fixed camera, scenic backdrops, a product-hero variant, failure repairs and a frame-based pixel check of bar thickness and overlap. Use for pop-out, frame-break, 3D billboard, a character bursting out of black bars, or a product hero ad whose product breaks the frame. Not for ordinary cinematic letterbox, general camera moves (seedance-camera-presets), the base prompt grammar (seedance-prompt), edits to existing footage, or task submission.",
-      "readme_summary": "Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap.",
+      "description": "Write and QA Seedance prompts for the frame-break pop-out effect (3D billboard look): two solid black bars at the top and bottom of a 16:9 frame with the subject's nearest limbs or clothing drawn in front of the bars in full colour, so the subject bursts toward the viewer. Covers the three-layer prompt contract, four timed stages with observable End states, a fixed camera, scenic backdrops, a product-hero variant, failure repairs and a frame-based pixel check of bar thickness and overlap. Use for pop-out, frame-break, 3D billboard, a character bursting out of black bars, or a product hero ad whose product breaks the frame. Not for ordinary cinematic letterbox, general camera moves (seedance-camera-presets), the base prompt grammar (seedance-prompt), edits to existing footage, or task submission.",
+      "readme_summary": "Write and QA Seedance frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -309,8 +309,8 @@
     },
     "seedance-graybox-world": {
       "kind": "leaf",
-      "description": "Write Seedance 2.5 prompts for the Blender gray look \u2014 an untextured gray graybox / blockout 3D world with matcap-style shading, ambient-occlusion depth, a neutral gray viewport background, and clean mechanical motion, like Blender's Solid viewport or Material Preview on default gray materials. Use whenever the user asks for a \"Blender-like world\", \"gray world\", graybox, blockout, untextured 3D, previs or previz look, whitebox, layout pass, matcap gray, neutral gray studio, or a video that must look like a default Blender viewport render \u2014 even if they never say \"graybox\". Use only when gray IS the desired final look; when the user wants a coarse or fine blockout reference to re-render into final materials, use seedance-prompt's blockout-reference mode instead.",
-      "readme_summary": "Writes Seedance 2.5 prompts for the Blender gray look \u2014 an untextured gray graybox/blockout 3D world with matcap-style shading, ambient-occlusion depth, and a neutral gray viewport background, like Blender's Solid viewport. Use when gray IS the desired final look, not just a previs reference.",
+      "description": "Write Seedance prompts for the Blender gray look \u2014 an untextured gray graybox / blockout 3D world with matcap-style shading, ambient-occlusion depth, a neutral gray viewport background, and clean mechanical motion, like Blender's Solid viewport or Material Preview on default gray materials. Use whenever the user asks for a \"Blender-like world\", \"gray world\", graybox, blockout, untextured 3D, previs or previz look, whitebox, layout pass, matcap gray, neutral gray studio, or a video that must look like a default Blender viewport render \u2014 even if they never say \"graybox\". Use only when gray IS the desired final look; when the user wants a coarse or fine blockout reference to re-render into final materials, use seedance-prompt's blockout-reference mode instead.",
+      "readme_summary": "Writes Seedance prompts for the Blender gray look \u2014 an untextured gray graybox/blockout 3D world with matcap-style shading, ambient-occlusion depth, and a neutral gray viewport background, like Blender's Solid viewport. Use when gray IS the desired final look, not just a previs reference.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -543,8 +543,8 @@
     },
     "ugc-motion-presets": {
       "kind": "leaf",
-      "description": "Turn a named UGC motion preset into a canonical Seedance 2.5 prompt block. Use when the user names one of the 45 presets (Atomic, Outfit Switch, Eating Zoom, Group Photo, Yacht, ...) or asks for preset-style UGC motion \u2014 reaction, selfie, fashion, eating, VFX spectacle, action, timelapse, or multi-shot formats. Persuasion angle, claims, and CTA belong to ugc-ad-modes; prompt grammar belongs to seedance-prompt. Presets with a locked-off camera block record `format_static_by_design`; multi-shot presets take a shot plan. Never generates media.",
-      "readme_summary": "Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a canonical Seedance 2.5 prompt block with reference bindings, duration, and constraint flags.",
+      "description": "Turn a named UGC motion preset into a Seedance prompt block. Use when the user names one of the 45 presets (Atomic, Outfit Switch, Eating Zoom, Group Photo, Yacht, ...) or asks for preset-style UGC motion \u2014 reaction, selfie, fashion, eating, VFX spectacle, action, timelapse, or multi-shot formats. Persuasion angle, claims, and CTA belong to ugc-ad-modes; prompt grammar belongs to seedance-prompt. Presets with a locked-off camera block record `format_static_by_design`; multi-shot presets take a shot plan. Never generates media.",
+      "readme_summary": "Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a Seedance prompt block with reference bindings, duration, and constraint flags.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -588,7 +588,7 @@
     },
     "seedance-effects-studio": {
       "kind": "orchestrator",
-      "description": "Orchestrator. Offer a menu of 45 named video effects (street colossus, incline, clones, melting, world morphing, eyes in, bullet time, earth zoom, smash and grab and more), let the user pick one, inspect their photo or clip, write that effect's Seedance 2.5 prompt from its recipe, apply mode-appropriate preflight, submit through ark-mcp, and inspect and select the take under approval_mode. Both review modes retain native Draft-first generation; strict adds detailed review. Sequences seedance-prompt, optional prompt-review, ark-mcp, seed-genjutsu (video-to-video effects), the Studio project and the post tools named in each recipe. Use when the user wants a named visual effect applied to their own photo, product or clip, or asks what effects are available. Not for free-form prompts (seedance-prompt), whole-clip restyles that are not on the menu (seed-genjutsu), or multi-scene films (film-production).",
+      "description": "Orchestrate a named Seedance effect on a photo, product or clip. Offer the 45-effect menu when requested. Use for effect recipes and authorized execution, excluding free-form edits and full films.",
       "readme_summary": "Select a named effect recipe for the current source, preserve observed identity and wardrobe, and validate supported generation in the owning project's workflow.",
       "dependencies": [],
       "source_revision": "workspace",

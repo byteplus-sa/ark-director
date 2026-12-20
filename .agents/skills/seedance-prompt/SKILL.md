@@ -5,11 +5,11 @@ description: Write and refine Seedance video prompts, including reference, edit 
 
 # Seedance Prompt
 
-Compose one paste-ready prompt package from the current brief. Use Seedance 2.5
-prompting practice as the foundation, retaining useful Seedance 2.0 practices
-for stable subject definitions, indexed references and spatial continuity.
-These are creative conventions, not universal API requirements. Preserve the
-selected exact model; this skill does not choose a newer model or change defaults.
+Compose one paste-ready prompt from the brief for the selected exact model.
+Keep identity, ordered reference roles, space and sound consistent. Write
+what the viewer should see and hear in language that fits the scene. Keep
+execution controls separate. A version name, genre or language never
+selects a model or changes the caller's defaults.
 
 This leaf does not load sibling skills, save files, initialize a project,
 upload references, submit or generate media. The calling agent owns any

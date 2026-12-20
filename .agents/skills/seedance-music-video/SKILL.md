@@ -18,7 +18,7 @@ owns verified adapter syntax, model/operation review applicability before genre
 or language, and execution. Historical 2.5 bracket and staging examples below
 are not inherited by another model.
 
-Write ready-to-use Seedance 2.5 prompts for music videos. The music is the
+Write ready-to-use Seedance prompts for music videos. The music is the
 fixed brief: every visual decision is planned backward from the track's
 sections, beats, and energy. Make the format, the song map, the beat contract,
 and the brief-derived treatment visible in the prompt, not just the scene content.
@@ -357,12 +357,12 @@ remain valid. Re-check mouth timing for any lip-synced performance.
 
 ### 5. Right-size the scenes
 
-Generate per section at its natural duration (4–30s), not per 30-second block.
-One song section, one primary event, one visible end state per generation.
-Chain approved sections via `return_last_frame` / `first_frame` with a shared
-reference bundle and assemble in post. Reserve a 30s single-pass for a genuine
-continuous take (one unbroken performance) where seamless motion across section
-boundaries matters more than per-scene iteration. Check the selected operation’s extension support before using the previous take.
+Plan by musical section or by the requested continuous take. Keep the exact
+timecodes, fractional boundaries, master and intended transitions. Verify
+duration and reference limits against the chosen operation before generation.
+If the section exceeds them, propose a musically appropriate split with the
+same reference bundle and assemble only with approval. Never pad to a model
+limit. Preserve a requested one-take and surface any conflict.
 
 When the user asks for a lyric video, keep the imagery simple, text-free and
 legible, with a stated calm zone (for example the lower third or a dim sky)

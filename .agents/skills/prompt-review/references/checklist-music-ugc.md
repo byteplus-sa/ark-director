@@ -64,8 +64,9 @@ Source skill: `seedance-music-video`
 
 ### Structure
 
-13. **Right-sized (4–30s).** One song section per pass, or an explicit
-    continuous one-take. Not padded to fill 30s.
+13. **Duration.** Preserve the exact section or continuous take, including
+    fractional timing. Check verified operation limits before submission.
+    Flag a mismatch without padding, rounding or splitting by default.
 
 14. **Treatment summary is optional.** When useful, summarize brief-derived
     continuity, coherent hybrid choices and deliberate section transitions.

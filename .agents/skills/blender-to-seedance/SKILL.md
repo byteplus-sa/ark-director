@@ -1,7 +1,7 @@
 ---
 name: blender-to-seedance
 description: >
-  End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video.
+  End-to-end pipeline that turns a Blender blockout into a Seedance video.
   Builds a graybox previz in Blender (primitives, color-coded proxies, spline
   camera), renders it to a 24fps MPEG-4 viewport-style clip, uploads it, and
   submits a video-to-video task where the previz is the locked motion and camera
@@ -20,7 +20,7 @@ description: >
 
 # Blender to Seedance
 
-Turn a Blender blockout into a Seedance 2.5 video by making the **previz render
+Turn a Blender blockout into a Seedance video by making the **previz render
 the motion master**. The model dresses the world; the 3D scene owns the camera,
 cuts, blocking, and timing.
 
@@ -142,11 +142,12 @@ manifest. The prompt's job is to dress the world, never to re-choreograph it.
      `omni_reference_task_type=edit`; `edit_video` is a Seedance 2.0 value that
      the 2.5 tool rejects. Recheck the accepted values before submission,
    - `@Video 1` = presigned previz URL,
-   - `resolution="480p"` and boolean `draft: true` for every new draft and
-     iteration in every review mode. Resolve capability or transport conflicts
-     before submission; never drop `draft` to use plain 480p. After passing
-     draft review and selection, promote by `draft_task_id` to a supported
-     delivery target, then inspect the final again,
+   - the verified stage for the selected model and operation. Each regular
+     Seedance 2.5 iteration requires `resolution: "480p"` and boolean
+     `draft: true`. Resolve unsupported combinations before submitting.
+     After temporal QA and selection, register a separate promotion for an
+     eligible native `draft_task_id` or a fresh final for an ordinary preview.
+     Keep both provider IDs and repeat QA on the final,
    - `generate_audio` as chosen in preflight step 5,
    - verify previz duration against the live edit limit; omit auto-locked
      `duration` and `ratio` parameters,

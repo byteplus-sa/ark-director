@@ -29,7 +29,7 @@ it does not supply a new winner, emotional arc or compulsory fighting style.
 - The caller owns authorization, canon, reference selection,
   generation, request registration, draft tracking, prompt
   review, media inspection and approval. This skill grants none of them.
-  For new Seedance 2.5 requests, the caller must use native Draft mode with
+  For new regular Seedance 2.5 requests, the caller must use native Draft mode with
   explicit `resolution: "480p"` and boolean `draft: true`, including edits and
   retries. Never fall back to ordinary 480p or promise a final from this plan.
 - Do not bind storyboards, panels, sheets or animatics as video references.

@@ -1,8 +1,12 @@
 # Generation flow
 
-Exact calls, parameters, records and checks for stages 6 to 10 of the
-[orchestrator procedure](../SKILL.md). Recheck the live `ark-mcp` tool schema
-before relying on a field.
+Use the [procedure](../SKILL.md) with the current project execution profile.
+The concrete Draft settings and legacy wrapper calls below describe the
+retained regular 2.5 route only. Verify the live schema and use the selected
+transport. For current 2.6 and Flash omit `draft` and `draft_task_id`, use
+an evidenced ordinary preview if required and create a fresh selected final.
+Never promote an ordinary task. A direct final requires scope and policy
+that permit skipping previews. Preserve the selected reference and audio roles.
 
 ## Project
 

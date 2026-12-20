@@ -43,6 +43,9 @@ LEGACY_SEEDANCE_MODELS = NATIVE_DRAFT_MODELS | frozenset(
 VIDEO_OPERATIONS = frozenset(
     {"generate", "edit", "extend", "generate_variations"}
 )
+EXECUTION_STAGES = (
+    "ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion"
+)
 PROMOTION_PARAMETERS = frozenset(
     {
         "draft_task_id",
@@ -129,6 +132,7 @@ def compute_request_hash(
     approval_mode: str | None = None,
     project_sha256: str | None = None,
     capability_profile: Any = None,
+    execution_stage: str | None = None,
 ) -> str:
     body: dict[str, Any] = {
         "prompt_sha256": hashlib.sha256(prompt_bytes).hexdigest(),
@@ -152,6 +156,8 @@ def compute_request_hash(
         ]
     if capability_profile is not None:
         body["capability_profile"] = capability_profile
+    if execution_stage is not None:
+        body["execution_stage"] = execution_stage
     return hashlib.sha256(
         json.dumps(
             body,
@@ -612,6 +618,10 @@ def request_profile(request: dict[str, Any]) -> Any:
     return request.get("extensions", {}).get("capability_profile")
 
 
+def execution_stage(request: dict[str, Any]) -> str | None:
+    return request.get("extensions", {}).get("execution_stage")
+
+
 def ordinary_final_intent(request: dict[str, Any]) -> Any:
     bound = request_profile(request)
     return bound.get("ordinary_final") if isinstance(bound, dict) else None
@@ -671,6 +681,73 @@ def persisted_profile_findings(request: dict[str, Any]) -> list[Finding]:
     return capability_findings(request, evidence)
 
 
+def video_stage_findings(
+    request: dict[str, Any], evidence: dict[str, Any]
+) -> list[Finding]:
+    from seedance_constraints import constraint_error
+
+    stage = execution_stage(request)
+    params = request["params"]
+    preview = evidence["preview"]
+    native, promotion = preview["native_draft"], preview["promotion"]
+    for controls in (params, preview["parameters"]):
+        error = constraint_error(
+            request["model"], request["operation"], controls, evidence,
+            native=native is True, promotion=promotion is True,
+        )
+        if error:
+            return [Finding("model.supported_mode", error)]
+    if stage not in EXECUTION_STAGES:
+        return [Finding("model.preview_unknown", "Select an explicit execution stage")]
+    required = evidence.get("workspace_policy", {}).get("preview_required")
+    if required is None:
+        return [Finding("model.preview_unknown", "Missing explicit workspace preview policy")]
+    if (stage == "ordinary_final") != ("ordinary_final" in request_profile(request)):
+        return [Finding("model.preview_controls", "Stage must match ordinary-final selection")]
+    if stage in ("native_draft", "promotion"):
+        if native is not True:
+            return [Finding("model.preview_unknown", "Native Draft support is not verified")]
+        if stage == "promotion":
+            if (promotion is not True or not is_draft_promotion(params)
+                    or params.get("resolution") not in preview.get("promotion_resolutions", [])
+                    or not preview.get("promotion_lifetime_seconds")):
+                return [Finding("seedance.draft_promotion", "Verify promotion support, target, lifetime and task")]
+            return []
+        if "draft_task_id" in params or (
+            "draft" in params
+            and (params["draft"] is not True or preview["parameters"].get("draft") is not True)
+        ):
+            return [Finding("model.preview_controls", "Conflicting native Draft controls")]
+    else:
+        if preview.get("ordinary") is not True or native is not False or promotion is not False:
+            return [Finding("model.preview_unknown", "Verify ordinary output and non-native preview mechanics")]
+        if "draft" in params or "draft_task_id" in params:
+            return [Finding("model.preview_controls", "Ordinary outputs cannot use Draft controls")]
+        if stage == "direct_final" and required:
+            return [Finding("model.preview_controls", "Workspace policy requires a selected preview")]
+        if stage != "ordinary_preview":
+            return []
+    return preview_control_findings(params, preview["parameters"])
+
+
+def preview_control_findings(params: dict[str, Any], controls: dict[str, Any]) -> list[Finding]:
+    if not controls or any(
+        key not in params or not Draft202012Validator({"const": value}).is_valid(params[key])
+        for key, value in controls.items()
+    ):
+        return [Finding("model.preview_controls", "Request does not match verified preview controls")]
+    return []
+
+
+def is_video_operation(request: dict[str, Any]) -> bool:
+    model = request["model"]
+    if "seedance" in model.lower() and model not in LEGACY_SEEDANCE_MODELS:
+        from seedance_constraints import VIDEO_VERBS
+
+        return request["operation"] in VIDEO_VERBS
+    return request["operation"] in VIDEO_OPERATIONS
+
+
 def native_draft_findings(
     request: dict[str, Any], evidence: Any = None
 ) -> list[Finding]:
@@ -681,6 +758,20 @@ def native_draft_findings(
             return malformed
         evidence = bound["evidence"]
     legacy_native = request["model"] in NATIVE_DRAFT_MODELS
+    seedance = "seedance" in request["model"].lower()
+    stage = execution_stage(request)
+    if seedance and not is_video_operation(request):
+        return [Finding("model.supported_mode", "Select a supported Seedance operation, not a tool name")]
+    if seedance and evidence is not None and "support" in evidence and evidence["support"] != "verified":
+        return [Finding("model.supported_mode", "Seedance operation support is unresolved")]
+    if seedance and request["model"] not in LEGACY_SEEDANCE_MODELS:
+        if bound is None:
+            return [Finding("model.profile_required", "New Seedance binding requires a verified operation profile")]
+        return video_stage_findings(request, evidence)
+    if stage is not None:
+        expected = "promotion" if is_draft_promotion(request["params"]) else "native_draft"
+        if not legacy_native or stage != expected:
+            return [Finding("model.preview_controls", "Inapplicable or conflicting execution stage")]
     if request["operation"] not in VIDEO_OPERATIONS:
         return []
     if evidence is not None and evidence.get("schema_version") == 2:
@@ -699,21 +790,14 @@ def native_draft_findings(
             if "draft" in request["params"] or "draft_task_id" in request["params"]:
                 return [Finding("seedance.ordinary_final", "Ordinary finals cannot use Draft controls")]
             return []
-        controls = preview["parameters"]
-        if not controls or any(
-            key not in request["params"]
-            or not Draft202012Validator({"const": value}).is_valid(request["params"][key])
-            for key, value in controls.items()
-        ):
-            return [Finding("model.preview_controls", "Request does not match verified preview controls")]
+        if errors := preview_control_findings(request["params"], preview["parameters"]):
+            return errors
         if preview["native_draft"] is not True and (
             "draft" in request["params"] or "draft_task_id" in request["params"]
         ):
             return [Finding("model.preview_controls", "Non-native preview cannot use Draft controls")]
         if not legacy_native:
             return []
-    elif request["model"] not in LEGACY_SEEDANCE_MODELS and "seedance" in request["model"].lower():
-        return [Finding("model.profile_required", "New Seedance binding requires a verified operation profile")]
     if not legacy_native:
         return []
     params = request["params"]
@@ -749,7 +833,7 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
             or not isinstance(intent["selection"], dict)
         ):
             raise ValueError("Malformed ordinary-final intent")
-        if request["operation"] not in VIDEO_OPERATIONS or request["schema_version"] != 2:
+        if not is_video_operation(request) or request["schema_version"] != 2:
             raise ValueError("Ordinary final requires a version-2 video request")
         if persisted_profile_findings(request) or native_draft_findings(request):
             raise ValueError("Ordinary final requires current non-native capability evidence")
@@ -769,8 +853,12 @@ def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding
             or source["submission_status"] != "terminal"
             or source["provider_status"] != "succeeded"
             or not source["provider_task_id"]
+            or sum(task["provider_task_id"] == source["provider_task_id"]
+                   for task in registry["tasks"]) != 1
             or source["review_status"] == "rejected"
             or not isinstance(source_profile, dict)
+            or (execution_stage(request) == "ordinary_final"
+                and execution_stage(source) != "ordinary_preview")
             or "ordinary_final" in source_profile
             or source_profile != {key: value for key, value in bound.items()
                                   if key != "ordinary_final"}
@@ -870,15 +958,34 @@ def draft_input_findings(root: Path, draft: dict[str, Any]) -> list[Finding]:
             draft["params"], approval_mode=draft.get("approval_mode"),
             project_sha256=draft.get("project_sha256"),
             capability_profile=request_profile(draft),
+            execution_stage=execution_stage(draft),
         )
         if digest != draft["request_sha256"] or hashlib.sha256(prompt).hexdigest() != draft["prompt_sha256"]:
             return [Finding("seedance.draft_promotion_source", "Selected Draft inputs changed")]
+        if execution_stage(draft) is not None and (changed := project_mode_findings(root, draft)):
+            return changed
         return reference_findings(
             root, draft["references"], prompt.decode("utf-8"), draft["schema_version"],
             model=draft["model"],
         )
     except (OSError, ValueError, UnicodeError) as error:
         return [Finding("seedance.draft_promotion_source", str(error))]
+
+
+def provider_creation_time(value: str) -> datetime:
+    created = datetime.fromisoformat(value)
+    if created.tzinfo is None or created > datetime.now(UTC):
+        raise ValueError("Provider creation time must include a timezone and cannot be in the future")
+    return created
+
+
+def promotion_current(draft: dict[str, Any]) -> bool:
+    created = draft.get("extensions", {}).get("provider_created_at")
+    lifetime = request_profile(draft)["evidence"]["preview"].get("promotion_lifetime_seconds")
+    if not created or not lifetime:
+        return False
+    age = (datetime.now(UTC) - provider_creation_time(created)).total_seconds()
+    return bool(0 <= age < lifetime)
 
 
 def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Finding]:
@@ -905,10 +1012,11 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
             message = f"draft_task_id {task_id} names no registered operation"
         elif not (
             draft["model"] == request["model"]
+            and draft["operation"] == request["operation"]
             and draft["transport"] == request["transport"]
             and (draft["model"] in NATIVE_DRAFT_MODELS or request_profile(draft) is not None)
         ):
-            message = f"{draft['operation_id']} is not a 480p draft of this model"
+            message = f"{draft['operation_id']} does not match the requested model, operation or transport"
         elif draft["submission_status"] != "terminal" or draft["provider_status"] != "succeeded":
             message = f"{draft['operation_id']} is not a successful terminal native Draft"
         elif request_profile(draft) != request_profile(request):
@@ -921,7 +1029,7 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
         ):
             message = "Selected task has no verified native promotion mechanics"
         elif (
-            draft["operation"] not in VIDEO_OPERATIONS
+            not is_video_operation(draft)
             or is_draft_promotion(draft["params"])
             or native_draft_findings(draft)
         ):
@@ -930,6 +1038,10 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
                 if draft["model"] in NATIVE_DRAFT_MODELS
                 else f"{draft['operation_id']} is not a native preview matching verified controls"
             )
+        elif execution_stage(request) == "promotion" and draft["model"] not in LEGACY_SEEDANCE_MODELS and (
+            execution_stage(draft) != "native_draft" or not promotion_current(draft)
+        ):
+            message = "Native Draft source is missing its creation time or outside the promotion window"
         elif draft_input_findings(root, draft):
             message = "Selected Draft prompt, request hash or inherited references changed"
         elif not draft_selected(root, draft):
@@ -1214,8 +1326,11 @@ def prepared_evidence_findings(
     findings = schema_findings(request, "generation-request.schema.json")
     if findings:
         return findings
-    findings.extend(persisted_profile_findings(request))
-    if not existing_submission:
+    if existing_submission:
+        findings.extend(persisted_profile_findings(request))
+    else:
+        if "provider_created_at" in request.get("extensions", {}):
+            findings.append(Finding("submission.reconcile_unknown", "Fresh requests have no provider creation time"))
         findings.extend(native_draft_findings(request))
     root = Path(project_root).resolve()
     findings.extend(ordinary_final_findings(root, request))
@@ -1247,6 +1362,7 @@ def prepared_evidence_findings(
             approval_mode=request.get("approval_mode"),
             project_sha256=request.get("project_sha256"),
             capability_profile=request_profile(request),
+            execution_stage=execution_stage(request),
         )
         if digest != request["request_sha256"]:
             findings.append(

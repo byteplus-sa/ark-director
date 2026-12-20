@@ -20,6 +20,7 @@ from validate_request import (
     contained_path,
     parse_frontmatter,
     prepared_evidence_findings,
+    provider_creation_time,
     request_review_findings,
     schema_findings,
     studio_project,
@@ -191,13 +192,8 @@ def prepare_operation(
     review: dict[str, Any] | None,
     required_rule_ids: list[str],
     allow_board_references: bool = False,
-    *,
-    existing_submission: bool = False,
 ) -> None:
-    findings = validate_request(
-        root, request, capabilities, allow_board_references,
-        existing_submission=existing_submission,
-    )
+    findings = validate_request(root, request, capabilities, allow_board_references)
     findings.extend(request_review_findings(
         root, review, request.get("request_sha256", ""), required_rule_ids
     ))
@@ -205,7 +201,6 @@ def prepare_operation(
         raise ValueError("; ".join(finding.message for finding in findings))
     register_operation(
         root, request, capabilities, review, required_rule_ids, allow_board_references,
-        existing_submission=existing_submission,
     )
 
 
@@ -216,13 +211,26 @@ def register_operation(
     review: dict[str, Any] | None,
     required_rule_ids: list[str],
     allow_board_references: bool = False,
+) -> None:
+    _register_operation(
+        root, request, capabilities, review, required_rule_ids, allow_board_references
+    )
+
+
+def _register_operation(
+    root: Path,
+    request: dict[str, Any],
+    capabilities: dict[str, Any],
+    review: dict[str, Any] | None,
+    required_rule_ids: list[str],
+    allow_board_references: bool,
     *,
-    existing_submission: bool = False,
+    adopted: tuple[str, str, bool] | None = None,
 ) -> None:
     with selection_lock(root), registry_lock(root) as path:
         findings = validate_request(
             root, request, capabilities, allow_board_references,
-            existing_submission=existing_submission,
+            existing_submission=adopted is not None,
         )
         findings.extend(
             request_review_findings(
@@ -241,7 +249,19 @@ def register_operation(
             raise ValueError(
                 "Operation or asset identity already exists; reconcile or use an explicitly authorized new take"
             )
-        registry["tasks"].append(deepcopy(request))
+        record = deepcopy(request)
+        if adopted is not None:
+            task_id, status, terminal = adopted
+            require_provider_result(task_id, status, terminal)
+            if any(item["provider_task_id"] == task_id for item in registry["tasks"]):
+                raise ValueError("Provider task ID already belongs to another operation")
+            record.update(
+                submission_status="terminal" if terminal else "acknowledged",
+                provider_task_id=task_id, provider_status=status,
+            )
+            if schema_findings(record, "generation-request.schema.json"):
+                raise ValueError("Adoption requires a valid provider acknowledgment")
+        registry["tasks"].append(record)
         replace_registry(path, registry)
 
 
@@ -255,49 +275,11 @@ def adopt_submitted_operation(
     provider_status: str,
     terminal: bool,
 ) -> None:
-    require_provider_result(provider_task_id, provider_status, terminal)
-    prepare_operation(
-        root,
-        request,
-        capabilities,
-        review,
-        required_rule_ids,
+    _register_operation(
+        root, request, capabilities, review, required_rule_ids,
         allow_board_references=True,
-        existing_submission=True,
+        adopted=(provider_task_id, provider_status, terminal),
     )
-    operation_id = request["operation_id"]
-    try:
-        transition_operation(
-            root,
-            operation_id,
-            "prepared",
-            "submitting",
-            allow_board_references=True,
-            existing_submission=True,
-        )
-        transition_operation(
-            root,
-            operation_id,
-            "submitting",
-            "acknowledged",
-            provider_task_id=provider_task_id,
-            provider_status=provider_status,
-        )
-        if terminal:
-            transition_operation(
-                root,
-                operation_id,
-                "acknowledged",
-                "terminal",
-                provider_status=provider_status,
-            )
-    except ValueError as error:
-        raise ValueError(
-            f"{operation_id} is registered but adoption stopped part-way ({error}); "
-            "inspect task_ids.json and finish the transitions for the known "
-            f"provider task {provider_task_id}, never resubmit; a request that "
-            "references a storyboard file needs allow_board_references=True"
-        ) from error
 
 
 def reconcile_terminal_operation(
@@ -361,7 +343,7 @@ def transition_operation(
     provider_status: str | None = None,
     allow_board_references: bool = False,
     *,
-    existing_submission: bool = False,
+    provider_created_at: str | None = None,
 ) -> None:
     if new_status not in TRANSITIONS.get(expected_status, set()):
         raise ValueError(
@@ -384,7 +366,6 @@ def transition_operation(
                 root,
                 record,
                 allow_board_references,
-                existing_submission=existing_submission,
             )
             if evidence_findings:
                 raise ValueError(
@@ -412,6 +393,14 @@ def transition_operation(
                 record["provider_status"] if provider_status is None else provider_status,
                 True,
             )
+        if provider_created_at is not None:
+            if (not task_id or new_status not in {"acknowledged", "terminal"}
+                    or record.get("extensions", {}).get("execution_stage") != "native_draft"):
+                raise ValueError("A provider creation time requires an acknowledged native Draft")
+            provider_creation_time(provider_created_at)
+            extensions = record["extensions"]
+            if extensions.setdefault("provider_created_at", provider_created_at) != provider_created_at:
+                raise ValueError("A provider creation time cannot be replaced")
         record["submission_status"] = new_status
         if provider_task_id is not None:
             record["provider_task_id"] = provider_task_id
@@ -434,6 +423,7 @@ def main(argv: list[str] | None = None) -> int:
     transition.add_argument("--new-status", choices=TRANSITIONS, required=True)
     transition.add_argument("--provider-task-id")
     transition.add_argument("--provider-status")
+    transition.add_argument("--provider-created-at", help="Native Draft provider creation timestamp with timezone")
     reconcile = commands.add_parser("reconcile-terminal")
     reconcile.add_argument("--project", type=Path, required=True)
     reconcile.add_argument("--operation-id", required=True)
@@ -447,6 +437,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.expected_status, args.new_status,
                 provider_task_id=args.provider_task_id,
                 provider_status=args.provider_status,
+                provider_created_at=args.provider_created_at,
             )
         else:
             reconcile_terminal_operation(

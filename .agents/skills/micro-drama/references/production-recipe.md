@@ -82,13 +82,15 @@ pre-line action. Budget from the current dialogue, not a universal word rate:
 
 ## Native draft workflow
 
-Both review modes submit each new clip as a native 480p Draft after registration
-and mode-appropriate preflight, then inspect its actual output before promotion.
+Both review modes use this sequence for exact standard 2.5 and Premium
+after registration. Other models follow the [execution profile](../../../contracts/seedance-execution-profiles.md).
+Inspect required ordinary previews, record selection and register a separate
+fresh final. A direct final requires explicit scope and compatible policy.
 
 1. Submit each clip as a 480p native Draft (`draft: true`) with its frozen,
    reviewed request. Draft independent planned clips in parallel.
 2. QA the Draft with the gates below and record a selection.
-3. Promote the selected Draft with its `draft_task_id` to 1080p. The promotion
+3. Promote the selected Draft with its `draft_task_id` to the verified target. The promotion
    reuses every input; a prompt fix needs a new Draft.
 4. Run every gate again on the final. The final soundtrack is not identical to
    the Draft's, so the dialogue gate is repeated.
@@ -97,7 +99,7 @@ and mode-appropriate preflight, then inspect its actual output before promotion.
 
 | Gate | Evidence |
 | --- | --- |
-| Technical | ffprobe: 480p draft or 1080×1920 final, video-stream duration, audio stream |
+| Technical | ffprobe against verified stage and delivery settings, video-stream duration, audio stream |
 | Picture | Frames about every 1 s plus top-left corner crops, viewed directly: identity, wardrobe, geography, anatomy, baked-in text or digits, black side bars |
 | Dialogue | Speech-to-text diff against locked lines: every word, correct speaker, order, and the tail after the last word |
 | Temporal | `seed_understand` on the uploaded take: motion plausibility, unnatural head or body turns, duplicated props |
@@ -117,7 +119,7 @@ delivery, not merely transcript accuracy. Missing inspection stays unresolved.
 ## Retakes and repairs
 
 - Retake a clip for a hard-gate failure with one targeted prompt change as a
-  new native Draft. Inspect each result and diagnose repeated failures before retrying.
+  new take at the required stage. Inspect each result and diagnose repeated failures before retrying.
 - Prefer a deterministic post repair when it is invisible: crop or delogo for a
   leaked corner mark, a centre punch-in for black side bars, or removing a
   defective shot from inside a multi-shot clip and dissolving across the gap

@@ -72,26 +72,31 @@ unless the brief records a look.
 
 ## Draft to final generation
 
-This handoff applies to new Seedance 2.5 generations in both review modes.
+The 480p native handoff applies to exact standard 2.5 and covered Premium in both review modes.
 Review depth does not waive native Draft or selection before promotion.
 
-Pass the selected 480p draft paths and hashes, its provider task ID, passing
+Use the [execution profile](../../../contracts/seedance-execution-profiles.md)
+to determine whether the final needs a selected source. For an authorized
+direct final with no required preview, pass the reviewed final request
+without a source ID. Never add a paid preview by default.
+
+For a required preview, pass its paths and hashes, provider task ID, passing
 review and selection records, exact prompt snapshot, ordered approved reference
 hashes, requested audio behavior and delivery resolution. For multi-shot work,
-include the reviewed draft assembly and picture/audio decisions. New 2.5
+include the reviewed draft assembly and picture/audio decisions. These native
 requests use boolean `draft: true` and `resolution: "480p"` in every review
 mode, with no skip-draft override. Resolve capability or transport conflicts
 without dropping `draft`.
 
-- A native Draft (`draft: true`) is promoted by its `draft_task_id` with only
-  the output settings (`resolution`, `watermark`, optional chaining fields);
-  the provider reuses its prompt, references, seed, duration and audio. Any
-  input change means a new Draft, not a promotion.
-- Other models without native Draft use ordinary 480p tests; their finals are
-  fresh generations that may change picture, timing and audio. This is not a
-  fallback for new 2.5 requests.
+- Promote only a selected successful native Draft with verified promotion
+  support. Keep the original prompt, references, seed, duration and audio.
+  Send the eligible `draft_task_id` with supported output controls. Any
+  creative change requires a new take at the required stage.
+- An ordinary preview is separately authorized, paid and non-promotable.
+  Use a fresh final with matching creative inputs and the selected source
+  decision. Omit both Draft fields. The picture, timing and audio may vary.
 
-Either way, register and preflight the final request as a new operation (a
+For every route, register and preflight the final request as a new operation (a
 hash-bound prompt report is required in strict mode or for explicit rules), then
 inspect its output again (playback, speech-to-text, listening) and select it
 before updating placed takes.

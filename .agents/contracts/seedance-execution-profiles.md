@@ -4,9 +4,13 @@ Generic creative text uses `seedance-prompt`; execution remains caller-owned.
 The default remains `dreamina-seedance-2-5-260628`. Retained versioned adapters
 are not capability profiles for Flash, Fast, Mini or unknown models.
 
+If supplied, `access` must identify a verified project-scoped source for
+the selected route. An explicit denial or unresolved access blocks execution
+even when the operation is generally available.
+
 ## Evidence Version 2
 
-An opt-in profile extends legacy capability evidence with `schema_version: 2`,
+Fresh nonlegacy Seedance requests require a profile. Extend legacy evidence with `schema_version: 2`,
 `profile_id`, `provider`, exact `model`, one `operation`, `transport`,
 `tool_schema_revision`, `source`, `verified_at`, `valid_from` and `valid_until`.
 `operations` contains exactly that operation. Evidence must be valid now;
@@ -20,11 +24,49 @@ uncaught recursion failure. `reference_roles`, total `max_references` and
 `per_modality_limits: {image, video, audio}` are verified allowances.
 A null modality allowance means unknown, not unlimited.
 
-`preview` contains `native_draft`, `promotion` and `parameters`. Boolean null
-means unknown and blocks video execution. A verified ordinary preview is
-non-promotable and cannot carry `draft` or `draft_task_id`. Preview controls
-are evidenced values, not values inferred from the model name.
-Audio-only and delivery-only operations do not acquire video preview controls.
+## Fresh Seedance operations
+
+**Keep the exact public model ID.** Verify provider, region, billing route,
+project access, configured endpoint and current tool schema independently.
+Use `seed-mcp` for Seed MCP and `ark-mcp` for Ark MCP. Keep historical labels
+and source records unchanged. Keep the operation separate from the provider
+tool name. Use `generate`, `edit`, `extend` or `generate_variations` as applicable.
+New profiles may also bind `text_to_video`, `image_to_video`,
+`first_last_frame_to_video` or `reference_to_video` when verified. Keep that
+exact verb throughout preparation, selection and submission. Check duration,
+reference combinations, frame roles and audio for that operation.
+
+For each new binding, set `support` to `verified`, `unsupported` or `unknown`.
+Only verified operations can proceed. The [reviewed restrictions](seedance-constraints.json)
+limit what an operation profile can enable. They grant no access. Each
+provisional binding needs `access.status` set to `verified`, boolean
+`access.project_scoped` set to true and a nonblank `access.source` identifying
+the current operation and route evidence. Keep keys, endpoint IDs, account
+numbers and private URLs out of this evidence. Repeat the live checks before
+dispatch. Keep writing creative prompts if execution is unresolved.
+
+Select `--execution-stage` explicitly for nonlegacy requests. The ordinary
+final source and selection flags also identify the ordinary final stage.
+Set `workspace_policy.preview_required` to the verified workspace decision.
+Missing native support never gives permission to skip a required preview.
+Use the exact profile's `preview.parameters` for the preview stage. A null
+capability is unknown. Audio and other media acquire no Seedance stage.
+
+| Stage | Required evidence and controls |
+| --- | --- |
+| `ordinary_preview` | `preview.ordinary` true, `native_draft` and `promotion` false. Match the verified preview parameters. |
+| `ordinary_final` | Same ordinary evidence and selected ordinary preview. Use fresh approved output settings and a new task. |
+| `direct_final` | Same ordinary evidence, `workspace_policy.preview_required` false and explicit final scope. Use the verified delivery settings. Preview parameters may be empty. |
+| `native_draft` | Verified `preview.native_draft` true and matching preview controls. Promotion is a separate capability. |
+| `promotion` | Both native and promotion support true, selected native source task, verified target resolution and unexpired provider time window. |
+
+**Omit both Draft fields on every ordinary request**, including `draft=false`.
+An ordinary result cannot supply a promotion ID. If an approved output already
+meets delivery requirements, no extra generation is implied. The restrictions
+reviewed on 20 December 2026 exclude native Draft and promotion for regular
+2.6, 2.6 Flash and 2.5 Flash. Review each exact binding independently when
+the [provider contract](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api)
+changes.
 
 ## Request Binding
 
@@ -49,7 +91,9 @@ The request already independently binds model, operation and transport.
 The abbreviated evidence above is illustrative, not a valid profile. Digest
 serialization uses sorted keys, compact separators, UTF-8, `ensure_ascii=False`
 and `allow_nan=False`. The whole binding enters `compute_request_hash` only
-when a profile is present. Legacy requests without a profile retain exactly
+when a profile is present. The separate `extensions.execution_stage` enters
+the same hash only when present. Keep it out of provider parameters. Legacy
+requests without a profile or stage retain exactly
 their existing hash algorithm; historical task records are not rewritten.
 
 Preparation, including `--write` without registration, validates before writes.
@@ -58,6 +102,9 @@ transition rechecks the persisted digest, destination, validity, parameter
 constraints, role limits and preview policy through `prepared_evidence_findings`.
 Changing evidence or expected destination invalidates the reviewed request.
 Providers and live schemas are not consulted by these offline checks.
+For an already submitted job, adopt its actual ID with
+`--adopt-provider-task-id`. Adoption records the acknowledgment or terminal
+result atomically and never authorizes a new submission.
 
 ## Preview And Promotion
 
@@ -74,8 +121,17 @@ preview controls; neither 480p nor a field named `draft` is assumed. The evidenc
 source must establish the native meaning of those controls for the exact
 operation, not merely their accepted types or suggestive field names. A value
 such as `preview_mode: "native"` is native only when the bound evidence verifies
-that meaning and native promotion support. Controls must satisfy the parameter
+that meaning. Verify promotion separately. Controls must satisfy the parameter
 and conditional schemas and match the preview request without rewriting it.
+
+For a new binding, record the provider's allowed `preview.promotion_resolutions`
+and positive `preview.promotion_lifetime_seconds` only when its documented
+window begins at provider task creation. Record the actual timezone-aware
+creation timestamp with the task ID using `operation_store.py transition`
+and `--provider-created-at` on acknowledgment or terminal status. Retain the
+ID immediately even if the time is missing. An absent timestamp, a future
+timestamp, a different time basis or an elapsed lifetime blocks promotion.
+Do not substitute the local registration time.
 
 Promotion requires the exact selected successful terminal native task,
 unchanged prompt/reference hashes, the same model/transport/profile, current

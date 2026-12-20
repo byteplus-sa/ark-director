@@ -18,6 +18,13 @@ RETIRED_PATTERN = re.compile(r"seedance-prompt-(?:20|25)(?![\w-])")
 
 
 class PromptConsolidationTests(unittest.TestCase):
+    def test_prompt_cases_distinguish_pinned_models_and_future_limits(self):
+        cases = json.loads((PROMPT / "evals/evals.json").read_text())["evals"]
+        for model in ("dreamina-seedance-2-6-261215", "dreamina-seedance-2-6-flash-261215",
+                      "fixture-seedance-future-v1"):
+            with self.subTest(model=model):
+                self.assertTrue(any(model in case["prompt"] and case["expectations"] for case in cases))
+
     def test_public_summaries_cover_consolidated_modes_without_edit_exclusion(self):
         catalog = json.loads((ROOT / ".agents/catalog/skills.json").read_text())
         summary = catalog["skills"]["seedance-prompt"]["readme_summary"]
@@ -26,10 +33,12 @@ class PromptConsolidationTests(unittest.TestCase):
             (PROMPT / "agents/openai.yaml").read_text()
         )["interface"]
         for text in (summary, interface["short_description"]):
-            for term in ("2.5-based", "edits", "extensions"):
+            for term in ("references", "edits", "extensions"):
                 self.assertIn(term, text)
         self.assertIn(f"| **seedance-prompt** | {summary} |", readme)
         self.assertIn("reference", interface["default_prompt"])
+        self.assertIn("selected", interface["default_prompt"])
+        self.assertIn("model", interface["default_prompt"])
         self.assertNotIn(
             "Do not use for image prompts, media execution, source-video edits",
             catalog["skills"]["seedance-prompt"]["description"],
@@ -168,7 +177,7 @@ class PromptConsolidationTests(unittest.TestCase):
         document = json.loads((PROMPT / "evals/evals.json").read_text())
         self.assertEqual(document["skill_name"], "seedance-prompt")
         cases = document["evals"]
-        self.assertEqual(len(cases), 36)
+        self.assertGreaterEqual(len(cases), 36)
         self.assertEqual(len({case["id"] for case in cases}), len(cases))
         for case in cases:
             with self.subTest(case=case["id"]):

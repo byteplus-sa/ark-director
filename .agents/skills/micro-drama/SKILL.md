@@ -75,8 +75,10 @@ and an optional full-episode showreel.
    [production recipe](references/production-recipe.md). Default review uses
    inline preflight; strict uses detailed `prompt-review`. Applicable acting
    and fight checks require matching evidence in both modes. Register the
-   operations, submit independent planned clips in parallel as 480p native
-   Drafts, QA each Draft, then promote selected Drafts and QA the finals again.
+   operations, submit independent planned clips in parallel within scope and
+   inspect each take. Exact standard 2.5 and Premium require a 480p native Draft
+   first. Other routes follow their verified profile. Promote only selected
+   eligible native tasks. Ordinary previews need fresh finals. Repeat final QA.
 7. **Assembly.** In Studio, follow the approved structure. An explicitly selected serial template can place a cold open, title and to-be-continued card. Cuts,
    holds and transitions follow editorial intent, with the approved look. Preserve native audio unchanged; report dialogue
    defects and obtain explicit audio-edit or retake scope. Add a
@@ -109,7 +111,7 @@ and a single integrating manager.
   speech-to-text before a take can pass. A model's own summary of what was
   said is not sufficient.
 - Retakes fix hard-gate failures only, as a new
-  native Draft. Dialogue errors require a scoped repair or retake decision.
+  take at the required stage. Dialogue errors require a scoped repair or retake decision.
   Record residual defects instead of silently promoting a flawed take.
 - Provider success is `review`, never approval. Never resubmit an ambiguous
   paid operation; reconcile it from the task registry.

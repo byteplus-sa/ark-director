@@ -19,7 +19,7 @@ Models are accessed through **BytePlus ModelArk** and the BytePlus Seed Speech s
 
 | Family | Model(s) | Modality | Key capabilities |
 |---|---|---|---|
-| Seedance | **Seedance 2.5** (`dreamina-seedance-2-5-260628`, default) — up to 30s/pass, 1080p, 30 imgs / 10 vids / 10 audio refs. Seedance 2.0 (`dreamina-seedance-2-0-260128`) as fallback for 4K / Fast / Mini. | Video | Text-to-video, first/last-frame, multimodal references, editing, extension, native audio+video |
+| Seedance | **Regular Seedance 2.5** (default), 2.6, Flash and other explicit pins | Video | Verify duration, output, input roles, edit, extension and sound per operation. Keep 4K and promotion support separate. |
 | Seedream | Seedream 5.0 Pro (`dola-seedream-5-0-pro-260628`); configured Lite/4.x bindings | Image | Text-to-image, reference-based generation/editing, multi-reference fusion, sequential output |
 | OmniHuman | OmniHuman 2.0 (BytePlus Vision AI, `realman_avatar_picture_omni20_cv`) — one image + 4-300 s audio, AK/SK-signed | Video | Audio-driven lip-sync digital humans with prompt-directed camera, actions, emotion, multi-person speaker choice and added effects |
 | Seed Audio | Seed Audio 1.0 (`seed-audio-1.0`) | Audio | Voice + music + SFX + ambience in one pass, multi-character dialogue, voice references, cross-lingual generation |
@@ -92,7 +92,7 @@ ai-director/
 New `project.md` frontmatter uses independent `review_mode: default` and
 `approval_mode: approve_for_me`. Default review is minimal inline preflight and
 actual output sanity: no mandatory prompt-review checklist report, one image
-unless a count is requested. Native 480p Draft-first Seedance 2.5 video remains
+unless a count is requested. Native 480p Draft-first regular Seedance 2.5 video remains
 required in both modes. Set `review_mode: strict` for detailed reviews and
 three-image sets. Missing review mode defaults for new actions; invalid values block.
 Review depth never changes who may approve, generation scope or user locks.
@@ -103,7 +103,7 @@ records from actual inspection.
 2. **Reference preflight** — classify each asset (visible identity, environment, motion reference, control-only). The ordered reference array submitted must match the `references:` list in `shot.md` exactly.
 3. **Spatial & temporal preflight** — record start, travel axis, subject order, boundary behavior, end state for movement-heavy scenes.
 4. **Audio for dialogue (optional)** — when the user requests lip-synced dialogue, generate the Seed Audio track first, then use it as `reference_audio` to Seedance.
-5. **Generate** — use native 480p Draft-first Seedance 2.5 in both review modes, then select before promotion.
+5. **Generate** — use the verified stage in both review modes, then inspect and select required previews.
 6. **Creative review** — preserve approved decisions; write the single requested delta plus acceptance criteria for the next take.
 7. **Final candidate** — when using drafts, increase resolution only after creative behavior is approved.
 8. **Technical & semantic QA** — inspect actual streams, decode integrity, contact sheets, key transitions, audio.
@@ -114,13 +114,23 @@ records from actual inspection.
 
 ## Production rules
 
+**Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+`dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+`draft` entirely, including false, and never use `draft_task_id`. Verify
+the exact operation, output and access on the chosen route. Flash needs
+project-specific access evidence beyond discovery. Keep explicit pins and
+the existing unpinned default. Future Draft and promotion support must each
+be verified separately.
+See [execution profiles](.agents/contracts/seedance-execution-profiles.md) for
+verified stages and [model restrictions](.agents/contracts/seedance-constraints.json) for release limits.
+
 Draft breakdown identifies required canon. Approve recurring, branded, or story-critical references before dependent generation. Static sheets use visible-design checks; narrative shots use action and intent. Exact typography, UI, posters, prices, CTAs, logos, and product layouts use a deterministic HTML entrypoint with local CSS/SVG dependencies; Seedream remains the route for synthesized photography and illustration. Hybrid graphics select the image layer first and finish exact copy/layout deterministically.
 
-Every new Seedance 2.5 generation starts with `resolution: "480p"` and boolean
+Every new regular Seedance 2.5 or covered Premium generation starts with `resolution: "480p"` and boolean
 `draft: true` in every review mode, including edits, extensions, probes and
 variants. Resolve tool-schema or transport conflicts before submitting; never
-silently substitute plain 480p. Other video models without native Draft use an
-ordinary 480p test. New Seedance 2.5 generations have no skip-draft override.
+silently substitute plain 480p. For other models verify preview settings separately.
+Ordinary previews require fresh finals. Retained native routes have no skip-draft override.
 Review and select the draft before a separately reviewed, registered and
 authorized promotion; inspect the final again. Existing submitted tasks and
 their historical request hashes remain unchanged.
@@ -176,7 +186,7 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 | **prompt-review** | Detailed hash-bound prompt reviews for strict review_mode or explicit requests; routine default-mode preflight skips full checklist reports. |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
 | **update** | Updates the repository from its remote, resolves merge conflicts while preserving local work, and re-runs validation and catalog refresh. |
-| **blender-to-seedance** | End-to-end pipeline that turns a Blender blockout into a Seedance 2.5 video. |
+| **blender-to-seedance** | End-to-end pipeline that turns a Blender blockout into a Seedance video with the selected model and verified motion controls. |
 | **seedance-ai-avatar** | Create a presenter avatar and lip-synced takes from selected portrait and voice references. |
 | **seedance-avatar-news** | Creator-style news shorts hosted by an AI avatar: sourced script, official B-roll with provenance, and a deterministic split/full/card caption edit. |
 
@@ -190,12 +200,12 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 
 | Skill | Description |
 |---|---|
-| **seedance-prompt** | Compose Seedance prompts with 2.5-based conventions for any selected exact model, including reference-guided shots, source-preserving edits and extensions, with focused action, staging, audio, keyframe and repair guidance. |
+| **seedance-prompt** | Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **seedance-character-sheet** | Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental. |
 | **seedance-shot-design** | Plan requested coverage, complex camera or focus relationships, or repairs to an observed readability problem. |
 | **seedance-camera-presets** | Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing. |
-| **seedance-frame-break** | Write and QA Seedance 2.5 frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |
+| **seedance-frame-break** | Write and QA Seedance frame-break pop-out prompts where the subject is drawn over two fixed black bars, with a locked camera, staged break-outs, a product-hero variant, failure repairs and an all-frames pixel check of bar motion and overlap. |
 | **seedance-lens-presets** | Translate lens, focus and sensor intent into visible-result phrases, preserving locks and scoped uncertainty; post alternatives require authorization. |
 | **seedance-lighting-presets** | Translates a named lighting setup (rim light, backlight, golden hour, night and moonlight, soft/hard light, three-point, Rembrandt, practicals, silhouette, contre-jour) into a Seedream `Lighting:` recipe and a matching Seedance phrase, and words timed light cues inside a shot. |
 | **seedance-pacing-presets** | Compose prompt-only rhythm, speed ramps, time-lapse, freeze frame, progressive part-by-part changes and named picture/audio transitions, including match cuts, dissolves, wipes and J/L cuts. |
@@ -203,7 +213,7 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 | **seedance-animation-styles** | Writes Seedance animation prompts for claymation, needle felt, wood puppets, toy miniatures, vintage rubber hose, painterly 2D, cubist ink, stylized 3D, silicone creatures, wax crayon, and custom animation media. Preserves handcrafted texture and material-specific motion. |
 | **seedance-motion-design** | Write model-neutral motion-design prompts, separating planning-only boards, eligible clean keyframes and deterministic exact graphics. |
 | **seedance-music-video** | Develop track-informed music-video treatments with intentional escalation, restraint, repetition or counterpoint and optional evidence-based synchronization. |
-| **seedance-graybox-world** | Writes Seedance 2.5 prompts for the Blender gray look — an untextured gray graybox/blockout 3D world with matcap-style shading, ambient-occlusion depth, and a neutral gray viewport background, like Blender's Solid viewport. Use when gray IS the desired final look, not just a previs reference. |
+| **seedance-graybox-world** | Writes Seedance prompts for the Blender gray look — an untextured gray graybox/blockout 3D world with matcap-style shading, ambient-occlusion depth, and a neutral gray viewport background, like Blender's Solid viewport. Use when gray IS the desired final look, not just a previs reference. |
 | **seedance-restoration** | Write Seedance 2.5 video-to-video restoration prompts that remove film grain, noise, scratch lines, dust, and flicker from aged or archival footage while preserving the shot. |
 
 ### Seedance — VFX
@@ -266,7 +276,7 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 | Skill | Description |
 |---|---|
 | **ugc-ad-modes** | Write hooks, scripts and Seedance prompts for nine ad modes using supplied product facts, audience objections, supported claims and accurate CTAs. |
-| **ugc-motion-presets** | Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a canonical Seedance 2.5 prompt block with reference bindings, duration, and constraint flags. |
+| **ugc-motion-presets** | Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a Seedance prompt block with reference bindings, duration, and constraint flags. |
 
 ### MCP Integration
 
@@ -364,7 +374,7 @@ unmerged review-mode policy is imported. Existing review/registration APIs
 enforce the declared applicable checks; they do not automatically classify
 acting quality. Plans bind source evidence, preserve exact dialogue, model,
 medium and quiet holds, and require actual playback/listening acceptance.
-Every new Seedance 2.5 generation still uses native `480p` with `draft: true`.
+Every new regular Seedance 2.5 or covered Premium generation still uses native `480p` with `draft: true`.
 
 The acting console retains Ark's measured Spanish-delivery eval as ID12;
 Cinema's colliding source-plan handoff eval is ID17. Skill eval definitions

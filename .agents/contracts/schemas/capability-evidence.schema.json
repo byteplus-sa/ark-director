@@ -15,7 +15,22 @@
     "profile_id": {"type": "string", "minLength": 1},
     "provider": {"type": "string", "minLength": 1},
     "operation": {"type": "string", "minLength": 1},
-    "transport": {"enum": ["ark-mcp", "arkcli", "curl"]},
+    "transport": {"enum": ["ark-mcp", "seed-mcp", "arkcli", "curl"]},
+    "support": {"enum": ["verified", "unsupported", "unknown"]},
+    "access": {
+      "type": "object",
+      "required": ["status", "project_scoped", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["verified", "unsupported", "unknown"]},
+        "project_scoped": {"type": "boolean"},
+        "source": {"type": "string", "minLength": 1}
+      }
+    },
+    "workspace_policy": {
+      "type": "object",
+      "properties": {"preview_required": {"type": "boolean"}}
+    },
     "tool_schema_revision": {"type": "string", "minLength": 1},
     "valid_from": {"type": "string", "format": "date-time"},
     "valid_until": {"type": "string", "format": "date-time"},
@@ -38,6 +53,12 @@
       "required": ["native_draft", "promotion", "parameters"],
       "properties": {
         "native_draft": {"type": ["boolean", "null"]},
+        "ordinary": {"type": ["boolean", "null"]},
+        "promotion_lifetime_seconds": {"type": "integer", "minimum": 1},
+        "promotion_resolutions": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
         "promotion": {"type": ["boolean", "null"]},
         "parameters": {"type": "object"}
       },

@@ -1,7 +1,7 @@
 ---
 name: seedance-graybox-world
 description: >
-  Write Seedance 2.5 prompts for the Blender gray look — an untextured gray
+  Write Seedance prompts for the Blender gray look — an untextured gray
   graybox / blockout 3D world with matcap-style shading, ambient-occlusion
   depth, a neutral gray viewport background, and clean mechanical motion, like
   Blender's Solid viewport or Material Preview on default gray materials. Use
@@ -16,7 +16,10 @@ description: >
 
 # Seedance Graybox World
 
-Write ready-to-use Seedance 2.5 prompts for the Blender gray look: an
+Keep the selected model and source timing. The structured edit examples
+describe 2.5. Verify reference roles and edit controls for each operation.
+
+Write ready-to-use Seedance prompts for the Blender gray look: an
 **untextured gray graybox / blockout world**. The whole scene reads as flat
 mid-gray 3D geometry shaded only by ambient occlusion and one soft neutral
 studio light, on a neutral gray background — the look of Blender's default

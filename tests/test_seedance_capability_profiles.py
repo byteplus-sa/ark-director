@@ -12,7 +12,10 @@ import test_request_validation as fixtures
 
 validation = preparation.validation
 store = sys.modules["operation_store"]
-MODEL = "dreamina-seedance-2-5-flash-261115"
+MODEL = "fixture-seedance-future"
+REGULAR = "dreamina-seedance-2-6-261215"
+FLASH = "dreamina-seedance-2-6-flash-261215"
+FLASH_25 = "dreamina-seedance-2-5-flash-261115"
 
 
 def profile(native=False):
@@ -20,6 +23,8 @@ def profile(native=False):
     return {
         "schema_version": 2,
         "profile_id": "synthetic-offline-profile",
+        "support": "verified",
+        "workspace_policy": {"preview_required": True},
         "provider": "fixture-provider",
         "model": MODEL,
         "operation": "generate",
@@ -45,7 +50,10 @@ def profile(native=False):
              "then": {"properties": {"resolution": {"const": "480p"}}}}
         ],
         "preview": {
+            "ordinary": not native,
             "native_draft": native,
+            **({"promotion_lifetime_seconds": 1800, "promotion_resolutions": ["1080p"]}
+               if native else {}),
             "promotion": native,
             "parameters": {"resolution": "480p", **({"draft": True} if native else {})},
         },
@@ -97,14 +105,97 @@ class CapabilityProfileTests(unittest.TestCase):
                 ).encode()).hexdigest(),
             }
         }
+        if validation.is_video_operation(self.request):
+            preview = self.evidence.get("preview") or {}
+            self.request["extensions"]["execution_stage"] = (
+                "promotion" if "draft_task_id" in self.request["params"]
+                else "native_draft" if preview.get("native_draft") else "ordinary_preview"
+            )
         self.request["request_sha256"] = validation.compute_request_hash(
             (self.root / "prompt.md").read_bytes(), self.request["references"],
             self.request["model"], self.request["operation"], self.request["params"],
             capability_profile=self.request["extensions"]["capability_profile"],
+            execution_stage=self.request["extensions"].get("execution_stage"),
         )
 
     def findings(self):
         return validation.validate_request(self.root, self.request, self.evidence)
+
+    def test_native_is_independent_from_promotion_and_deadline(self):
+        self.nonlegacy_native({"preview_mode": "native", "resolution": "720p"})
+        self.evidence["preview"]["promotion"] = False
+        del self.evidence["preview"]["promotion_lifetime_seconds"]
+        del self.evidence["preview"]["promotion_resolutions"]
+        self.bind()
+        self.assertEqual(self.findings(), [])
+        self.request["params"] = {"draft_task_id": "not-promotable", "resolution": "1080p"}
+        self.bind()
+        self.assertTrue(validation.native_draft_findings(self.request))
+
+        draft = self.nonlegacy_promotion({"preview_mode": "native", "resolution": "720p"})
+        self.assertEqual(self.findings(), [])
+        self.request["params"]["resolution"] = "720p"
+        self.bind()
+        self.assertTrue(self.findings())
+        self.request["params"]["resolution"] = "1080p"
+        self.bind()
+        with patch.object(validation, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime.now(UTC) + timedelta(minutes=31)
+            self.assertTrue(self.findings())
+        for timestamp in (None, "2026-02-03T04:05:06", "not-a-date"):
+            with self.subTest(timestamp=timestamp):
+                if timestamp is None:
+                    del draft["extensions"]["provider_created_at"]
+                else:
+                    draft["extensions"]["provider_created_at"] = timestamp
+                (self.root / "task_ids.json").write_text(json.dumps(
+                    {"schema_version": 1, "tasks": [draft]}))
+                self.assertTrue(self.findings())
+
+    def test_explicit_access_denial_blocks_even_when_the_operation_is_verified(self):
+        self.evidence["access"] = {"status": "unsupported", "project_scoped": True, "source": "fixture"}
+        self.bind()
+        self.assertTrue(self.findings())
+
+    def test_release_restrictions_reject_native_claims_even_for_matched_controls(self):
+        for model in (REGULAR, FLASH, FLASH_25):
+            with self.subTest(model=model):
+                self.request["model"] = model
+                self.evidence = profile(True)
+                self.evidence.update(
+                    model=model, access={"status": "verified", "project_scoped": True,
+                                         "source": "Synthetic local route"})
+                self.request["params"] = {"resolution": "480p", "draft": True}
+                self.bind()
+                self.assertTrue(self.findings())
+                self.evidence = profile()
+                self.evidence["model"] = model
+                self.evidence["access"] = {"status": "verified", "project_scoped": True,
+                                           "source": "Synthetic local route"}
+                unsupported = "1080p" if model == FLASH_25 else "480p"
+                self.evidence["preview"]["parameters"]["resolution"] = unsupported
+                self.request["params"] = {"resolution": unsupported}
+                self.bind()
+                self.assertTrue(self.findings())
+
+    def test_native_creation_time_is_recorded_once_with_the_provider_id(self):
+        self.nonlegacy_native({"preview_mode": "native", "resolution": "720p"})
+        store.prepare_operation(self.root, self.request, self.evidence, None, [])
+        op = self.request["operation_id"]
+        store.transition_operation(self.root, op, "prepared", "submitting")
+        timestamp = datetime.now(UTC).isoformat()
+        store.transition_operation(self.root, op, "submitting", "acknowledged",
+                                   "native-task", "submitted", provider_created_at=timestamp)
+        path = self.root / "task_ids.json"
+        before = path.read_bytes()
+        with self.assertRaises(ValueError):
+            store.transition_operation(self.root, op, "acknowledged", "terminal",
+                                       provider_status="succeeded",
+                                       provider_created_at="2025-01-01T00:00:00Z")
+        self.assertEqual(path.read_bytes(), before)
+        task = store.read_registry(path)["tasks"][0]
+        self.assertEqual(task["extensions"]["provider_created_at"], timestamp)
+        self.assertEqual(task["provider_task_id"], "native-task")
 
     def test_verified_non_native_preview_passes_without_mutation(self):
         before = copy.deepcopy(self.request)
@@ -126,6 +217,7 @@ class CapabilityProfileTests(unittest.TestCase):
                     **({"draft": True} if native else {}),
                 }
                 if operation == "generate_audio":
+                    self.request["model"] = self.evidence["model"] = "fixture-audio"
                     del self.request["params"]["resolution"]
                     self.evidence["preview"] = {
                         "native_draft": None, "promotion": None, "parameters": {},
@@ -521,6 +613,7 @@ class CapabilityProfileTests(unittest.TestCase):
         self.request["params"] = {"duration": 5.125, "resolution": "480p", "draft": True}
         self.bind()
         draft = copy.deepcopy(self.request)
+        draft["extensions"]["provider_created_at"] = datetime.now(UTC).isoformat()
         draft.update(operation_id="selected-draft", asset_id="selected-draft",
                      submission_status="terminal", provider_status="succeeded",
                      provider_task_id="native-task", review_status="approved")
@@ -556,6 +649,7 @@ class CapabilityProfileTests(unittest.TestCase):
     def nonlegacy_promotion(self, controls):
         self.nonlegacy_native(controls)
         draft = copy.deepcopy(self.request)
+        draft["extensions"]["provider_created_at"] = datetime.now(UTC).isoformat()
         draft.update(operation_id="selected-native", asset_id="selected-native",
                      submission_status="terminal", provider_status="succeeded",
                      provider_task_id="native-task", review_status="approved")
@@ -658,6 +752,7 @@ class CapabilityProfileTests(unittest.TestCase):
                         (self.root / "prompt.md").read_bytes(), draft["references"],
                         draft["model"], draft["operation"], draft["params"],
                         capability_profile=validation.request_profile(draft),
+                        execution_stage=draft["extensions"]["execution_stage"],
                     )
                 else:
                     self.request["params"]["duration"] = 9
@@ -683,6 +778,7 @@ class CapabilityProfileTests(unittest.TestCase):
                     (self.root / "prompt.md").read_bytes(), draft["references"],
                     draft["model"], draft["operation"], draft["params"],
                     capability_profile=validation.request_profile(draft),
+                    execution_stage=draft["extensions"]["execution_stage"],
                 )
                 self.assertEqual(validation.persisted_profile_findings(draft), [])
                 self.assertEqual(validation.draft_input_findings(self.root, draft), [])
@@ -780,7 +876,8 @@ class ProfilePreparationTests(unittest.TestCase):
         (self.root / "caps.json").write_text(json.dumps(self.evidence))
 
     def command(self):
-        argv = self.fixture.argv("--write", "--capabilities", "caps.json",
+        argv = self.fixture.argv("--write", "--execution-stage", "ordinary_preview",
+                                 "--capabilities", "caps.json",
                                  "--provider", "fixture-provider",
                                  "--tool-schema-revision", "fixture-revision-1")
         argv[argv.index("--model") + 1] = MODEL
@@ -789,6 +886,141 @@ class ProfilePreparationTests(unittest.TestCase):
             del argv[index - 1:index + 1]
         return [sys.executable, str(preparation.ROOT / ".agents/scripts/prepare_request.py"),
                 *argv]
+
+    def test_release_limits_and_explicit_stages_before_write(self):
+        command = self.command()[2:]
+        command[command.index("--model") + 1] = REGULAR
+        command[command.index("resolution=480p")] = "resolution=720p"
+        self.evidence["preview"]["parameters"]["resolution"] = "720p"
+        self.evidence["model"] = REGULAR
+        for field, value in (
+            ("stage", None), ("support", "unsupported"), ("support", "unknown"),
+            ("support", None), ("stage", "ordinary_final"), ("stage", "direct_final"),
+            ("operation", "seedance_create_task"), ("draft", False), ("draft", True),
+            ("stage", "promotion"), ("native_draft", True), ("native_draft", None),
+            ("resolution", "480p"), ("ordinary", None),
+        ):
+            with self.subTest(field=field, value=value):
+                args = preparation.MODULE.parser().parse_args(command)
+                caps = copy.deepcopy(self.evidence)
+                if field == "stage":
+                    args.execution_stage = value
+                elif field == "draft":
+                    args.param.append(f"draft={json.dumps(value)}")
+                elif field == "operation":
+                    args.operation = caps["operation"] = value
+                    caps["operations"] = [value]
+                elif field == "resolution":
+                    args.param[args.param.index("resolution=720p")] = "resolution=480p"
+                    caps["preview"]["parameters"]["resolution"] = value
+                elif field == "support":
+                    if value is None:
+                        del caps["support"]
+                    else:
+                        caps["support"] = value
+                else:
+                    caps["preview"][field] = value
+                (self.root / "caps.json").write_text(json.dumps(caps))
+                with self.assertRaises(ValueError):
+                    preparation.MODULE.build_request(self.root, args)
+                _, findings = preparation.MODULE.run(args)
+                self.assertTrue(findings)
+                self.assertFalse((self.root / "requests").exists())
+                self.assertFalse((self.root / "task_ids.json").exists())
+
+    def test_nonlegacy_model_needs_current_evidence_even_for_tool_name(self):
+        for operation in ("generate", "seedance_create_task"):
+            args = preparation.MODULE.parser().parse_args(self.fixture.argv("--write"))
+            args.model = REGULAR
+            args.operation = operation
+            args.capabilities = "caps.json"
+            caps = {**preparation.CAPABILITIES, "model": REGULAR, "operations": [operation]}
+            (self.root / "caps.json").write_text(json.dumps(caps))
+            _, findings = preparation.MODULE.run(args)
+            self.assertTrue(findings)
+            self.assertFalse((self.root / "requests").exists())
+
+    def test_text_to_video_is_validated_as_an_ordinary_operation_before_submission(self):
+        args = preparation.MODULE.parser().parse_args(self.command()[2:] + ["--register"])
+        args.model = REGULAR
+        args.operation = "text_to_video"
+        args.ref = []
+        args.prompt = "cup.md"
+        (self.root / args.prompt).write_text("A cup turns.")
+        args.param[args.param.index("resolution=480p")] = "resolution=720p"
+        self.evidence.update(model=REGULAR, operation=args.operation, operations=[args.operation])
+        self.evidence["preview"]["parameters"] = {"resolution": "720p"}
+        (self.root / "caps.json").write_text(json.dumps(self.evidence))
+        result, findings = preparation.MODULE.run(args)
+        self.assertEqual(findings, [])
+        request = json.loads((self.root / result["path"]).read_text())
+        self.assertEqual(request["operation"], "text_to_video")
+        self.assertNotIn("draft", request["params"])
+        store.transition_operation(self.root, result["registered"], "prepared", "submitting")
+
+    def test_seed_mcp_profiles_cover_release_variants_and_stage_tampering(self):
+        for model, resolution in ((REGULAR, "720p"), (FLASH, "720p"), (FLASH_25, "480p")):
+            with self.subTest(model=model):
+                command = self.command()[2:] + ["--register", "--transport", "seed-mcp"]
+                args = preparation.MODULE.parser().parse_args(command)
+                args.model = args.asset = args.operation_id = model
+                args.param[args.param.index("resolution=480p")] = f"resolution={resolution}"
+                caps = profile()
+                caps.update(model=model, transport="seed-mcp")
+                caps["preview"]["parameters"]["resolution"] = resolution
+                if model == FLASH:
+                    caps.update(reference_roles=[], max_references=0)
+                    caps["access"] = {"status": "verified", "project_scoped": True,
+                                      "source": "Synthetic scoped fixture"}
+                    (self.root / "caps.json").write_text(json.dumps(caps))
+                    _, findings = preparation.MODULE.run(args)
+                    self.assertTrue(findings)
+                    args.ref = []
+                    args.prompt = "cup.md"
+                    (self.root / args.prompt).write_text("A cup turns.")
+                    access = caps.pop("access")
+                    (self.root / "caps.json").write_text(json.dumps(caps))
+                    _, findings = preparation.MODULE.run(args)
+                    self.assertTrue(findings)
+                    caps["access"] = access
+                    (self.root / "caps.json").write_text(json.dumps(caps))
+                    args.transport = "ark-mcp"
+                    _, findings = preparation.MODULE.run(args)
+                    self.assertTrue(findings)
+                    args.transport = "seed-mcp"
+                (self.root / "caps.json").write_text(json.dumps(caps))
+                result, findings = preparation.MODULE.run(args)
+                self.assertEqual(findings, [])
+                self.assertEqual(result["registered"], model)
+                path = self.root / "task_ids.json"
+                registry = store.read_registry(path)
+                request = registry["tasks"][-1]
+                self.assertEqual(request["extensions"]["execution_stage"], "ordinary_preview")
+                self.assertNotIn("execution_stage", request["params"])
+                request["extensions"]["execution_stage"] = "direct_final"
+                path.write_text(json.dumps(registry))
+                before = path.read_bytes()
+                with self.assertRaisesRegex(ValueError, "reviewed request"):
+                    store.transition_operation(self.root, model, "prepared", "submitting")
+                self.assertEqual(path.read_bytes(), before)
+                request["extensions"]["execution_stage"] = "ordinary_preview"
+                path.write_text(json.dumps(registry))
+                store.transition_operation(self.root, model, "prepared", "submitting")
+
+    def test_direct_final_requires_ordinary_output_and_explicit_policy(self):
+        args = preparation.MODULE.parser().parse_args(self.command()[2:])
+        args.execution_stage = "direct_final"
+        args.model = self.evidence["model"] = REGULAR
+        args.param[args.param.index("resolution=480p")] = "resolution=4k"
+        self.evidence["parameters"]["resolution"]["enum"].append("4k")
+        self.evidence["preview"]["parameters"] = {}
+        self.evidence["workspace_policy"]["preview_required"] = False
+        (self.root / "caps.json").write_text(json.dumps(self.evidence))
+        result, findings = preparation.MODULE.run(args)
+        self.assertEqual(findings, [])
+        request = json.loads((self.root / result["path"]).read_text())
+        self.assertEqual(request["extensions"]["execution_stage"], "direct_final")
+        self.assertNotIn("draft", request["params"])
 
     def test_subprocess_profile_write_and_wrong_revision_no_write(self):
         command = self.command()
@@ -860,8 +1092,10 @@ class ProfilePreparationTests(unittest.TestCase):
                     (self.root / "caps.json").write_text(json.dumps(self.evidence))
                     command = self.command()
                     command.insert(1, "-B")
-                    request = preparation.MODULE.build_request(
-                        self.root, preparation.MODULE.parser().parse_args(command[3:]))
+                    request, findings = preparation.MODULE.run(
+                        preparation.MODULE.parser().parse_args(command[3:]))
+                    self.assertTrue(findings)
+                    request = request["request"]
                     (self.root / "request-input.json").write_text(json.dumps(request))
                     before = {path.relative_to(self.root): path.read_bytes()
                               for path in self.root.rglob("*") if path.is_file()}
@@ -935,6 +1169,7 @@ class OrdinaryFinalTests(unittest.TestCase):
                            params={"duration": 5.125, "resolution": "720p"})
         self.source["extensions"] = {
             "expected_output": "preview.mp4",
+            "execution_stage": "ordinary_preview",
             "capability_profile": {
                 "expected": {"provider": "fixture-provider",
                              "tool_schema_revision": "fixture-revision-1"},
@@ -980,6 +1215,7 @@ class OrdinaryFinalTests(unittest.TestCase):
                             provider_task_id=None, review_status="not_started")
         self.request["params"]["resolution"] = "1080p"
         self.request["extensions"]["expected_output"] = "final.mp4"
+        self.request["extensions"]["execution_stage"] = "ordinary_final"
         self.request["extensions"]["capability_profile"]["ordinary_final"] = {
             "source_operation_id": self.source["operation_id"],
             "source_request_sha256": self.source["request_sha256"],
@@ -994,6 +1230,7 @@ class OrdinaryFinalTests(unittest.TestCase):
             approval_mode=request.get("approval_mode"),
             project_sha256=request.get("project_sha256"),
             capability_profile=validation.request_profile(request),
+            execution_stage=request["extensions"]["execution_stage"],
         )
 
     def write_source(self):
@@ -1249,6 +1486,8 @@ class OrdinaryFinalTests(unittest.TestCase):
                         + "".join(f"  {key}: {value}\n" for key, value in self.selection.items()
                                   if key not in ("manifest", "field"))
                         + "  actor: agent\n  approval_mode: approve_for_me\n---\n")
+                    self.source["project_sha256"] = self.fixture.hash("project.md")
+                    self.rehash(self.source)
                     self.write_source()
                     (self.root / "requests/request_ordinary-final.json").unlink()
                     (self.root / "reviews/review_ordinary-final.json").unlink()

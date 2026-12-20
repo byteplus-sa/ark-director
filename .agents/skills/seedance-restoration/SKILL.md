@@ -15,6 +15,11 @@ description: >
 
 # Seedance Restoration
 
+**Model scope.** The Draft and promotion examples here apply only to regular
+Seedance 2.5. Keep other model pins. Verify edit support, source timing, audio
+and stage controls independently. Ordinary takes omit Draft controls, and
+their IDs cannot be promoted. Flag unsupported locks before execution.
+
 Write production-grade **Seedance 2.5 video-to-video restoration prompts** that
 clean aged, damaged, or archival footage. This is a generative re-render: the
 source clip is the sole editing master, and the prompt directs the model to
