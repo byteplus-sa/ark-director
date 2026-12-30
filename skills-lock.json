@@ -91,7 +91,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "ef4d4ff01c689e873e8af971ebbe6ffc6bce31df3672723cb3ed7aa7e8e3267e"
+      "computedHash": "308b9f58d4ac3ea48aafae736d0f2b928c5bc5cdaca9cee86829222cf87d3057"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -121,7 +121,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "7d90d28d0ec5c191498fc5f735de6eeb6a523590473017c622582e281f218b9a"
+      "computedHash": "de8bf521050df5fc60a67fb28499e6b5222d43684f76d5d9e3d85f3e316fd7ec"
     },
     "html-graphic-render": {
       "source": "./local",

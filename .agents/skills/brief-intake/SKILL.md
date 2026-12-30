@@ -1,6 +1,6 @@
 ---
 name: brief-intake
-description: Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.
+description: Interview for gaps in a creative brief, then outline scenes and their directing rules. Use for brief development, directing bibles, and scoped revisions. Never generates media.
 ---
 
 # Brief Intake
@@ -49,11 +49,30 @@ constraints; local-only tools are not required. Audio needs verified
 audio perception or human listening. Transcripts, scripts and article write-ups may note claims or dialogue
 but must not replace watching the video.
 
-An absent genre is not a blocker. If intent is clear, derive a proposal from it.
-Ask a focused question only when missing information materially changes the
-result. With no usable brief, ask what is being made, for whom, and the intended
-reaction; develop reversible suggestions while runtime or format is pending.
-Label assumptions instead of inventing audience research or product facts.
+### Interview before choosing the story
+
+Read the supplied material and previous answers. Separate what the user has
+settled, what they have asked you to invent, and what is still theirs to decide.
+If two plausible answers would produce different scenes, stakes, proof or endings,
+**ask before drafting**. A subject and a mood are not permission to invent a
+personal memory, choose a protagonist, or decide what the ending means.
+
+Briefly reflect what is known, then ask the one to three questions whose answers
+would most change this brief. Ask in the user's terms: "Whose last evening is
+this, and what do you want us to understand about it?" is more useful than
+"What tone?" Offer concrete alternatives or "you decide" when helpful. Use
+one question at a time when requested. **End the turn and wait**; do not append
+a speculative treatment, scene breakdown or prompt. On reply, use the answer
+and ask only about any remaining consequential gap. If the user says
+"interview me first," honor that even when you could draft now: invite them
+to settle or refine a meaningful choice. `approve_for_me` does not answer it.
+
+Otherwise, when the answers are already in the brief, proceed without a ritual check-in.
+Honor "you decide" within the delegated scope. If questions are ruled out but
+facts are missing, leave those facts open rather than fictionalizing them.
+When a missing detail would not change the story, leave it unspecified: an
+account that says "we" does not establish which two people to put in frame.
+Minor reversible craft choices can be suggestions; absent genre is not a blocker.
 
 For delegated creative authorship, invent in-scope fictional staging, actions,
 imagery, performance intentions and visual metaphors that serve the brief.
@@ -61,9 +80,9 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing source facts remain unresolved. For a usable one-line idea,
-draft a direction now. Choose the framing, staging and light the scene needs.
-Keep those choices open to revision.
+Missing source facts remain unresolved. For a grounded one-line idea, or a
+request to invent the story, draft in the same reply; label your choices as
+proposals. Do not make the user choose a lens to get a story outline.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
 Answer them from the brief when you can and ask only when the answer changes
@@ -90,6 +109,63 @@ For new or materially revised moving-image work, complete the compact premise:
 intended audience response, what carries attention, and why the ending matters.
 An ending may sustain a question or observation; no reversal or stylistic arc
 is mandatory. Use supplied answers, and resolve only material gaps.
+
+### Full multi-scene brief
+
+Once material choices are settled or delegated, return three compact sections
+for a full multi-scene brief. Respect a narrower request or supplied format.
+
+- **Creative Bible** — State the premise, audience response and visual and
+  sound direction. Include relevant characters, world and continuity anchors.
+- **Scene Breakdown** — Follow the audience through the scenes in order.
+  Connect each action or hold to its purpose, the state it leaves and a
+  visible or audible check.
+- **Project Rules** — Separate confirmed locks and prohibitions from proposed
+  choices. Identify allowed variation, local exceptions and the source or
+  approval behind each constraint. Keep unresolved decisions explicit.
+
+For authorized project creation, save all three sections in `project.md`
+prose alongside the existing decision metadata. On revision, update only
+the affected material. Chat-only briefs stay inline.
+If a requested save has no clear, writable destination, return the prose
+inline and explain what is missing. Only report a save after verifying it.
+
+### Break down the scenes in the brief
+
+When developing a sequence, include the **ordered scene breakdown** in the
+reply that delivers the brief, even if the user supplied a paragraph and no
+scene names. Do not merely offer to break it down later. With a script, retain
+its IDs, order, wording and reveals; cite the relevant passage. With an
+original premise, propose and number the natural divisions. Mark invented
+events and boundaries as proposals, not approved canon.
+
+Give each scene a short name, its purpose, who or what we follow, what the
+viewer sees or hears, and the state it leaves for the next scene or ending.
+A sustained state is valid. Place the applicable directing rule and its
+observable check alongside the action rather than repeating the sequence in
+a second table. Use duration estimates only when a runtime warrants them.
+One continuous scene can have beats without invented cuts; a single still,
+prompt edit, or rules-only request does not need a breakdown. This is an
+inline creative outline, not a shot list or a set of production manifests.
+See the [interview and resulting breakdown](references/worked-repairs.md#from-a-gap-to-a-scene-breakdown).
+
+### When scenes or assets share a direction
+
+For linked deliverables that need a common direction, or an explicit directing
+bible request, include the smallest useful bible once material gaps are
+answered or delegated. Name the theme as something the audience should
+recognize. Turn it into a few visible or
+audible rules: what stays true, what may change, and where an exception applies.
+Show how a rule reads in each relevant named scene or asset and what a reviewer
+would look or listen for. Use existing beat IDs when useful; the script or scene
+list still owns events and their order. See the [two-scene example](references/worked-repairs.md#one-rule-two-scenes).
+
+Distinguish supplied evidence (cite the script line, bible section or brand
+rule) from a new `proposed` choice. Flag conflicting sources instead of inventing
+canon. Return the bible inline, or use prose in `project.md` when project edits
+are in scope; no new manifest or approval round is needed. Unless a bible was
+requested, apply the relevant rule directly for one prompt or a narrow change
+and revisit only its dependents.
 
 ## 2. Settle the production-critical defaults early
 
@@ -137,7 +213,7 @@ platform or brief requires it.
 
 ## 3. Choose the appropriate depth
 
-- **Fast proposal (default):** give one compact treatment tied to the creative
+- **Fast proposal (when ready):** give one compact treatment tied to the creative
   spine and the axes needed to execute it. Start with the
   visible or audible event, existing locks, and how the viewer will recognize it.
   Choose camera, lighting, pace and look when they support that event. Record sound
@@ -264,7 +340,8 @@ a hybrid brief produces competing defaults, alternatives differ only in style,
 or an ad brief leaves its sound and shot structure to the edit.
 These are hypothetical teaching cases, not measured generation outcomes.
 
-Before returning, check that the proposal serves the stated reaction, names a
+On a discovery turn, return the questions and wait. When delivering a sequence
+brief, include its scene breakdown. Check that the proposal serves the stated reaction, names a
 specific idea, says where the feeling lives, respects constraints, accepted
 choices and any source bible, records the audio route and look for moving
 images, and omits irrelevant axes. The compact premise, early sound/editorial

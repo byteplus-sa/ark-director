@@ -182,7 +182,7 @@ The workspace ships with **71 skills** locally. Independent skills package creat
 | **template-factory** | Adapt a source video using a direct reference by default or a storyboard on request. |
 | **micro-drama** | Orchestrate brief-led episodic drama, including requested serial conventions, through reviewed shots and delivery. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
-| **brief-intake** | Shape intent-led briefs and treatments; hand off brand-ad / footage inspiration for watchable-media analysis; preserve confirmed decisions. |
+| **brief-intake** | Interview for missing creative decisions, then break a sequence into scenes and directing rules. Preserve source choices and hand off footage inspection. |
 | **prompt-review** | Detailed hash-bound prompt reviews for strict review_mode or explicit requests; routine default-mode preflight skips full checklist reports. |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
 | **update** | Updates the repository from its remote, resolves merge conflicts while preserving local work, and re-runs validation and catalog refresh. |

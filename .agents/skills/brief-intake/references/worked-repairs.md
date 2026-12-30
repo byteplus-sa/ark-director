@@ -3,6 +3,52 @@
 All cases are **hypothetical**. Failure descriptions are simulated editorial
 judgments, not observed generated-media results.
 
+## From a gap to a scene breakdown
+
+**User:** "Help me make a short about our repair shop closing."
+
+**First reply:** "The shop's closing is the event. Is this your actual shop,
+and whose experience should lead? What's one thing that happened on that last
+day that you want the audience to take away?" Stop there. A farewell speech or
+a family falling-out would already decide the story for the user.
+
+**User:** "It's my mother's shop. More relief than loss. She finished one
+last radio and then took her work apron home. Those are the only events.
+Wordless. You can propose the staging."
+
+**Brief:** Let us see a job completed, not a business mourned. Those two
+events and their order are supplied; the divisions, framing and gestures
+below are proposed.
+
+| Scene | Purpose and action | What carries into the next beat |
+| --- | --- | --- |
+| 1. Last repair | At the bench, she fits the radio's back panel and sets down the screwdriver. Stay on her empty hands for a moment. | We can tell the work is finished before she turns away. A working radio need not be proven by inventing a broadcast. |
+| 2. Leaving | At the door, she folds the apron over her arm and walks out with it. Let that unhurried action end the film. | The apron goes home with her; she is not abandoning it. The intended feeling is relief, not a grief reaction. |
+
+No scene count was supplied; two divisions follow the two events. Neither a
+customer nor a third farewell scene is needed. Sound remains open; wordless
+does not mean silent. This is a draft in chat, not measured or approved footage.
+
+## One rule, two scenes
+
+**Brief:** A wordless short about the first evening a new neighbor feels welcome.
+The director has fixed the camera in both scenes. "Warm and intimate" alone
+would not tell either scene owner what to do.
+
+**Proposed theme and rule:** Belonging shows in the space people give up for
+someone else. At the shared table, let the arrangement change inside the fixed
+frame. A hallway need not show the table; the fixed-camera instruction still
+holds there. The rule about space is a proposal, not another director's lock.
+
+| Scene | How the rule reads | What to check on playback |
+| --- | --- | --- |
+| Arrival | The guest pauses at the crowded end of the table. No one has moved yet. | The lack of a place is visible without making the diners seem deliberately hostile. |
+| Supper | A diner draws in their plate; another slides a chair into the opening. | The guest has a place before anyone signals them to sit. No cutaway or explanation is needed. |
+
+A chair scrape could underline the second beat. If the director removes it,
+revise only Supper's sound instruction and listening check. Do not turn
+"wordless" into a silent master, alter Arrival, or unlock the camera.
+
 ## A hybrid brief reduced to a genre preset
 
 - **Brief:** A bright noir comedy in a bakery. Viewers should notice the baker
