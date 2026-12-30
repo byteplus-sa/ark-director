@@ -17,6 +17,7 @@ Unknown support blocks execution, not prompt-only writing.
 | MCP unavailable before submission | Equivalent Ark CLI transport if it supports the same required contract and authorized operation |
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
+| Brief interview, directing bible or creative sequence breakdown | `brief-intake` for the writing. Keep production setup and shot planning separate. |
 | Prompt composition only | Relevant independent prompt skill; no asset-generation or production-lock ceremony for a writing-only task |
 | Video character turnarounds, animated identity references or performance cards | `seedance-character-sheet`; prompt-only from selected designs, with caller-owned generation, review and asset registration |
 | Single-character source-video swap | `seed-genjutsu` with default-on [Seedream 5.5 scene preparation](../skills/seed-genjutsu/references/scene-image.md); explicit off wins. Prompt-only returns two blocks/pending scene; production prechecks both combinations, selects the still and rebinds video within authorization |

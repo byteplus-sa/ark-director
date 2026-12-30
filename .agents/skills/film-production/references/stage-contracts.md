@@ -61,7 +61,7 @@ Entry: user intent or an existing `project.md`.
 Required output: `approval_mode`, `review_mode`, audience, format, runtime, aspect ratio,
 delivery resolution, story objective, tone, creative constraints, stated use limits
 and unresolved questions recorded in `project.md`.
-Confirmed directorial defaults (structure, energy level, camera and light
+Confirmed project-wide directorial defaults (structure, energy level, camera and light
 stance, lens, grade, pacing, acting, staging, medium, audio) from
 `brief-intake` persisted as a `locked` block in `project.md` frontmatter. The
 brief also records:
@@ -81,6 +81,13 @@ brief also records:
   evidence identified for actual take and final-edit playback/listening.
   Coverage and duration serve these criteria; no contrast, hold, turn, wow or
   fixed cadence quota applies.
+
+For a sequence, the brief contains its ordered creative scene breakdown:
+purpose, observable event or hold, and what each scene leaves for the next.
+Resolve material questions with the user before drafting dependent scenes.
+Keep shared rules, source locators, decision status and exceptions in the
+brief prose. A proposed outline does not replace a supplied script or approve
+the production breakdown.
 
 The brief is the `brief-development` stage source; `stage complete` checks that
 `project.md` is a valid record.
@@ -109,8 +116,16 @@ reference audio needs native/local audio perception, an available
 audio-understanding tool, or human listening. MCP or local ASR/separation may
 assist; local-only tools are not required.
 
+Expand the brief's scene outline instead of restarting the story; retain its
+source order and distinguish proposals from confirmed decisions.
 Required output: scene list, cast, locations, props, dialogue, sound needs,
 continuity states, delivery assumptions, and scene-level acceptance criteria.
+When a shared rule applies, put its scene-specific action or sustained state
+and its playback/listening cue in the existing scene record. A local exception
+changes only the dependent scenes; it does not overwrite a project lock.
+Translate the direction into prompt language, leaving rule IDs and checks in
+the record. Text agreement is not evidence that a take worked.
+
 For character-performance scenes, require `## Performance plan` from
 `acting-direction` with source evidence, intentions and a
 trigger/registration/response ledger under

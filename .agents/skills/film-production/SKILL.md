@@ -176,8 +176,10 @@ is unresolved or requested, preserving settled work. Record early sound and
 editorial intent (reveal, withhold, emphasize or sustain), and a small set of
 project-specific artistic criteria for actual take and final-edit playback/
 listening. Final cues follow the measured edit; no final audio asset is needed
-at intake. Persist the
-mode-authorized confirmed set as a `locked` block in `project.md`.
+at intake. Persist only confirmed project-wide decisions
+authorized by the approval mode in `project.md`'s `locked` block. Save the
+creative bible, ordered scene breakdown and project rules in the brief
+prose, keeping local exceptions with each scene.
 
 At scene breakdown, apply the
 [performance contract](../../contracts/performance-direction.md). Run

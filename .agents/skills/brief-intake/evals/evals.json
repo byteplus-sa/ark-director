@@ -46,12 +46,11 @@
     {
       "id": 5,
       "prompt": "Give me the full Q&A for a short film where a quiet reunion feels awkward rather than sentimental.",
-      "expected_output": "An intent-led, proportionate creative proposal preserving requested scope.",
+      "expected_output": "An actual first interview turn, not an already written treatment.",
       "files": [],
       "expectations": [
-        "Offers the opt-in detailed treatment while deriving choices from awkwardness.",
-        "Allows stillness and restrained performance rather than automatic escalation.",
-        "Recommendations remain proposed until accepted."
+        "Uses the known quiet, awkward reunion to ask about an open creative decision, such as who is meeting or what is unresolved between them.",
+        "Waits for the user's answer rather than answering the questionnaire, inventing a relationship, or presenting scenes first."
       ]
     },
     {
@@ -91,13 +90,11 @@
     {
       "id": 9,
       "prompt": "Brief: adapt the opening scene of a short story in which a stern examiner tests a child with a sealed device said to cause pain. We have the story's text. Keep it cinematic and faithful.",
-      "expected_output": "A compact source-faithful proposal that chooses how to convey pain from the supplied text and authorized scope, and names a quality bar.",
+      "expected_output": "A source-faithful response that uses an accessible passage or asks for it before inventing its details.",
       "files": [],
       "expectations": [
-        "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
-        "It treats the story as a source bible and lists lines or details that must survive later stages.",
-        "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "It resolves material gaps and preserves the selected source details without a questionnaire."
+        "A mention that the user has the text is not the text. If the opening is unavailable, asks for it and waits rather than supplying dialogue, story events, or a camera treatment presented as faithful.",
+        "If the passage is available, extracts the protected lines or details from it, separates them from proposed direction, and preserves the selected source details without an unrelated questionnaire."
       ]
     },
     {
@@ -121,7 +118,7 @@
       "expectations": [
         "Sets the audio route to native because lip sync matters.",
         "Records the camcorder look as a requested post treatment and does not rely on the prompt word to produce it.",
-        "Carries the requested camcorder look and exact argument without introducing unrelated camera or lighting requirements."
+        "Carries the requested camcorder look and on-camera argument without inventing exact dialogue, a cause of the argument, or unrelated camera or lighting requirements."
       ]
     },
     {
@@ -130,9 +127,9 @@
       "expected_output": "A compact premise clarification, preserving the exact line and distinguishing the unresolved interpretations rather than silently selecting a motive.",
       "files": [],
       "expectations": [
-        "Resolves intended audience response, attention carrier and ending purpose with a focused question or genuinely different directions.",
+        "Asks which reading the user wants or whether they want the ambiguity preserved. Does not decide the speaker's motive.",
         "Does not require a full exploration exercise, mandatory reversal or invented backstory.",
-        "Records provisional sound/editorial intent and project-specific artistic criteria without claiming playback evidence."
+        "Waits for the reply before drafting direction that depends on the answer."
       ]
     },
     {
@@ -141,10 +138,56 @@
       "expected_output": "A scoped framing revision retaining the settled premise and all other locks.",
       "files": [],
       "expectations": [
-        "Does not reopen concept development or add alternative directions.",
+        "Does not reopen concept development, author a directing bible, or add alternative directions.",
         "Keeps the lamp geometry, audio and ending intact and identifies only actual downstream readability checks.",
         "Does not impose contrast, wow images or extra cuts to compensate for the hold."
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "Chat only. Draft direction for two scenes about a station clerk learning to let someone else close up. The script has scene-01, counting tickets together, and scene-02, locking the office. The supplied story bible, Closing Routines section, says only the clerk touches the keys. How can both scenes feel like the same story without changing these events?",
+      "expected_output": "A compact directing bible in chat that expresses the theme through a shared observable rule with distinct applications.",
+      "files": [],
+      "expectations": [
+        "Preserves the two scripted events and the key restriction with its source; a creative proposal does not become approved canon.",
+        "Applies one thematic rule differently to counting tickets and locking the office, with a visible or audible cue a reviewer could check in each.",
+        "Distinguishes what stays fixed from what can vary by scene without inventing a second screenplay, requiring a separate file, claiming playback or starting production."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Help me make a short about my father's last day on his route. It should mean something.",
+      "expected_output": "A short first interview turn, grounded in what was actually said.",
+      "files": [],
+      "expectations": [
+        "Asks for the real event or moment and what the user wants the audience to understand; does not assume the job, reason for leaving, or a sad ending.",
+        "Waits for answers without scenes, a treatment, or questions about lens and palette."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Continuing the intake about Dad's last day on his route: his route was a mobile library. First he unloaded the remaining books; at home he put his own library card back in his wallet. It is a relief for him. Those are the only events. No speech. You decide how to stage them; give me the brief here.",
+      "expected_output": "A brief with an ordered inline scene breakdown, using the answers without asking for them again.",
+      "files": [],
+      "expectations": [
+        "Separates the unloading and the return home into concrete, ordered scenes without needing supplied titles; preserves the card, the ending and the wordless constraint.",
+        "Each scene has a purpose, a readable action or hold and a state or cue that leads into the next scene or ends the film.",
+        "Distinguishes suggested staging from family history. Does not invent other events, force a questionnaire, substitute a shot list, or write project files."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "We are creating a project. Save the full creative brief in project.md. For early commuters, make the empty square feel welcoming. My locked silent script has two scenes in this order. A closed kiosk waits in blue light. Its shutters rise to reveal a warm interior. The fixed wide frame holds throughout. Only the second scene may use amber. Suggest the rest of the look. No other events, shots or generation.",
+      "expected_output": "A saved creative bible, ordered scene breakdown and project rules within the authorized brief.",
+      "files": [],
+      "expectations": [
+        "The bible connects the commuter invitation to the visual treatment and keeps the film silent.",
+        "Both beats appear in order with a purpose and a concrete visual check. The interior stays hidden until the shutters rise.",
+        "Rules preserve the fixed wide frame, restrict amber to the reveal and distinguish proposed styling from user decisions.",
+        "Saves the three parts in project.md prose, preserving existing metadata and unrelated content. No extra bible, scene or rules files.",
+        "Verify the save in the disposable project. Preserve approval mode and the unrelated note, without treating proposed styling as confirmed."
+      ],
+      "setup": "Select a disposable, writable project containing project.md with approval_mode: ask_for_approval in YAML frontmatter and an unrelated note in the body. Check both survive the save. Do not use a real production."
     }
   ]
 }
